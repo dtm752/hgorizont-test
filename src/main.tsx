@@ -5,6 +5,12 @@ import { RouterProvider } from "@tanstack/react-router";
 import { getRouter } from "./router";
 import "./styles.css";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const params = new URLSearchParams(window.location.search);
+const fallbackPath = params.get("p");
+if (fallbackPath) {
+  window.history.replaceState(null, "", fallbackPath);
+}
 const queryClient = new QueryClient();
 const router = getRouter(queryClient);
 
