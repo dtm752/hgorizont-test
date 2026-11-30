@@ -45,13 +45,13 @@ function PrivacyPage() {
           Политика конфиденциальности
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Редакция от 26 ноября 2026 года
+          Редакция от 30 ноября 2026 года
         </p>
 
         <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-relaxed text-foreground/90">
           <p className="text-muted-foreground">
             Настоящая страница описывает работу информационного сайта «Хрустальный
-            горизонт» (целевая публикация на GitHub Pages: dtm752.github.io/test5).
+            горизонт» (тестовая публикация на GitHub Pages: dtm752.github.io/khrustalny-gorizont-test/).
           </p>
           <section>
             <h2 className="text-2xl font-semibold">1. Формы и заявки</h2>
@@ -74,8 +74,9 @@ function PrivacyPage() {
             <h2 className="text-2xl font-semibold">3. Сторонние ресурсы</h2>
             <p className="mt-2 text-muted-foreground">
               На сайте размещены ссылки на внешние страницы организатора (ВКонтакте,
-              cryst-horizon.orgs.biz). При переходе по внешней ссылке действуют правила
-              соответствующей площадки.
+              cryst-horizon.orgs.biz). Для загрузки шрифтов браузер также обращается к
+              Google Fonts. При переходе по внешним ссылкам или загрузке ресурсов сторонних
+              поставщиков действуют правила соответствующих площадок.
             </p>
           </section>
           <section>
@@ -87,7 +88,8 @@ function PrivacyPage() {
           </section>
           <p className="border-l-2 border-sand bg-sand-soft p-4 text-xs text-foreground/85">
             Важно: это информационная политика для статической версии без форм сбора
-            данных. Перед подключением онлайн-бронирования или аналитики документ
+            данных и с внешней загрузкой шрифтов. Перед переносом на постоянный хостинг,
+            подключением онлайн-бронирования или аналитики документ
             необходимо дополнить полными реквизитами оператора в соответствии с
             законодательством РФ.
           </p>
