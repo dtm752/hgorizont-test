@@ -1,15 +1,3 @@
-import logoApprovedAsset from "@/assets/logo-approved.webp.asset.json";
-import logoApprovedTransparentAsset from "@/assets/logo-approved-transparent.webp.asset.json";
-import heroRidgeAsset from "@/assets/hero-ridge.jpg.asset.json";
-import yalangasRidgeAsset from "@/assets/yalangas-ridge.jpg.asset.json";
-import aigirRealAsset from "@/assets/aigir-real.jpg.asset.json";
-import yandykAsset from "@/assets/yandyk.jpg.asset.json";
-import raftingAsset from "@/assets/rafting.jpg.asset.json";
-import guideAndreyAsset from "@/assets/guide-andrey.jpg.asset.json";
-import zubchatkiAsset from "@/assets/zubchatki.jpg.asset.json";
-import malinovayaAsset from "@/assets/malinovaya.jpg.asset.json";
-import quadPassengersAsset from "@/assets/quad-passengers.jpg.asset.json";
-import gastroAsset from "@/assets/gastro.jpg.asset.json";
 
 export const ASSETS = {
   logo: import.meta.env.BASE_URL + "assets/logo-approved.webp",
