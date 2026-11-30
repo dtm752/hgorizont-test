@@ -1,0 +1,29 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { DAY_ROUTES } from "@/data/site-data";
+import { RouteDetailPage } from "@/components/RouteDetailPage";
+
+const aigirRoute = DAY_ROUTES[1]!;
+
+export const Route = createFileRoute("/marshrut-aigir")({
+  head: () => ({
+    meta: [
+      { title: "Айгир · Зубы Шурале (689 м) — маршрут | Хрустальный горизонт" },
+      {
+        name: "description",
+        content:
+          "Пеший маршрут к скалам Зубы Шурале на хребте Караташ с видами на долину Малого Инзера. Выезды из Белорецка.",
+      },
+      { property: "og:title", content: "Айгир · Зубы Шурале — Хрустальный горизонт" },
+      {
+        property: "og:description",
+        content:
+          "Зубчатые скалы, лесные тропы и долина Малого Инзера. Ближайшие даты уточняются у организатора.",
+      },
+      { property: "og:url", content: "/marshrut-aigir" },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/marshrut-aigir" }],
+  }),
+  component: () => <RouteDetailPage route={aigirRoute} />,
+});
