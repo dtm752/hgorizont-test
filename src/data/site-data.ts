@@ -1,0 +1,368 @@
+import logoApprovedAsset from "@/assets/logo-approved.webp.asset.json";
+import logoApprovedTransparentAsset from "@/assets/logo-approved-transparent.webp.asset.json";
+import heroRidgeAsset from "@/assets/hero-ridge.jpg.asset.json";
+import yalangasRidgeAsset from "@/assets/yalangas-ridge.jpg.asset.json";
+import aigirRealAsset from "@/assets/aigir-real.jpg.asset.json";
+import yandykAsset from "@/assets/yandyk.jpg.asset.json";
+import raftingAsset from "@/assets/rafting.jpg.asset.json";
+import guideAndreyAsset from "@/assets/guide-andrey.jpg.asset.json";
+import zubchatkiAsset from "@/assets/zubchatki.jpg.asset.json";
+import malinovayaAsset from "@/assets/malinovaya.jpg.asset.json";
+import quadPassengersAsset from "@/assets/quad-passengers.jpg.asset.json";
+import gastroAsset from "@/assets/gastro.jpg.asset.json";
+
+export const ASSETS = {
+  logo: import.meta.env.BASE_URL + "assets/logo-approved.webp",
+  logoOriginal: import.meta.env.BASE_URL + "assets/logo-approved.webp",
+  heroRidge: import.meta.env.BASE_URL + "assets/img/hero-ridge-light.jpg",
+  yalangas: import.meta.env.BASE_URL + "assets/img/yalangas-ridge.jpg",
+  aigir: import.meta.env.BASE_URL + "assets/img/aigir-real.jpg",
+  yandyk: import.meta.env.BASE_URL + "assets/img/yandyk.jpg",
+  rafting: import.meta.env.BASE_URL + "assets/img/rafting.jpg",
+  guideAndrey: import.meta.env.BASE_URL + "assets/img/guide-andrey.jpg",
+  zubchatki: import.meta.env.BASE_URL + "assets/img/zubchatki.jpg",
+  malinovaya: import.meta.env.BASE_URL + "assets/img/malinovaya.jpg",
+  quadPassengers: import.meta.env.BASE_URL + "assets/img/quad-passengers.jpg",
+  gastro: import.meta.env.BASE_URL + "assets/img/gastro.jpg",
+} as const;
+
+export const CONTACTS = {
+  phonePrimary: "+7 (917) 793-61-80",
+  phonePrimaryHref: "tel:+79177936180",
+  phoneSecondary: "+7 (918) 893-61-80",
+  phoneSecondaryHref: "tel:+79188936180",
+  vkUrl: "https://vk.ru/ivaniutaandrei",
+  orgsUrl: "https://cryst-horizon.orgs.biz/",
+  whatsappUrl: "https://api.whatsapp.com/send?phone=79177936180",
+  regionRu: "Белорецк · Республика Башкортостан · Южный Урал",
+  regionEn: "Beloretsk · Republic of Bashkortostan · Southern Urals",
+} as const;
+
+export const HEADER_QUOTE =
+  "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»";
+
+export interface DayRouteInfo {
+  slug: "/marshrut-yalangas" | "/marshrut-aigir" | "/marshrut-yandyk";
+  indexLabel: string;
+  tagRu: string;
+  titleRu: string;
+  elevationRu: string;
+  summaryRu: string;
+  detailLeadRu: string;
+  image: string;
+  imageAltRu: string;
+  timelineRu: Array<{ step: string; title: string; text: string }>;
+  bringRu: string[];
+  notesRu: string;
+  tagEn: string;
+  titleEn: string;
+  elevationEn: string;
+  summaryEn: string;
+}
+
+export const DAY_ROUTES: DayRouteInfo[] = [
+  {
+    slug: "/marshrut-yalangas",
+    indexLabel: "01 / ВЫСОТА",
+    tagRu: "Горный маршрут",
+    titleRu: "Ялангас",
+    elevationRu: "1 297 м · хребет Ялангас",
+    summaryRu:
+      "Высшая точка — 1 297 метров. Открытый гребень с круговой панорамой уральских хребтов; пеший подъём или формат с квадро-заброской к началу тропы.",
+    detailLeadRu:
+      "Подъём на высшую точку хребта Ялангас (1 297 м): лес постепенно расступается, под ногами остаётся камень и горная трава, а вокруг открываются волны хребтов Южного Урала.",
+    image: ASSETS.yalangas,
+    imageAltRu: "Открытый горный гребень хребта Ялангас на Южном Урале",
+    timelineRu: [
+      {
+        step: "01",
+        title: "Сбор в Белорецке",
+        text: "Точное место, время выезда и трансфер к началу тропы согласовываются перед каждым выходом.",
+      },
+      {
+        step: "02",
+        title: "Горно-лесная тропа и гребень",
+        text: "Спокойный подъём по лесу с выходом на открытый каменный гребень. Возможен вариант с квадро-заброской к старту пешей части.",
+      },
+      {
+        step: "03",
+        title: "Вершина 1 297 м и привал",
+        text: "Панорама хребтов и долин на все стороны, отдых с горячим чаем из термосов и перекусом.",
+      },
+      {
+        step: "04",
+        title: "Спуск и возвращение",
+        text: "Возвращение в Белорецк в тот же день. Продолжительность зависит от погоды и темпа группы.",
+      },
+    ],
+    bringRu: [
+      "Разношенная треккинговая или удобная спортивная обувь",
+      "Ветрозащитная куртка и одежда слоями по погоде",
+      "Термос с горячим чаем и лёгкий перекус",
+      "Треккинговые палки и туристическая сидушка (хоба)",
+    ],
+    notesRu:
+      "Даты ближайших выходов, формат заброски, стоимость и состав включённых услуг уточняются лично с организатором до подтверждения участия.",
+    tagEn: "Mountain ridge",
+    titleEn: "Yalangas",
+    elevationEn: "1,297 m · Yalangas Ridge",
+    summaryEn:
+      "High open ridge at 1,297 m with sweeping panoramas of the Southern Urals. Available on foot or with ATV transfer to the trailhead.",
+  },
+  {
+    slug: "/marshrut-aigir",
+    indexLabel: "02 / СКАЛЫ",
+    tagRu: "Пеший маршрут",
+    titleRu: "Айгир",
+    elevationRu: "689 м · Зубы Шурале",
+    summaryRu:
+      "Зубчатые скалы Зубы Шурале на хребте Караташ, лесные тропы, каменные россыпи и открытые виды на долину Малого Инзера.",
+    detailLeadRu:
+      "Маршрут к отвесным скалам-зубцам Зубы Шурале на хребте Караташ. Отсюда открывается вид на долину реки Малый Инзер и заповедные хребты Башкирии.",
+    image: ASSETS.aigir,
+    imageAltRu: "Скальный гребень Айгира в Белорецком районе",
+    timelineRu: [
+      {
+        step: "01",
+        title: "Выезд из Белорецка",
+        text: "Переезд в сторону станции Айгир вдоль долины Инзера. Время сбора подтверждается заранее.",
+      },
+      {
+        step: "02",
+        title: "Подъём по лесу и курумнику",
+        text: "Маркированная тропа ведёт через лес и каменистый участок к скальному гребню. Инструктор держит темп по группе.",
+      },
+      {
+        step: "03",
+        title: "Зубы Шурале (689 м)",
+        text: "Видовые площадки над долиной Малого Инзера, время на фотографии и спокойный привал с чаем.",
+      },
+      {
+        step: "04",
+        title: "Возвращение к вечеру",
+        text: "Спуск к подножию и обратный переезд в Белорецк.",
+      },
+    ],
+    bringRu: [
+      "Обувь с надёжным протектором для курумника",
+      "Перчатки и ветровка для открытого гребня",
+      "Термос с чаем, вода и перекус",
+      "Небольшой рюкзак, чтобы руки оставались свободными",
+    ],
+    notesRu:
+      "Подъём короткий, но местами крутой и каменистый. Перед выездом обсуждаем подготовку участников и погодные условия.",
+    tagEn: "Rocky cliffs",
+    titleEn: "Aigir (Shurale's Teeth)",
+    elevationEn: "689 m · Karatash Ridge",
+    summaryEn:
+      "Jagged limestone cliffs overlooking the Maly Inzer valley, reached by a forest trail and short boulder ascent.",
+  },
+  {
+    slug: "/marshrut-yandyk",
+    indexLabel: "03 / ТИШИНА",
+    tagRu: "Пеший маршрут",
+    titleRu: "Яндык",
+    elevationRu: "929 м · хребет Маярдак",
+    summaryRu:
+      "Тихий горный день среди лесов, травянистых склонов и кварцитовых останцев хребта Маярдак — мягкий маршрут для знакомства с Уралом.",
+    detailLeadRu:
+      "Яндык (929 м) — высшая точка хребта Маярдак. Мягкий подъём без резких участков, открытые травянистые горбы и белые кварцитовые останцы.",
+    image: ASSETS.yandyk,
+    imageAltRu: "Травянистый гребень горы Яндык в вечернем свете",
+    timelineRu: [
+      {
+        step: "01",
+        title: "Короткий выезд из Белорецка",
+        text: "Дорога в сторону Серменево — один из самых близких выездов к горам из Белорецка.",
+      },
+      {
+        step: "02",
+        title: "Спокойный подъём по лесу",
+        text: "Плавная тропа через лес выводит на открытые склоны хребта Маярдак и кварцитовые останцы.",
+      },
+      {
+        step: "03",
+        title: "Вершина 929 м",
+        text: "Просторная вершина с видами на окрестные хребты, привал с термосами и неспешный отдых.",
+      },
+      {
+        step: "04",
+        title: "Возвращение в город",
+        text: "Мягкий спуск и возвращение в Белорецк. Формат удобен для первого знакомства с горами и семейных прогулок.",
+      },
+    ],
+    bringRu: [
+      "Удобная закрытая обувь для лесной и каменной тропы",
+      "Одежда по сезону и защита от ветра на вершине",
+      "Термос, вода и перекус",
+      "Треккинговые палки по желанию",
+    ],
+    notesRu:
+      "Точный график, условия участия и трансфер согласовываются перед выездом с учётом состава группы и сезона.",
+    tagEn: "Gentle ridge",
+    titleEn: "Yandyk",
+    elevationEn: "929 m · Mayardak Ridge",
+    summaryEn:
+      "Quiet mountain day along forest trails, open grassy slopes, and white quartzite outcrops — well suited for a first Ural hike.",
+  },
+];
+
+export const MULTIDAY_TRIPS_RU = [
+  {
+    duration: "2 дня",
+    title: "Первые горы Урала",
+    description:
+      "Спокойное знакомство с регионом: лесные тропы, кварцитовые останцы и Каменная река.",
+  },
+  {
+    duration: "2 дня",
+    title: "Скалы и река",
+    description:
+      "Урал с двух сторон: Синие скалы и Арская скала сверху, летний сплав по реке Белой снизу.",
+  },
+  {
+    duration: "3 дня",
+    title: "Большой Урал",
+    description:
+      "Открытые хребты и каменные зубья: Ялангас с обзором 360°, Инзерские Зубчатки и Айгир.",
+  },
+  {
+    duration: "7 дней",
+    title: "Горная неделя и маршрут № 59",
+    description:
+      "Радиальные выходы из Белорецка (Малиновая, Каменная река, Ялангас, Зубчатки, Синие скалы) или недельный водный маршрут по следам Всесоюзного маршрута № 59 по реке Белой.",
+  },
+];
+
+export const MULTIDAY_TRIPS_EN = [
+  {
+    duration: "2 days",
+    title: "First Mountains of the Urals",
+    description:
+      "A gentle introduction to the region: forest trails, quartzite outcrops, and the Stone River.",
+  },
+  {
+    duration: "2 days",
+    title: "Cliffs and River",
+    description:
+      "Two sides of the Southern Urals: Blue Cliffs and Arsky Stone from above, Belaya River rafting from the water.",
+  },
+  {
+    duration: "3 days",
+    title: "Grand Urals",
+    description:
+      "Open ridges and rocky spires: Yalangas panoramic ridge, Inzer Zubchatki, and Aigir.",
+  },
+  {
+    duration: "7 days",
+    title: "Mountain Week & Route No. 59",
+    description:
+      "Day hikes from a Beloretsk base (Malinovaya, Stone River, Yalangas, Zubchatki) or a 7-day river expedition following the historic All-Union Route No. 59 on the Belaya River.",
+  },
+];
+
+export const GALLERY_ITEMS = [
+  {
+    src: ASSETS.yalangas,
+    altRu: "Хребет Ялангас в золотом вечернем свете",
+    altEn: "Yalangas Ridge in warm evening light",
+    captionRu: "Хребет Ялангас · 1 297 м",
+    captionEn: "Yalangas Ridge · 1,297 m",
+    featured: true,
+  },
+  {
+    src: ASSETS.zubchatki,
+    altRu: "Скальный хребет Инзерские Зубчатки в тумане",
+    altEn: "Inzer Zubchatki cliffs rising through mist",
+    captionRu: "Инзерские Зубчатки",
+    captionEn: "Inzer Zubchatki",
+    featured: false,
+  },
+  {
+    src: ASSETS.rafting,
+    altRu: "Сплав по реке Белой вдоль известняковых скал",
+    altEn: "Rafting along limestone cliffs on the Belaya River",
+    captionRu: "Сплав по реке Белой",
+    captionEn: "Belaya River rafting",
+    featured: false,
+  },
+  {
+    src: ASSETS.aigir,
+    altRu: "Горный массив Айгир в окружении хвойных лесов",
+    altEn: "Aigir rocky peak surrounded by pine forest",
+    captionRu: "Айгир · хребет Караташ",
+    captionEn: "Aigir · Karatash Ridge",
+    featured: false,
+  },
+  {
+    src: ASSETS.malinovaya,
+    altRu: "Сосны и скальные выходы на горе Малиновой",
+    altEn: "Pine trees and granite outcrops on Mount Malinovaya",
+    captionRu: "Гора Малиновая",
+    captionEn: "Mount Malinovaya",
+    featured: false,
+  },
+  {
+    src: ASSETS.yandyk,
+    altRu: "Открытый травянистый склон горы Яндык",
+    altEn: "Open grassy ridge of Mount Yandyk",
+    captionRu: "Яндык · хребет Маярдак",
+    captionEn: "Yandyk · Mayardak Ridge",
+    featured: false,
+  },
+  {
+    src: ASSETS.quadPassengers,
+    altRu: "Группа на горном маршруте с техникой на Южном Урале",
+    altEn: "Travelers on an off-road ridge transfer in the Southern Urals",
+    captionRu: "Горная заброска к тропе",
+    captionEn: "Off-road transfer to the ridge",
+    featured: false,
+  },
+];
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const FAQ_RU: FaqItem[] = [
+  {
+    q: "Где начинаются маршруты и как уточнить ближайшие даты?",
+    a: "Выезды организуются из Белорецка. Ближайшие даты, наличие мест, точка сбора и условия участия согласовываются напрямую с организатором до подтверждения записи.",
+  },
+  {
+    q: "Подойдут ли маршруты новичкам и семьям с детьми?",
+    a: "Да, маршруты Башкирии доступны для семейного отдыха и походов выходного дня. Перед выездом мы обсуждаем физическую нагрузку, протяжённость пешей части и подбираем подходящий темп и маршрут (например, мягкий подъём на Яндык).",
+  },
+  {
+    q: "Когда проходит сезон сплавов по реке Белой?",
+    a: "Сезон сплавов длится с мая по август, а пешие маршруты по горам Южного Урала проводятся круглый год. Доступны как однодневные участки (например, от Арского камня до Азапкиной поляны), так и многодневные сплавы.",
+  },
+  {
+    q: "Что происходит, если погода перед выходом ухудшится?",
+    a: "Перед каждым выездом организатор оценивает прогноз и состояние тропы или реки. Если условия небезопасны, заранее обсуждаются перенос даты или корректировка маршрута.",
+  },
+  {
+    q: "Можно ли собрать индивидуальную или многодневную программу?",
+    a: "Да. Мы формируем многодневные программы от 2 до 7 дней, а также выезды для семей, компаний друзей и корпоративных групп — с согласованием трансфера, размещения и наполнения программы.",
+  },
+];
+
+export const FAQ_EN: FaqItem[] = [
+  {
+    q: "Where do trips start and how are dates confirmed?",
+    a: "Trips depart from Beloretsk in the Republic of Bashkortostan. Exact dates, meeting points, group size, and participation terms are confirmed directly with the organizer before booking.",
+  },
+  {
+    q: "Are the trails suitable for beginners or families?",
+    a: "Yes. We discuss route difficulty, distance, and terrain in advance and match the pace to the group — including gentler ridges such as Yandyk for first-time mountain hikers.",
+  },
+  {
+    q: "When is the Belaya River rafting season?",
+    a: "River rafting runs from May through August, while mountain hikes operate year-round. Options range from day floats to multi-day river expeditions.",
+  },
+  {
+    q: "What if the weather changes before departure?",
+    a: "Trail and river conditions are reviewed ahead of every trip. If weather makes a route unsafe, rescheduling or an alternative itinerary is agreed with participants in advance.",
+  },
+];
