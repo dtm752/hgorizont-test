@@ -21,6 +21,7 @@ import { Route as NapravleniyaRouteImport } from './routes/napravleniya'
 import { Route as OfferRouteImport } from './routes/offer'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgrammyRouteImport } from './routes/programmy'
+import { Route as MarshrutySlugRouteImport } from './routes/marshruty.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +83,11 @@ const ProgrammyRoute = ProgrammyRouteImport.update({
   path: '/programmy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarshrutySlugRoute = MarshrutySlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MarshrutyRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -91,11 +97,12 @@ export interface FileRoutesByFullPath {
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
-  '/marshruty': typeof MarshrutyRoute
+  '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/marshruty/$slug': typeof MarshrutySlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -105,11 +112,12 @@ export interface FileRoutesByTo {
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
-  '/marshruty': typeof MarshrutyRoute
+  '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/marshruty/$slug': typeof MarshrutySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -120,11 +128,12 @@ export interface FileRoutesById {
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
-  '/marshruty': typeof MarshrutyRoute
+  '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/marshruty/$slug': typeof MarshrutySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/offer'
     | '/privacy'
     | '/programmy'
+    | '/marshruty/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
     | '/offer'
     | '/privacy'
     | '/programmy'
+    | '/marshruty/$slug'
   id:
     | '__root__'
     | '/'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/offer'
     | '/privacy'
     | '/programmy'
+    | '/marshruty/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -179,7 +191,7 @@ export interface RootRouteChildren {
   MarshrutAigirRoute: typeof MarshrutAigirRoute
   MarshrutYalangasRoute: typeof MarshrutYalangasRoute
   MarshrutYandykRoute: typeof MarshrutYandykRoute
-  MarshrutyRoute: typeof MarshrutyRoute
+  MarshrutyRoute: typeof MarshrutyRouteWithChildren
   NapravleniyaRoute: typeof NapravleniyaRoute
   OfferRoute: typeof OfferRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -272,8 +284,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgrammyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marshruty/$slug': {
+      id: '/marshruty/$slug'
+      path: '/$slug'
+      fullPath: '/marshruty/$slug'
+      preLoaderRoute: typeof MarshrutySlugRouteImport
+      parentRoute: typeof MarshrutyRoute
+    }
   }
 }
+
+interface MarshrutyRouteChildren {
+  MarshrutySlugRoute: typeof MarshrutySlugRoute
+}
+
+const MarshrutyRouteChildren: MarshrutyRouteChildren = {
+  MarshrutySlugRoute: MarshrutySlugRoute,
+}
+
+const MarshrutyRouteWithChildren = MarshrutyRoute._addFileChildren(
+  MarshrutyRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -283,7 +314,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarshrutAigirRoute: MarshrutAigirRoute,
   MarshrutYalangasRoute: MarshrutYalangasRoute,
   MarshrutYandykRoute: MarshrutYandykRoute,
-  MarshrutyRoute: MarshrutyRoute,
+  MarshrutyRoute: MarshrutyRouteWithChildren,
   NapravleniyaRoute: NapravleniyaRoute,
   OfferRoute: OfferRoute,
   PrivacyRoute: PrivacyRoute,

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   ASSETS,
+  AUTHOR_ROUTES,
   CONTACTS,
   DAY_ROUTES,
   DIRECTIONS,
@@ -13,6 +14,7 @@ import {
   TRUST_FACTS,
   webpSrcSet,
 } from "@/data/site-data";
+import { AUTHOR_ROUTE_DETAILS } from "@/data/route-details";
 
 describe("site-data integrity", () => {
   it("ASSETS contains all required image URLs", () => {
@@ -139,6 +141,19 @@ describe("company brief coverage", () => {
       expect(direction.format.length).toBeGreaterThan(0);
       expect(direction.status.length).toBeGreaterThan(0);
       expect(direction.slug).toMatch(/^[a-z0-9-]+$/);
+    }
+  });
+
+  it("author route details cover six routes and never invent prices", () => {
+    expect(AUTHOR_ROUTE_DETAILS).toHaveLength(6);
+
+    const routeSlugs = new Set(AUTHOR_ROUTES.map((route) => route.slug));
+    for (const detail of AUTHOR_ROUTE_DETAILS) {
+      expect(routeSlugs.has(detail.slug)).toBe(true);
+      expect(detail.program.length).toBeGreaterThanOrEqual(3);
+      expect(detail.faq.length).toBeGreaterThanOrEqual(3);
+      const text = JSON.stringify(detail);
+      expect(text).not.toMatch(/\d+\s?₽|руб\.|скидк/i);
     }
   });
 });

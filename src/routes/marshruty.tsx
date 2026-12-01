@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AUTHOR_ROUTE_CATEGORIES, AUTHOR_ROUTES, OG_IMAGE } from "@/data/site-data";
+import { AUTHOR_ROUTE_DETAILS } from "@/data/route-details";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -128,11 +129,28 @@ function AuthorRoutesPage() {
                           {route.forWhom}
                         </p>
                         <Link
-                          to="/booking"
-                          hash="request"
+                          to={
+                            AUTHOR_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
+                              ? "/marshruty/$slug"
+                              : "/booking"
+                          }
+                          params={
+                            AUTHOR_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
+                              ? { slug: route.slug }
+                              : undefined
+                          }
+                          hash={
+                            AUTHOR_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
+                              ? undefined
+                              : "request"
+                          }
                           className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                         >
-                          <span>Спросить про выезд</span>
+                          <span>
+                            {AUTHOR_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
+                              ? "Подробнее о маршруте"
+                              : "Спросить про выезд"}
+                          </span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
                       </article>

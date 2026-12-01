@@ -28,13 +28,17 @@ describe("route structure", () => {
     expect(expectedRoutes).toHaveLength(12);
   });
 
-  it("sitemap lists exactly the known routes", () => {
+  it("sitemap lists the known routes plus author route pages", () => {
     const xml = readFileSync(join(process.cwd(), "public", "sitemap.xml"), "utf8");
-    const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]!);
+    const paths = Array.from(
+      xml.matchAll(/<loc>([^<]+)<\/loc>/g),
+      (match) => new URL(match[1]!).pathname,
+    );
 
-    expect(locs).toHaveLength(expectedRoutes.length);
-    for (const loc of locs) {
-      expect(expectedRoutes).toContain(new URL(loc).pathname);
-    }
+    const detailPaths = paths.filter((path) => path.startsWith("/marshruty/"));
+    const staticPaths = paths.filter((path) => !path.startsWith("/marshruty/"));
+
+    expect(detailPaths).toHaveLength(6);
+    expect(staticPaths.sort()).toEqual([...expectedRoutes].sort());
   });
 });
