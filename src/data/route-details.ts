@@ -26,6 +26,12 @@ export interface AuthorRouteDetail {
   preparation: string;
   weather: string;
   faq: RouteFaq[];
+  /**
+   * Готовая вилка «от … ₽», когда владелец её подтвердит.
+   * Пока поле пустое — на сайте показывается «цена по запросу»,
+   * поэтому цифры не публикуются без согласования.
+   */
+  priceFrom?: string;
 }
 
 /**

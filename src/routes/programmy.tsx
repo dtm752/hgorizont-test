@@ -209,6 +209,32 @@ function ProgramsPage() {
             ))}
           </div>
         </section>
+
+        <section className="border-t border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-8">
+            <p className="editorial-eyebrow text-turquoise">Лист ожидания</p>
+            <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
+              Киргизия: узнайте первыми
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Даты и стоимость появятся, когда программа будет собрана вместе с
+              партнёрами. Если хотите поехать — оставьте заявку: соберём список
+              и сообщим до публичного анонса, без рассылок и навязчивых звонков.
+            </p>
+            <Link
+              to="/booking"
+              hash="request"
+              className="mt-6 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
+            >
+              <span>Встать в лист ожидания</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <p className="mt-3 text-xs text-muted-foreground">
+              В комментарии к заявке укажите «Киргизия» — так мы сразу поймём,
+              что вас интересует именно эта поездка.
+            </p>
+          </div>
+        </section>
       </main>
 
       <SiteFooter lang="ru" />
