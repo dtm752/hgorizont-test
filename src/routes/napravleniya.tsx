@@ -7,13 +7,13 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const Route = createFileRoute("/napravleniya")({
   head: () => ({
     meta: [
-      { title: "Направления — Хрустальный горизонт" },
+      { title: "Проекты — Хрустальный горизонт" },
       {
         name: "description",
         content:
           "Однодневные походы, сплавы по рекам, многодневные программы, Киргизия, школа альпинизма на Таганае, походы с психологом и социальные проекты «Хрустального горизонта».",
       },
-      { property: "og:title", content: "Направления — Хрустальный горизонт" },
+      { property: "og:title", content: "Проекты — Хрустальный горизонт" },
       {
         property: "og:description",
         content:
@@ -42,7 +42,7 @@ function DirectionsPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-warm py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Направления</p>
+            <p className="editorial-eyebrow text-turquoise">Проекты</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
               Чем можно заняться{" "}
               <span className="italic text-turquoise">с нами</span>

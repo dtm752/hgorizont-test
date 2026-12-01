@@ -331,7 +331,7 @@ function HomePage() {
               to="/napravleniya"
               className="inline-flex shrink-0 items-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
             >
-              <span>Все направления</span>
+              <span>Все проекты</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>

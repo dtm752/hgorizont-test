@@ -25,10 +25,10 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
 
   const navLinks: NavItem[] = [
     { hash: "routes", label: t("header.nav.routes") },
+    { hash: "river", label: t("header.nav.river") },
     ...(isEn
       ? []
       : [{ to: "/napravleniya" as const, label: t("header.nav.directions") }]),
-    { hash: "river", label: t("header.nav.river") },
     { hash: "multiday", label: t("header.nav.multiday") },
     { hash: "guide", label: t("header.nav.guide") },
     { hash: "approach", label: t("header.nav.approach") },
@@ -49,13 +49,13 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           }
         >
           <img
-            src={LOGO.header}
-            srcSet={LOGO.headerSrcSet}
-            sizes="(min-width: 640px) 178px, 148px"
+            src={LOGO.full}
+            srcSet={LOGO.fullSrcSet}
+            sizes="(min-width: 640px) 200px, 160px"
             alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-            className="h-[52px] w-auto max-w-[150px] object-contain object-left sm:h-[62px] sm:max-w-[180px]"
+            className="h-[54px] w-auto max-w-[170px] object-contain object-left sm:h-[66px] sm:max-w-[200px]"
             width={320}
-            height={122}
+            height={143}
             decoding="async"
           />
         </Link>
