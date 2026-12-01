@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LOGO } from "@/data/site-data";
+import { syncLanguage } from "@/i18n";
 
 interface SiteHeaderProps {
   lang?: "ru" | "en";
@@ -13,6 +14,10 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   const isEn = lang === "en";
   const homePath = isEn ? "/en" : "/";
   const { t } = useTranslation();
+
+  useEffect(() => {
+    syncLanguage(lang);
+  }, [lang]);
 
   const navLinks = [
     { hash: "routes", label: t("header.nav.routes") },

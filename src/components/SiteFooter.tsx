@@ -1,7 +1,9 @@
+import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CONTACTS, LOGO } from "@/data/site-data";
+import { syncLanguage } from "@/i18n";
 
 interface SiteFooterProps {
   lang?: "ru" | "en";
@@ -10,6 +12,10 @@ interface SiteFooterProps {
 export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
   const isEn = lang === "en";
   const { t } = useTranslation();
+
+  useEffect(() => {
+    syncLanguage(lang);
+  }, [lang]);
 
   return (
     <footer className="border-t border-border">
