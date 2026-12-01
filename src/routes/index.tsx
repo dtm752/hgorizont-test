@@ -27,11 +27,11 @@ export const Route = createFileRoute("/")({
         content:
           "Открывай Южный Урал. Открывай больше. Пешие маршруты, сплавы по Белой и многодневные путешествия из Белорецка.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/" }],
   }),
   component: HomePage,
 });

@@ -18,11 +18,11 @@ export const Route = createFileRoute("/booking")({
         property: "og:description",
         content: "Информация для участников путешествий «Хрустальный горизонт».",
       },
-      { property: "og:url", content: "/booking" },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/booking" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "/booking" }],
+    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/booking" }],
   }),
   component: BookingPage,
 });

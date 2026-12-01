@@ -1,0 +1,1 @@
+import{a as e}from"./SiteFooter-oZ-viQlL.js";import{n as t}from"./index-x1v9lJFr.js";import{t as n}from"./RouteDetailPage-DmV1oyHI.js";var r=t(),i=e[1],a=()=>(0,r.jsx)(n,{route:i});export{a as component};

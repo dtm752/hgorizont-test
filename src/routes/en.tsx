@@ -30,11 +30,11 @@ export const Route = createFileRoute("/en")({
         content:
           "Guided mountain trails, summer Belaya River rafting, and tailored multi-day trips from Beloretsk.",
       },
-      { property: "og:url", content: "/en" },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/en" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/en" }],
+    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/en" }],
   }),
   component: EnglishHomePage,
 });

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { ASSETS, CONTACTS } from "@/data/site-data";
+import { useTranslation } from "react-i18next";
+import { ASSETS } from "@/data/site-data";
 
 interface SiteFooterProps {
   lang?: "ru" | "en";
@@ -8,6 +9,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
   const isEn = lang === "en";
+  const { t } = useTranslation();
 
   return (
     <footer className="border-t border-border">
@@ -23,8 +25,8 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
             }
           >
             <img
-              src={ASSETS.logo}
-              alt="Хрустальный Горизонт. Горы. Реки. Люди."
+              src={"/assets/logo-approved.webp"}
+              alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
               className="h-16 w-auto object-contain sm:h-[74px]"
               width={165}
               height={74}
@@ -33,11 +35,11 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
           <div className="max-w-md sm:text-right">
             <p className="text-sm leading-relaxed text-foreground/85">
               {isEn
-                ? "Mountains. Rivers. People. Guided hikes and Belaya River rafting from Beloretsk across the Southern Urals."
-                : "Горы. Реки. Люди. Пешие маршруты, летние сплавы по Белой и многодневные путешествия из Белорецка."}
+                ? t("footer.descriptionEn", "Mountains. Rivers. People. Guided hikes and Belaya River rafting from Beloretsk across the Southern Urals.")
+                : t("footer.descriptionRu", "Горы. Реки. Люди. Пешие маршруты, летние сплавы по Белой и многодневные путешествия из Белорецка.")}
             </p>
             <p className="mt-1.5 text-xs font-medium tracking-wide text-turquoise">
-              {isEn ? CONTACTS.regionEn : CONTACTS.regionRu}
+              {isEn ? t("footer.regionEn") : t("footer.regionRu")}
             </p>
           </div>
         </div>
@@ -48,27 +50,27 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
           <div className="grid gap-10 sm:grid-cols-3">
           <div>
             <p className="editorial-eyebrow text-turquoise-soft">
-              {isEn ? "Routes" : "Маршруты"}
+              {t("footer.routes")}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-graphite-foreground/80">
               <li>
                 <Link to="/marshrut-yalangas" className="hover:text-turquoise-soft">
-                  {isEn ? "Yalangas (1,297 m)" : "Ялангас (1 297 м)"}
+                  {isEn ? t("footer.routeYalangasEn") : t("footer.routeYalangasRu")}
                 </Link>
               </li>
               <li>
                 <Link to="/marshrut-aigir" className="hover:text-turquoise-soft">
-                  {isEn ? "Aigir · Shurale's Teeth" : "Айгир · Зубы Шурале"}
+                  {isEn ? t("footer.routeAigirEn") : t("footer.routeAigirRu")}
                 </Link>
               </li>
               <li>
                 <Link to="/marshrut-yandyk" className="hover:text-turquoise-soft">
-                  {isEn ? "Yandyk (929 m)" : "Яндык (929 м)"}
+                  {isEn ? t("footer.routeYandykEn") : t("footer.routeYandykRu")}
                 </Link>
               </li>
               <li>
                 <a href={isEn ? "/en#river" : "/#river"} className="hover:text-turquoise-soft">
-                  {isEn ? "Belaya River Rafting" : "Сплавы по реке Белой"}
+                  {isEn ? t("footer.riverEn") : t("footer.riverRu")}
                 </a>
               </li>
             </ul>
@@ -76,27 +78,27 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
 
           <div>
             <p className="editorial-eyebrow text-turquoise-soft">
-              {isEn ? "Documents" : "Документы"}
+              {t("footer.documents")}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-graphite-foreground/80">
               <li>
                 <Link to="/booking" className="hover:text-turquoise-soft">
-                  {isEn ? "Booking guide (RU)" : "Правила записи"}
+                  {isEn ? t("footer.bookingEn") : t("footer.bookingRu")}
                 </Link>
               </li>
               <li>
                 <Link to="/privacy" className="hover:text-turquoise-soft">
-                  {isEn ? "Privacy policy (RU)" : "Политика конфиденциальности"}
+                  {isEn ? t("footer.privacyEn") : t("footer.privacyRu")}
                 </Link>
               </li>
               <li>
                 <Link to="/offer" className="hover:text-turquoise-soft">
-                  {isEn ? "Public offer (RU)" : "Публичная оферта"}
+                  {isEn ? t("footer.offerEn") : t("footer.offerRu")}
                 </Link>
               </li>
               <li>
                 <Link to={isEn ? "/" : "/en"} className="hover:text-turquoise-soft">
-                  {isEn ? "Русская версия" : "English version"}
+                  {isEn ? t("footer.langRu") : t("footer.langEn")}
                 </Link>
               </li>
             </ul>
@@ -104,38 +106,38 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
 
           <div>
             <p className="editorial-eyebrow text-turquoise-soft">
-              {isEn ? "Direct Contacts" : "Прямая связь"}
+              {t("footer.contacts")}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-graphite-foreground/85">
               <li>
-                <a href={CONTACTS.phonePrimaryHref} className="hover:text-turquoise-soft">
-                  {CONTACTS.phonePrimary}
+                <a href={"+79177936180"} className="hover:text-turquoise-soft">
+                  {t("footer.phonePrimary")}
                 </a>
               </li>
               <li>
-                <a href={CONTACTS.phoneSecondaryHref} className="hover:text-turquoise-soft">
-                  {CONTACTS.phoneSecondary}
+                <a href={"+79188936180"} className="hover:text-turquoise-soft">
+                  {t("footer.phoneSecondary")}
                 </a>
               </li>
               <li>
                 <a
-                  href={CONTACTS.vkUrl}
+                  href="https://vk.ru/ivaniutaandrei"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-turquoise-soft"
                 >
-                  <span>VK · Андрей Иванюта</span>
+                  <span>{t("footer.vk")}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </li>
               <li>
                 <a
-                  href={CONTACTS.orgsUrl}
+                  href="https://cryst-horizon.orgs.biz"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-turquoise-soft"
                 >
-                  <span>cryst-horizon.orgs.biz</span>
+                  <span>{t("footer.orgs")}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </li>
@@ -145,11 +147,11 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
 
         <div className="crystal-divider mt-10 opacity-60" aria-hidden="true" />
         <div className="mt-6 flex flex-col gap-3 text-xs text-graphite-foreground/85 sm:flex-row sm:items-center sm:justify-between">
-          <span>© Хрустальный Горизонт · Горы. Реки. Люди.</span>
+          <span>{t("common.copyright")}</span>
           <span>
             {isEn
-              ? "Dates, routes, and participation terms are confirmed directly with the organizer."
-              : "Даты, стоимость и условия участия уточняются перед каждым выездом."}
+              ? t("footer.disclaimerEn", "Dates, routes, and participation terms are confirmed directly with the organizer.")
+              : t("footer.disclaimerRu", "Даты, стоимость и условия участия уточняются перед каждым выездом.")}
           </span>
         </div>
         </div>

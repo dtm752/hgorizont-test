@@ -19,11 +19,11 @@ export const Route = createFileRoute("/marshrut-yalangas")({
         content:
           "Открытый гребень Ялангаса и панорамы Южного Урала. Условия и ближайшие даты уточняются у организатора.",
       },
-      { property: "og:url", content: "/marshrut-yalangas" },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/marshrut-yalangas" },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/marshrut-yalangas" }],
+    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/marshrut-yalangas" }],
   }),
   component: () => <RouteDetailPage route={yalangasRoute} />,
 });

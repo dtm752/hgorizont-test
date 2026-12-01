@@ -19,11 +19,11 @@ export const Route = createFileRoute("/marshrut-yandyk")({
         content:
           "Тихий горный день на хребте Маярдак. Подробности и даты выезда уточняются у организатора.",
       },
-      { property: "og:url", content: "/marshrut-yandyk" },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/marshrut-yandyk" },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/marshrut-yandyk" }],
+    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/marshrut-yandyk" }],
   }),
   component: () => <RouteDetailPage route={yandykRoute} />,
 });

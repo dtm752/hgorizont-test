@@ -19,11 +19,11 @@ export const Route = createFileRoute("/privacy")({
         property: "og:description",
         content: "Порядок обработки технических сведений и переходов на внешние ресурсы.",
       },
-      { property: "og:url", content: "/privacy" },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/privacy" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "/privacy" }],
+    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/privacy" }],
   }),
   component: PrivacyPage,
 });

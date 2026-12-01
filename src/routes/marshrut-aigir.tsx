@@ -19,11 +19,11 @@ export const Route = createFileRoute("/marshrut-aigir")({
         content:
           "Зубчатые скалы, лесные тропы и долина Малого Инзера. Ближайшие даты уточняются у организатора.",
       },
-      { property: "og:url", content: "/marshrut-aigir" },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/marshrut-aigir" },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/marshrut-aigir" }],
+    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/marshrut-aigir" }],
   }),
   component: () => <RouteDetailPage route={aigirRoute} />,
 });
