@@ -2,8 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { CONTACTS } from "@/data/site-data";
-import { BrandLogo } from "@/components/BrandLogo";
+import { CONTACTS, LOGO } from "@/data/site-data";
 import { syncLanguage } from "@/i18n";
 
 interface SiteFooterProps {
@@ -31,7 +30,16 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                 : "Хрустальный Горизонт — на главную"
             }
           >
-            <BrandLogo variant="footer" />
+            <img
+              src={LOGO.full}
+              srcSet={LOGO.fullSrcSet}
+              sizes="(min-width: 640px) 260px, 200px"
+              alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
+              className="h-[88px] w-auto object-contain sm:h-[104px]"
+              width={320}
+              height={143}
+              decoding="async"
+            />
           </Link>
           <div className="max-w-md sm:text-right">
             <p className="text-sm leading-relaxed text-foreground/85">
