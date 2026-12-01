@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { CONTACTS } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { RequestBuilder } from "@/components/RequestBuilder";
 
 export const Route = createFileRoute("/booking")({
   head: () => ({
@@ -44,6 +45,8 @@ function BookingPage() {
         <p className="mt-3 text-sm text-muted-foreground">
           Информация для участников путешествий «Хрустальный горизонт»
         </p>
+
+        <RequestBuilder />
 
         <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-relaxed text-foreground/90">
           <section>
@@ -99,7 +102,8 @@ function BookingPage() {
                 ВКонтакте
               </a>
               . Сайт не принимает онлайн-оплату и не собирает персональные данные через
-              веб-формы.
+              веб-формы: конструктор заявки выше работает прямо в браузере и передаёт текст
+              только в тот мессенджер, который вы откроете сами.
             </p>
           </section>
           <p className="border-l-2 border-sand bg-sand-soft p-4 text-xs text-foreground/85">

@@ -3,7 +3,10 @@ import {
   ASSETS,
   CONTACTS,
   DAY_ROUTES,
+  GALLERY_ITEMS,
   HEADER_QUOTE,
+  jpgFallback,
+  webpSrcSet,
 } from "@/data/site-data";
 
 describe("site-data integrity", () => {
@@ -45,5 +48,40 @@ describe("site-data integrity", () => {
 
   it("HEADER_QUOTE is non-empty", () => {
     expect(HEADER_QUOTE.length).toBeGreaterThan(0);
+  });
+});
+
+describe("responsive images", () => {
+  it("every day route exposes an imageName for srcset", () => {
+    for (const route of DAY_ROUTES) {
+      expect(typeof route.imageName).toBe("string");
+      expect(route.imageName.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("every gallery item exposes an imageName for srcset", () => {
+    for (const item of GALLERY_ITEMS) {
+      expect(typeof item.imageName).toBe("string");
+      expect(item.imageName.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("webpSrcSet offers 400/800/1200 widths plus the original", () => {
+    const srcSet = webpSrcSet("hero-ridge-light");
+    expect(srcSet).toContain("hero-ridge-light-400w.webp 400w");
+    expect(srcSet).toContain("hero-ridge-light-800w.webp 800w");
+    expect(srcSet).toContain("hero-ridge-light-1200w.webp 1200w");
+    expect(srcSet).toContain("hero-ridge-light.webp 1672w");
+  });
+
+  it("webpSrcSet does not advertise widths wider than the source", () => {
+    // guide-andrey.jpg is 960px wide, so a 1200w candidate would be a lie.
+    const srcSet = webpSrcSet("guide-andrey");
+    expect(srcSet).not.toContain("1200w");
+    expect(srcSet).toContain("guide-andrey.webp 960w");
+  });
+
+  it("jpgFallback points at the JPEG original", () => {
+    expect(jpgFallback("rafting")).toContain("assets/img/rafting.jpg");
   });
 });

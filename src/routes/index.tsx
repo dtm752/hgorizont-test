@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { FaqSection } from "@/components/FaqSection";
 import { Picture } from "@/components/Picture";
+import { StructuredData } from "@/components/StructuredData";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -479,7 +480,14 @@ function HomePage() {
               </div>
               <Link
                 to="/booking"
-                className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-sand uppercase hover:text-graphite-foreground"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-sand/70 bg-sand px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-sand/85"
+              >
+                <span>Собрать заявку за минуту</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/booking"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-sand uppercase hover:text-graphite-foreground"
               >
                 <span>Как проходит запись</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -489,6 +497,7 @@ function HomePage() {
         </section>
       </main>
 
+      <StructuredData />
       <SiteFooter lang="ru" />
     </div>
   );
