@@ -38,3 +38,6 @@ coverage/
 
 # AgentTeams runtime state
 .agent-teams/
+
+# Временные файлы
+.tmp_*
