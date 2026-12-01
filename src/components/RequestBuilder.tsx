@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, CalendarDays, Check, Copy, MessageCircle, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, Copy, Users } from "lucide-react";
 import { CONTACTS } from "@/data/site-data";
 
 const ROUTE_OPTIONS = [
@@ -41,8 +41,6 @@ export function RequestBuilder() {
     lines.push("Подскажите, пожалуйста, свободные даты, стоимость и что взять с собой.");
     return lines.join("\n");
   }, [route, date, people, name, comment]);
-
-  const whatsappHref = `${CONTACTS.whatsappUrl}&text=${encodeURIComponent(message)}`;
 
   const copyMessage = async () => {
     try {
@@ -172,43 +170,36 @@ export function RequestBuilder() {
             {message}
           </pre>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>Отправить в WhatsApp</span>
-            </a>
+          <div className="mt-4 grid gap-3">
             <button
               type="button"
               onClick={copyMessage}
-              className="inline-flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary"
+              className="inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
             >
               {copied ? (
-                <Check className="h-4 w-4 text-turquoise" />
+                <Check className="h-4 w-4" />
               ) : (
                 <Copy className="h-4 w-4" />
               )}
-              <span>{copied ? "Скопировано" : "Скопировать"}</span>
+              <span>{copied ? "Заявка скопирована" : "Скопировать заявку"}</span>
             </button>
-            <a
-              href={CONTACTS.vkUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary"
-            >
-              <span>Открыть ВКонтакте</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href={CONTACTS.phonePrimaryHref}
-              className="inline-flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary"
-            >
-              <span>{CONTACTS.phonePrimary}</span>
-            </a>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <a
+                href={CONTACTS.vkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary"
+              >
+                <span>Открыть ВКонтакте</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href={CONTACTS.phonePrimaryHref}
+                className="inline-flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary"
+              >
+                <span>{CONTACTS.phonePrimary}</span>
+              </a>
+            </div>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             Для ВКонтакте: нажмите «Скопировать», затем «Открыть ВКонтакте» и вставьте текст в

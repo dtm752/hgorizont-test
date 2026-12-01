@@ -546,15 +546,6 @@ function HomePage() {
                   <span>ВКонтакте · Андрей Иванюта</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <a
-                  href={CONTACTS.orgsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-graphite-foreground/25 px-4 py-3 text-sm font-medium hover:border-turquoise-soft hover:text-turquoise-soft"
-                >
-                  <span>Страница организации · cryst-horizon.orgs.biz</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
               </div>
               <Link
                 to="/booking"

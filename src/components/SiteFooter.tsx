@@ -18,7 +18,7 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
   }, [lang]);
 
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border pb-16 lg:pb-0">
       <div className="bg-stone-surface text-foreground">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <Link
@@ -170,17 +170,6 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                   className="inline-flex items-center gap-1 hover:text-turquoise-soft"
                 >
                   <span>{t("footer.vk")}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CONTACTS.orgsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-turquoise-soft"
-                >
-                  <span>{t("footer.orgs")}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </li>

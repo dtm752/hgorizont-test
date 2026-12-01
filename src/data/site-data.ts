@@ -76,7 +76,6 @@ export const CONTACTS = {
   phoneSecondaryHref: "tel:+79188936180",
   vkUrl: "https://vk.ru/ivaniutaandrei",
   orgsUrl: "https://cryst-horizon.orgs.biz/",
-  whatsappUrl: "https://api.whatsapp.com/send?phone=79177936180",
   regionRu: "Белорецк · Республика Башкортостан · Южный Урал",
   regionEn: "Beloretsk · Republic of Bashkortostan · Southern Urals",
 } as const;
