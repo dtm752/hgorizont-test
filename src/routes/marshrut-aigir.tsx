@@ -21,6 +21,10 @@ export const Route = createFileRoute("/marshrut-aigir")({
       },
       { property: "og:url", content: "https://khrustalny-gorizont.ru/marshrut-aigir" },
       { property: "og:type", content: "article" },
+      {
+        property: "og:image",
+        content: "https://khrustalny-gorizont.ru/assets/img/webp/aigir-real.webp",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/marshrut-aigir" }],

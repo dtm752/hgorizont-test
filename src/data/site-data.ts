@@ -35,9 +35,28 @@ export function jpgFallback(name: string): string {
   return `${BASE}assets/img/${name}.jpg`;
 }
 
+/** Канонический адрес сайта: используется в canonical, og:url, JSON-LD и sitemap. */
+export const SITE_URL = "https://khrustalny-gorizont.ru";
+
+/** Обложка для превью в соцсетях и мессенджерах (1200x630). */
+export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
+
+/**
+ * Логотип и его производные.
+ * - `header` — лок-ап без подписи «Горы. Реки. Люди.»: в шапке название читается,
+ *   а трёхпиксельная подпись превращалась в шум.
+ * - `full` — полный утверждённый лок-ап для подвала и микроразметки.
+ */
+export const LOGO = {
+  header: `${BASE}assets/logo-header.webp`,
+  headerSrcSet: `${BASE}assets/logo-header.webp 320w, ${BASE}assets/logo-header-640.webp 640w`,
+  full: `${BASE}assets/logo-approved.webp`,
+  fullSrcSet: `${BASE}assets/logo-approved.webp 320w, ${BASE}assets/logo-approved-640.webp 640w`,
+} as const;
+
 export const ASSETS = {
-  logo: import.meta.env.BASE_URL + "assets/logo-approved.webp",
-  logoOriginal: import.meta.env.BASE_URL + "assets/logo-approved.webp",
+  logo: LOGO.full,
+  logoOriginal: LOGO.full,
   heroRidge: import.meta.env.BASE_URL + "assets/img/hero-ridge-light.jpg",
   yalangas: import.meta.env.BASE_URL + "assets/img/yalangas-ridge.jpg",
   aigir: import.meta.env.BASE_URL + "assets/img/aigir-real.jpg",

@@ -6,6 +6,9 @@ import {
   GALLERY_ITEMS,
   HEADER_QUOTE,
   jpgFallback,
+  LOGO,
+  OG_IMAGE,
+  SITE_URL,
   webpSrcSet,
 } from "@/data/site-data";
 
@@ -83,5 +86,28 @@ describe("responsive images", () => {
 
   it("jpgFallback points at the JPEG original", () => {
     expect(jpgFallback("rafting")).toContain("assets/img/rafting.jpg");
+  });
+});
+
+describe("brand assets", () => {
+  it("logo assets are built from BASE_URL so they survive the GitHub Pages subpath", () => {
+    // Hardcoding "/assets/..." breaks on Pages, where the app lives under
+    // /khrustalny-gorizont-test/. Both logo URLs must go through BASE_URL.
+    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-header.webp`);
+    expect(LOGO.full).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
+  });
+
+  it("logo srcsets offer a 2x candidate", () => {
+    expect(LOGO.headerSrcSet).toContain("logo-header-640.webp 640w");
+    expect(LOGO.fullSrcSet).toContain("logo-approved-640.webp 640w");
+  });
+
+  it("ASSETS.logo points at the full lockup", () => {
+    expect(ASSETS.logo).toBe(LOGO.full);
+  });
+
+  it("social card and canonical site URL are absolute", () => {
+    expect(SITE_URL).toMatch(/^https:\/\//);
+    expect(OG_IMAGE).toBe(`${SITE_URL}/assets/og-image.jpg`);
   });
 });

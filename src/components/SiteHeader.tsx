@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ASSETS, HEADER_QUOTE } from "@/data/site-data";
+import { LOGO } from "@/data/site-data";
 
 interface SiteHeaderProps {
   lang?: "ru" | "en";
@@ -11,33 +11,24 @@ interface SiteHeaderProps {
 export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
   const isEn = lang === "en";
+  const homePath = isEn ? "/en" : "/";
   const { t } = useTranslation();
 
-  const navLinks = isEn
-    ? [
-        { href: "/en#routes", label: t("header.nav.routes") },
-        { href: "/en#river", label: t("header.nav.river") },
-        { href: "/en#multiday", label: t("header.nav.multiday") },
-        { href: "/en#guide", label: t("header.nav.guide") },
-        { href: "/en#approach", label: t("header.nav.approach") },
-        { href: "/en#faq", label: t("header.nav.faq") },
-        { href: "/en#gallery", label: t("header.nav.gallery") },
-      ]
-    : [
-        { href: "/#routes", label: t("header.nav.routes") },
-        { href: "/#river", label: t("header.nav.river") },
-        { href: "/#multiday", label: t("header.nav.multiday") },
-        { href: "/#guide", label: t("header.nav.guide") },
-        { href: "/#approach", label: t("header.nav.approach") },
-        { href: "/#faq", label: t("header.nav.faq") },
-        { href: "/#gallery", label: t("header.nav.gallery") },
-      ];
+  const navLinks = [
+    { hash: "routes", label: t("header.nav.routes") },
+    { hash: "river", label: t("header.nav.river") },
+    { hash: "multiday", label: t("header.nav.multiday") },
+    { hash: "guide", label: t("header.nav.guide") },
+    { hash: "approach", label: t("header.nav.approach") },
+    { hash: "faq", label: t("header.nav.faq") },
+    { hash: "gallery", label: t("header.nav.gallery") },
+  ];
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-8 sm:py-2 lg:flex lg:justify-between lg:gap-6">
         <Link
-          to={isEn ? "/en" : "/"}
+          to={homePath}
           className="flex min-w-0 shrink-0 items-center"
           aria-label={
             isEn
@@ -46,11 +37,14 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           }
         >
           <img
-            src={ASSETS.logo}
+            src={LOGO.header}
+            srcSet={LOGO.headerSrcSet}
+            sizes="(min-width: 640px) 178px, 148px"
             alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-            className="h-[56px] w-auto max-w-[148px] object-contain object-left sm:h-[68px] sm:max-w-[178px]"
-            width={152}
-            height={68}
+            className="h-[52px] w-auto max-w-[150px] object-contain object-left sm:h-[62px] sm:max-w-[180px]"
+            width={320}
+            height={122}
+            decoding="async"
           />
         </Link>
 
@@ -59,13 +53,14 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           aria-label={isEn ? t("header.primaryNavigation") : t("header.mainNavigation")}
         >
           {navLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
+            <Link
+              key={item.hash}
+              to={homePath}
+              hash={item.hash}
               className="py-2 text-[13px] font-medium tracking-wide text-foreground transition-colors hover:text-turquoise"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -96,12 +91,13 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
               {t("common.en")}
             </Link>
           </div>
-          <a
-            href={isEn ? "/en#contacts" : "/#contacts"}
+          <Link
+            to={homePath}
+            hash="contacts"
             className="inline-flex min-h-11 items-center justify-center border border-primary bg-primary px-5 text-[13px] font-medium tracking-wide text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
           >
             {isEn ? t("footer.ctaEn") : t("footer.ctaRu")}
-          </a>
+          </Link>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
@@ -146,23 +142,25 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         >
           <div className="flex flex-col divide-y divide-border">
             {navLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
+              <Link
+                key={item.hash}
+                to={homePath}
+                hash={item.hash}
                 onClick={() => setOpen(false)}
                 className="py-3 text-sm font-medium text-foreground transition-colors hover:text-turquoise"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="pt-4">
-              <a
-                href={isEn ? "/en#contacts" : "/#contacts"}
+              <Link
+                to={homePath}
+                hash="contacts"
                 onClick={() => setOpen(false)}
                 className="flex w-full items-center justify-center bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
               >
                 {isEn ? t("footer.ctaEn") : t("footer.ctaRu")}
-              </a>
+              </Link>
             </div>
           </div>
         </nav>

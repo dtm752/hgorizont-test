@@ -5,6 +5,7 @@ import {
   DAY_ROUTES,
   FAQ_RU,
   MULTIDAY_TRIPS_RU,
+  OG_IMAGE,
 } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -30,7 +31,12 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:url", content: "https://khrustalny-gorizont.ru/" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:site_name", content: "Хрустальный Горизонт" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/" }],
   }),

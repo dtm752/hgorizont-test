@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ASSETS } from "@/data/site-data";
+import { CONTACTS, LOGO } from "@/data/site-data";
 
 interface SiteFooterProps {
   lang?: "ru" | "en";
@@ -25,11 +25,14 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
             }
           >
             <img
-              src={"/assets/logo-approved.webp"}
+              src={LOGO.full}
+              srcSet={LOGO.fullSrcSet}
+              sizes="(min-width: 640px) 210px, 170px"
               alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-              className="h-16 w-auto object-contain sm:h-[74px]"
-              width={165}
-              height={74}
+              className="h-[70px] w-auto object-contain sm:h-[86px]"
+              width={320}
+              height={143}
+              decoding="async"
             />
           </Link>
           <div className="max-w-md sm:text-right">
@@ -69,9 +72,13 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
-                <a href={isEn ? "/en#river" : "/#river"} className="hover:text-turquoise-soft">
+                <Link
+                  to={isEn ? "/en" : "/"}
+                  hash="river"
+                  className="hover:text-turquoise-soft"
+                >
                   {isEn ? t("footer.riverEn") : t("footer.riverRu")}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -110,18 +117,18 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-graphite-foreground/85">
               <li>
-                <a href={"+79177936180"} className="hover:text-turquoise-soft">
-                  {t("footer.phonePrimary")}
+                <a href={CONTACTS.phonePrimaryHref} className="hover:text-turquoise-soft">
+                  {CONTACTS.phonePrimary}
                 </a>
               </li>
               <li>
-                <a href={"+79188936180"} className="hover:text-turquoise-soft">
-                  {t("footer.phoneSecondary")}
+                <a href={CONTACTS.phoneSecondaryHref} className="hover:text-turquoise-soft">
+                  {CONTACTS.phoneSecondary}
                 </a>
               </li>
               <li>
                 <a
-                  href="https://vk.ru/ivaniutaandrei"
+                  href={CONTACTS.vkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-turquoise-soft"
@@ -132,7 +139,7 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
               </li>
               <li>
                 <a
-                  href="https://cryst-horizon.orgs.biz"
+                  href={CONTACTS.orgsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-turquoise-soft"
