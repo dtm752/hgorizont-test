@@ -39,6 +39,54 @@ const POINTS = [
   "Группа до 15 человек · выезд из Белорецка · даты и цена по запросу",
 ];
 
+const WINTER_FAQ = [
+  {
+    q: "Нужны ли свои снегоступы?",
+    a: "Обсуждаем до выезда: часть снаряжения можно взять в аренду, наличие уточняется. Обувь и тёплые слои — личные, их не выдаём.",
+  },
+  {
+    q: "Что надеть зимой в горы?",
+    a: "Три слоя: термобельё, утепляющий слой и мембранная куртка, плюс шапка, перчатки и запасные носки. Полный список присылаем после подтверждения участия, под конкретный маршрут и прогноз.",
+  },
+  {
+    q: "А если сильный мороз?",
+    a: "Выход переносится: при штормовом прогнозе или сильном ветре идти в горы не нужно. Решение принимает гид, условия переноса фиксируются до подтверждения участия.",
+  },
+];
+
+function WinterStructuredData() {
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: "Зимние выходы в горы Южного Урала",
+        serviceType: "Зимний поход с гидом-проводником",
+        provider: { "@id": "https://hgorizont.ru/#organization" },
+        areaServed: { "@type": "Place", name: "Южный Урал, Республика Башкортостан" },
+        url: "https://hgorizont.ru/zima",
+        description:
+          "Зимние походы по Южному Уралу из Белорецка: заснеженные хребты, короткий световой день, группа до 15 человек.",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: WINTER_FAQ.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
 function WinterPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -124,9 +172,26 @@ function WinterPage() {
             </aside>
           </div>
         </section>
+
+        <section className="border-t border-border bg-card py-14 sm:py-20">
+          <div className="mx-auto max-w-3xl px-4 sm:px-8">
+            <h2 className="text-3xl font-semibold sm:text-4xl">Частые вопросы</h2>
+            <div className="mt-6 divide-y divide-border border-y border-border">
+              {WINTER_FAQ.map((item) => (
+                <div key={item.q} className="py-5">
+                  <h3 className="text-base font-semibold">{item.q}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter lang="ru" />
+      <WinterStructuredData />
     </div>
   );
 }

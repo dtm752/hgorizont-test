@@ -357,13 +357,22 @@ function HomePage() {
                 кому оно подходит и в каком оно состоянии.
               </p>
             </div>
-            <Link
-              to="/napravleniya"
-              className="inline-flex shrink-0 items-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
-            >
-              <span>Все проекты</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            <div className="flex shrink-0 flex-col gap-3">
+              <Link
+                to="/napravleniya"
+                className="inline-flex items-center justify-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
+              >
+                <span>Все проекты</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/zima"
+                className="inline-flex items-center justify-center gap-2 border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
+              >
+                <span>Зимние выходы</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
 
