@@ -115,6 +115,11 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
+                <Link to="/inogorodnim" className="hover:text-turquoise-soft">
+                  {isEn ? "Coming from another city" : "Иногородним"}
+                </Link>
+              </li>
+              <li>
                 <Link to="/privacy" className="hover:text-turquoise-soft">
                   {isEn ? t("footer.privacyEn") : t("footer.privacyRu")}
                 </Link>

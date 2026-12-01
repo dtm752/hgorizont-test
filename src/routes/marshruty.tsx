@@ -32,6 +32,48 @@ export const Route = createFileRoute("/marshruty")({
   component: AuthorRoutesPage,
 });
 
+function AuthorRoutesStructuredData() {
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        name: "Авторские маршруты «Хрустального горизонта»",
+        numberOfItems: AUTHOR_ROUTES.length,
+        itemListElement: AUTHOR_ROUTES.map((route, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "TouristTrip",
+            name: route.title,
+            description: route.pitch,
+            touristType: route.forWhom,
+            provider: { "@id": "https://hgorizont.ru/#organization" },
+            itinerary: {
+              "@type": "ItemList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  item: {
+                    "@type": "TouristAttraction",
+                    name: route.title,
+                    description: `${route.duration}. ${route.forWhom}`,
+                  },
+                },
+              ],
+            },
+          },
+        })),
+      },
+    ],
+  };
+
+  const json = JSON.stringify(graph).replace(/</g, "\\u003c");
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}
+
 function AuthorRoutesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -128,6 +170,7 @@ function AuthorRoutesPage() {
       </main>
 
       <SiteFooter lang="ru" />
+      <AuthorRoutesStructuredData />
     </div>
   );
 }

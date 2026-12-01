@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as InogorodnimRouteImport } from './routes/inogorodnim'
 import { Route as MarshrutAigirRouteImport } from './routes/marshrut-aigir'
 import { Route as MarshrutYalangasRouteImport } from './routes/marshrut-yalangas'
 import { Route as MarshrutYandykRouteImport } from './routes/marshrut-yandyk'
@@ -34,6 +35,11 @@ const BookingRoute = BookingRouteImport.update({
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InogorodnimRoute = InogorodnimRouteImport.update({
+  id: '/inogorodnim',
+  path: '/inogorodnim',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarshrutAigirRoute = MarshrutAigirRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/inogorodnim': typeof InogorodnimRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/inogorodnim': typeof InogorodnimRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/inogorodnim': typeof InogorodnimRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/inogorodnim'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/inogorodnim'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/inogorodnim'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingRoute: typeof BookingRoute
   EnRoute: typeof EnRoute
+  InogorodnimRoute: typeof InogorodnimRoute
   MarshrutAigirRoute: typeof MarshrutAigirRoute
   MarshrutYalangasRoute: typeof MarshrutYalangasRoute
   MarshrutYandykRoute: typeof MarshrutYandykRoute
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inogorodnim': {
+      id: '/inogorodnim'
+      path: '/inogorodnim'
+      fullPath: '/inogorodnim'
+      preLoaderRoute: typeof InogorodnimRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marshrut-aigir': {
@@ -259,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookingRoute: BookingRoute,
   EnRoute: EnRoute,
+  InogorodnimRoute: InogorodnimRoute,
   MarshrutAigirRoute: MarshrutAigirRoute,
   MarshrutYalangasRoute: MarshrutYalangasRoute,
   MarshrutYandykRoute: MarshrutYandykRoute,
