@@ -91,6 +91,16 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                   {t("header.nav.directions")}
                 </Link>
               </li>
+              <li>
+                <Link to="/marshruty" className="hover:text-turquoise-soft">
+                  {isEn ? "Author routes" : "Авторские маршруты"}
+                </Link>
+              </li>
+              <li>
+                <Link to="/programmy" className="hover:text-turquoise-soft">
+                  {isEn ? "Programs" : "Программы"}
+                </Link>
+              </li>
             </ul>
           </div>
 

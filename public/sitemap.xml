@@ -1,55 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://khrustalny-gorizont.ru/</loc>
+    <loc>https://hgorizont.ru/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/en</loc>
+    <loc>https://hgorizont.ru/en</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/napravleniya</loc>
+    <loc>https://hgorizont.ru/napravleniya</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/booking</loc>
+    <loc>https://hgorizont.ru/marshruty</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hgorizont.ru/programmy</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/offer</loc>
+    <loc>https://hgorizont.ru/booking</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hgorizont.ru/offer</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/privacy</loc>
+    <loc>https://hgorizont.ru/privacy</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/marshrut-yalangas</loc>
+    <loc>https://hgorizont.ru/marshrut-yalangas</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/marshrut-aigir</loc>
+    <loc>https://hgorizont.ru/marshrut-aigir</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://khrustalny-gorizont.ru/marshrut-yandyk</loc>
+    <loc>https://hgorizont.ru/marshrut-yandyk</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

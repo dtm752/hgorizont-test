@@ -15,9 +15,11 @@ import { Route as EnRouteImport } from './routes/en'
 import { Route as MarshrutAigirRouteImport } from './routes/marshrut-aigir'
 import { Route as MarshrutYalangasRouteImport } from './routes/marshrut-yalangas'
 import { Route as MarshrutYandykRouteImport } from './routes/marshrut-yandyk'
+import { Route as MarshrutyRouteImport } from './routes/marshruty'
 import { Route as NapravleniyaRouteImport } from './routes/napravleniya'
 import { Route as OfferRouteImport } from './routes/offer'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProgrammyRouteImport } from './routes/programmy'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -49,6 +51,11 @@ const MarshrutYandykRoute = MarshrutYandykRouteImport.update({
   path: '/marshrut-yandyk',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarshrutyRoute = MarshrutyRouteImport.update({
+  id: '/marshruty',
+  path: '/marshruty',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NapravleniyaRoute = NapravleniyaRouteImport.update({
   id: '/napravleniya',
   path: '/napravleniya',
@@ -64,6 +71,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProgrammyRoute = ProgrammyRouteImport.update({
+  id: '/programmy',
+  path: '/programmy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -72,9 +84,11 @@ export interface FileRoutesByFullPath {
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
+  '/marshruty': typeof MarshrutyRoute
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
   '/privacy': typeof PrivacyRoute
+  '/programmy': typeof ProgrammyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -83,9 +97,11 @@ export interface FileRoutesByTo {
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
+  '/marshruty': typeof MarshrutyRoute
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
   '/privacy': typeof PrivacyRoute
+  '/programmy': typeof ProgrammyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -95,9 +111,11 @@ export interface FileRoutesById {
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
+  '/marshruty': typeof MarshrutyRoute
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
   '/privacy': typeof PrivacyRoute
+  '/programmy': typeof ProgrammyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -108,9 +126,11 @@ export interface FileRouteTypes {
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
+    | '/marshruty'
     | '/napravleniya'
     | '/offer'
     | '/privacy'
+    | '/programmy'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -119,9 +139,11 @@ export interface FileRouteTypes {
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
+    | '/marshruty'
     | '/napravleniya'
     | '/offer'
     | '/privacy'
+    | '/programmy'
   id:
     | '__root__'
     | '/'
@@ -130,9 +152,11 @@ export interface FileRouteTypes {
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
+    | '/marshruty'
     | '/napravleniya'
     | '/offer'
     | '/privacy'
+    | '/programmy'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -142,9 +166,11 @@ export interface RootRouteChildren {
   MarshrutAigirRoute: typeof MarshrutAigirRoute
   MarshrutYalangasRoute: typeof MarshrutYalangasRoute
   MarshrutYandykRoute: typeof MarshrutYandykRoute
+  MarshrutyRoute: typeof MarshrutyRoute
   NapravleniyaRoute: typeof NapravleniyaRoute
   OfferRoute: typeof OfferRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProgrammyRoute: typeof ProgrammyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -191,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarshrutYandykRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marshruty': {
+      id: '/marshruty'
+      path: '/marshruty'
+      fullPath: '/marshruty'
+      preLoaderRoute: typeof MarshrutyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/napravleniya': {
       id: '/napravleniya'
       path: '/napravleniya'
@@ -212,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/programmy': {
+      id: '/programmy'
+      path: '/programmy'
+      fullPath: '/programmy'
+      preLoaderRoute: typeof ProgrammyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -222,9 +262,11 @@ const rootRouteChildren: RootRouteChildren = {
   MarshrutAigirRoute: MarshrutAigirRoute,
   MarshrutYalangasRoute: MarshrutYalangasRoute,
   MarshrutYandykRoute: MarshrutYandykRoute,
+  MarshrutyRoute: MarshrutyRoute,
   NapravleniyaRoute: NapravleniyaRoute,
   OfferRoute: OfferRoute,
   PrivacyRoute: PrivacyRoute,
+  ProgrammyRoute: ProgrammyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

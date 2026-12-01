@@ -1,6 +1,6 @@
 import { DAY_ROUTES, FAQ_RU } from "@/data/site-data";
 
-const SITE = "https://khrustalny-gorizont.ru";
+const SITE = "https://hgorizont.ru";
 
 /**
  * Микроразметка Schema.org для главной страницы: карточки маршрутов как

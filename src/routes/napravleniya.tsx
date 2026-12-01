@@ -19,7 +19,7 @@ export const Route = createFileRoute("/napravleniya")({
         content:
           "Полный портфель: от однодневного Ялангаса до Киргизии на 8–9 дней. Кому подходит, формат и статус каждого направления.",
       },
-      { property: "og:url", content: "https://khrustalny-gorizont.ru/napravleniya" },
+      { property: "og:url", content: "https://hgorizont.ru/napravleniya" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/napravleniya")({
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
-      { rel: "canonical", href: "https://khrustalny-gorizont.ru/napravleniya" },
+      { rel: "canonical", href: "https://hgorizont.ru/napravleniya" },
     ],
   }),
   component: DirectionsPage,
@@ -52,6 +52,22 @@ function DirectionsPage() {
               что идёт сейчас, и то, что готовится. У каждого направления честно
               указано, кому оно подходит и в каком оно состоянии.
             </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                to="/programmy"
+                className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
+              >
+                <span>Смотреть программы</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/marshruty"
+                className="inline-flex items-center gap-2 border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
+              >
+                <span>Авторские маршруты</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
 

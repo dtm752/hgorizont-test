@@ -6,6 +6,8 @@ const expectedRoutes = [
   "/",
   "/en",
   "/napravleniya",
+  "/programmy",
+  "/marshruty",
   "/booking",
   "/privacy",
   "/offer",
@@ -22,7 +24,7 @@ describe("route structure", () => {
   });
 
   it("route count matches expected", () => {
-    expect(expectedRoutes).toHaveLength(9);
+    expect(expectedRoutes).toHaveLength(11);
   });
 
   it("sitemap lists exactly the known routes", () => {

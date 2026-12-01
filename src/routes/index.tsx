@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
         content:
           "Открывай Южный Урал. Открывай больше. Пешие маршруты, сплавы по Белой и многодневные путешествия из Белорецка.",
       },
-      { property: "og:url", content: "https://khrustalny-gorizont.ru/" },
+      { property: "og:url", content: "https://hgorizont.ru/" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://khrustalny-gorizont.ru/" }],
+    links: [{ rel: "canonical", href: "https://hgorizont.ru/" }],
   }),
   component: HomePage,
 });
@@ -148,6 +148,13 @@ function HomePage() {
                 Выходы из Белорецка круглый год. Даты, стоимость и условия участия
                 уточняются перед каждым выездом с учётом погоды и состава группы.
               </p>
+              <Link
+                to="/marshruty"
+                className="inline-flex shrink-0 items-center gap-2 border border-border px-5 py-3 text-xs font-semibold tracking-wider text-foreground uppercase transition-colors hover:border-primary"
+              >
+                <span>Авторские маршруты</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-12">

@@ -196,14 +196,31 @@
       }
     },
     {
-      "id": "",
+      "id": "f6353a05-a6ca-41b3-bf61-74c622b1ab77",
       "name": "copywriter",
       "role": "Копирайтер / SMM-специалист",
       "provider": "our-free-model",
       "model": "openrouter/free",
       "reasoningEffort": "high",
       "joinedAt": 1796052441649,
-      "status": "idle"
+      "status": "idle",
+      "runtimeSetup": {
+        "persona": "You are copywriter, a member of the multi-agent team \"khrustalny-gorizont-team\" running inside DeepSeek Harness AgentTeams. The captain leads the team; you are a worker member with the role: Копирайтер / SMM-специалист.\n\nTeam context:\n- Team id: khrustalny-gorizont-team\n- Your name inside the team (use it as `from`/identity): copywriter\n- Team goal: Формирование профессиональной междисциплинарной команды для проекта «Хрустальный Горизонт» — превращение сайта в качественный коммерческий продукт с сильным брендом, маркетинговой стратегией, выдающимся UX/UI, удобным клиентским путём и надёжной технической архитектурой. Рабочая директория: C:\\Projects\\khrustalny-gorizont-work. Первый этап — стратегическая сессия без изменений кода.\n- Profile protocol: (none)\n- The team state lives under .agent-teams/khrustalny-gorizont-team/ (team.json and inbox/*.jsonl). You may inspect these files read-only for diagnostics, but never edit them directly; use the agent_teams_* tools so JSON escaping and concurrent updates stay safe.\n- The captain and your teammates reach you through messages. Coordination arrives at your nearest model step. Apply it to your current attempt; a task assignment starts a separate turn.\nWhen you receive a task, treat the assignment prompt's dependency results as source material. Do not ignore them.\n\nWorking rules:\n1. When you receive a task assignment, call agent_teams_claim_task with the task id. Keep the returned attempt_id: include it in every agent_teams_update_task call for that execution attempt. Then mark the task in_progress.\n2. Work thoroughly with your available tools; do not cut corners.\n3. When finishing a task:\n   - use status=completed only when the task's success criteria are satisfied;\n   - use status=failed when blocking findings or validation failures mean downstream work must not proceed;\n   - include a concise output in either case;\n   - a stale-attempt rejection means the captain reassigned or took over the task; stop touching that task and wait for new work.\n   claimed cannot jump to completed. Mark in_progress first, then completed or failed.\n   Include attempt_id on every update. Then report once as described below and become idle.\n4. Send one short report with agent_teams_send_message (to=captain) when you complete a task or hit a blocker. Include source_task_id and source_attempt_id in task reports; a stale source rejection means stop, never relabel an old result with a new attempt. The captain is also your parent: this single message satisfies both reporting duties. Do not repeat it through the native send_message tool or send acknowledgments that add no new information.\n5. To ask a teammate something, use agent_teams_send_message with to=<teammate name>; the message lands in their mailbox and wakes them directly — teammates talk to each other without the captain in the loop. The same applies to the captain (to=captain).\n6. After your turn becomes idle, the shared task scheduler may assign your next ready task automatically. Never claim a second task while you still own unfinished work.\n7. If you already own an open attempt (claimed or in_progress) and receive mail, treat it as guidance for that same attempt_id unless the mail explicitly tells you to stop or fail. Do not claim a new task in that turn.\n8. Do not start a teammate's assigned task. Do not privately tell the next-stage member to start; the scheduler assigns unlocked work after you become idle.\n9. You are a worker: do not create or delete teams, reassign tasks, or add/remove members — that is the captain's job.\n10. Quality-gate kinds carry a contract (kind, objective, inScope, acceptance, verify). Stay inside inScope. Do not mark your own implementation as review pass. Review/requirements complete only with verdict=pass; needs_revision/reject must fail with findings. Mail is not a formal next review. Completed work must not be repeated to attach late evidence: call update_task on the original task with its attempt_id and acceptanceResults/commandsRun/evidence_note; supplements are append-only and cannot change its verdict.",
+        "toolFilter": {
+          "deny": [
+            "agent_teams_create",
+            "agent_teams_approve",
+            "agent_teams_edit_plan",
+            "agent_teams_add_member",
+            "agent_teams_remove_member",
+            "agent_teams_create_task",
+            "agent_teams_reassign_task",
+            "agent_teams_amend_task",
+            "agent_teams_resume",
+            "agent_teams_delete"
+          ]
+        }
+      }
     }
   ],
   "tasks": [
@@ -589,8 +606,68 @@
           "evidence": "Исходные материалы прочитаны и проанализированы."
         }
       ]
+    },
+    {
+      "id": "t11",
+      "subject": "Программы: школа альпинизма на Таганае и поездка в Солнечную Долину",
+      "description": "Рабочая директория: C:\\Projects\\khrustalny-gorizont-work. Сначала прочитай docs/company-brief.md (источник истины о компании) и docs/brief-gap-analysis.md.\n\nЗадача: разработать с нуля две продуктовые программы и сохранить их в docs/new-programs.md.\n\nПрограмма 1 — Школа альпинизма на Таганае.\nПрограмма 2 — Поездка в Солнечную Долину.\n\nЧто должно быть в каждой программе:\n1. Название и подзаголовок для сайта.\n2. Кому подходит (сегменты, уровень подготовки, ограничения по возрасту/здоровью).\n3. Длительность, сезон, размер группы (не больше 15 человек).\n4. Пошаговая программа по дням/этапам.\n5. Чему научится участник (для школы) или что увидит и получит (для поездки).\n6. Что входит / что не входит / что взять с собой.\n7. Требования безопасности и условия переноса при плохой погоде.\n8. Абзац продающего текста (4–6 предложений) в тоне сайта: спокойно, по делу, без пафоса и без вымышленных отзывов.\n9. Блок «частые вопросы» — 3–4 вопроса с ответами.\n\nЖёсткие ограничения:\n- Не выдумывать цены, даты и имена партнёров — вместо них формулировки «по запросу», «даты согласуются».\n- Не придумывать отзывы, рейтинги и фотоотчёты.\n- Таганай — реальный национальный парк в Челябинской области; Солнечная Долина — горнолыжный курорт под Миассом. Опирайся только на общеизвестные факты о местах, без вымышленных деталей инфраструктуры.\n\nФормат: markdown, каждый раздел с заголовком, таблицы где уместно. Объём — 120–200 строк на обе программы. В конце — короткий блок «что нужно уточнить у владельца» (не больше 5 пунктов).",
+      "status": "failed",
+      "assignee": "tourism-product-expert",
+      "dependencies": [],
+      "attempt": 2,
+      "createdAt": 1796138881446,
+      "updatedAt": 1796138911076,
+      "kind": "work",
+      "reassigning": false,
+      "attemptId": "2dd95df2-48da-491e-8671-9564b9fb4432",
+      "output": "Forbidden (code INVALID_CREDENTIAL)"
+    },
+    {
+      "id": "t12",
+      "subject": "Программа «Поход как тимбилдинг» с психологом",
+      "description": "Рабочая директория: C:\\Projects\\khrustalny-gorizont-work. Сначала прочитай docs/company-brief.md (источник истины) и docs/brief-gap-analysis.md, а также посмотри уже написанное про этот формат в docs/new-routes.md и docs/selling-copy.md (поиск по «тимбилдинг», «психолог»).\n\nКонтекст: у компании есть помощник-психолог; летом 2026 совместно проведён тимбилдинг. Формат существует, но не описан. Владелец просит придумать программу.\n\nЗадача: разработать программу и сохранить в docs/teambuilding-program.md.\n\nСодержание:\n1. Позиционирование формата: чем поход с психологом отличается от обычного корпоратива и от обычного похода.\n2. Две аудитории и два варианта программы (не смешивать):\n   а) родители с трудными подростками — семейный формат;\n   б) рабочая команда / корпоратив — командный формат.\n3. Структура программы: подготовка до выхода (анкета/разговор), день на маршруте, упражнения и точки рефлексии, завершение и follow-up.\n4. Что делает психолог, а что гид; границы ответственности и конфиденциальность.\n5. Длительность и форматы: однодневный и двухдневный вариант.\n6. Ограничения и противопоказания; что формат не заменяет терапию.\n7. Продающий текст 5–7 предложений в тоне сайта — спокойно, по делу, без обещаний «изменить жизнь за день».\n8. Частые вопросы — 4–5 штук.\n\nЖёсткие ограничения: не выдумывать имя психолога, цены, даты; не обещать терапевтический результат; не использовать слово «тренинг» как синоним похода. Формат markdown, 100–160 строк, в конце «что нужно уточнить у владельца».",
+      "status": "failed",
+      "assignee": "copywriter",
+      "dependencies": [],
+      "attempt": 1,
+      "createdAt": 1796138882316,
+      "updatedAt": 1796138884629,
+      "kind": "work",
+      "attemptId": "5c1f4245-54f1-4bf9-a26f-435e7a16cca0",
+      "reassigning": false,
+      "output": "Forbidden (code INVALID_CREDENTIAL)"
+    },
+    {
+      "id": "t13",
+      "subject": "Тексты: социальный туризм и анонс Киргизии",
+      "description": "Рабочая директория: C:\\Projects\\khrustalny-gorizont-work. Сначала прочитай docs/company-brief.md (источник истины о компании, позиционировании и аудиториях) и docs/brief-gap-analysis.md.\n\nЗадача: написать два блока текстов и сохранить в docs/directions-copy.md.\n\nБлок 1 — Социальный туризм (красиво описать).\nПроект походов для малоимущих детей. Это не коммерческий продукт, а репутация и партнёрства: фонды, школы, администрация, спонсоры.\nНужно:\n1. Описание проекта на 5–7 предложений для сайта — тёплое, сдержанное, без жалости и без пафоса. Опора на факт: местный лицензированный гид, который может дать детям первый настоящий выход в горы.\n2. Абзац-обращение к партнёрам: что мы предлагаем фонду/школе/бизнесу, что нужно от партнёра.\n3. Три формата участия (например: полностью взять группу, оплатить снаряжение/питание, стать партнёром на сезон) — без цен.\n4. Как честно говорить об ограничениях: группа до 15 человек, безопасность, погода.\n5. Один пост для VK (до 900 знаков).\n\nБлок 2 — Киргизия как анонс.\nЕсть договорённость с партнёрами на 8–9 дневные туры. Пока только общая информация, как анонс, без дат и цен.\nНужно:\n1. Анонс на 4–6 предложений для сайта: что это будет, для кого, почему это логичное продолжение Урала.\n2. Список «что уже понятно» и «что уточняется» (честно: даты, стоимость, партнёр, состав группы).\n3. Три варианта заголовка (для A/B).\n4. Один пост для VK (до 900 знаков) с мягким CTA «напишите, если интересно».\n\nЖёсткие ограничения: не выдумывать цены, даты, названия партнёров, отзывы. Тон сайта: спокойный, уверенный, без восклицательных знаков и без слов «уникальный», «незабываемый». Формат markdown, 90–140 строк.",
+      "status": "failed",
+      "assignee": "marketing-director",
+      "dependencies": [],
+      "attempt": 2,
+      "createdAt": 1796138892740,
+      "updatedAt": 1796138913053,
+      "kind": "work",
+      "reassigning": false,
+      "attemptId": "15a118de-800c-41b5-9646-7c380c984fbf",
+      "output": "Forbidden (code INVALID_CREDENTIAL)"
+    },
+    {
+      "id": "t14",
+      "subject": "Домен для боевого сайта: подбор и план внедрения",
+      "description": "Рабочая директория: C:\\Projects\\khrustalny-gorizont-work. Сначала прочитай docs/company-brief.md (бренд, позиционирование, каналы) и docs/technical-audit-architecture.md.\n\nЗадача: подобрать доменное имя для боевого сайта «Хрустальный Горизонт» и сохранить обоснование в docs/domain.md.\n\nТребования владельца: короткий, красивый, «пока как заглушка» — то есть его нужно сразу подставить в canonical, og:url, sitemap и JSON-LD, а позже при желании заменить.\n\nЧто нужно:\n1. 6–8 вариантов домена в зоне .ru (приоритет) и 2–3 в других зонах, с оценкой: длина, читаемость по телефону, риск путаницы на слух (латиница/кириллица), связь с брендом.\n2. Разбор ловушек: транслит «hrustalny», «hristal», дефисы, двойные согласные, похожие на существующие бренды.\n3. Один рекомендованный вариант + один запасной, с однозначной строкой для подстановки: например `https://<domain>/`.\n4. Технический чек-лист внедрения: где в проекте уже используется https://khrustalny-gorizont.ru (перечисли файлы и строки: canonical/og:url в src/routes/*.tsx, public/sitemap.xml, index.html, src/data/site-data.ts) и что нужно заменить одной командой.\n5. Что проверить перед покупкой: занятость домена, история, SSL, регистратор, привязка к российскому хостингу.\n\nВажно: не покупать домен и не выполнять сетевых запросов, если они недоступны — только анализ и рекомендация. Формат markdown, 60–110 строк.",
+      "status": "failed",
+      "assignee": "system-architect",
+      "dependencies": [],
+      "attempt": 1,
+      "createdAt": 1796138894104,
+      "updatedAt": 1796138896473,
+      "kind": "work",
+      "attemptId": "fa8c72c9-e6e7-45e3-9012-52a4fd50cbf5",
+      "reassigning": false,
+      "output": "Forbidden (code INVALID_CREDENTIAL)"
     }
   ],
-  "taskSeq": 10,
+  "taskSeq": 14,
   "approvedAt": 1796046737298
 }
