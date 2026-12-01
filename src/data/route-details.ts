@@ -1,3 +1,5 @@
+import { AUTHOR_ROUTE_DETAILS_2 } from "./route-details-2";
+
 export interface RouteProgramStep {
   label: string;
   text: string;
@@ -283,6 +285,15 @@ export const AUTHOR_ROUTE_DETAILS: AuthorRouteDetail[] = [
   },
 ];
 
+/**
+ * Все подробные описания: первая шестёрка из `docs/route-details.md`,
+ * вторая — из `docs/route-details-2.md`.
+ */
+export const ALL_ROUTE_DETAILS: AuthorRouteDetail[] = [
+  ...AUTHOR_ROUTE_DETAILS,
+  ...AUTHOR_ROUTE_DETAILS_2,
+];
+
 export function findRouteDetail(slug: string): AuthorRouteDetail | undefined {
-  return AUTHOR_ROUTE_DETAILS.find((detail) => detail.slug === slug);
+  return ALL_ROUTE_DETAILS.find((detail) => detail.slug === slug);
 }

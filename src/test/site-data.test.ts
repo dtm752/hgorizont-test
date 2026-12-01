@@ -14,7 +14,7 @@ import {
   TRUST_FACTS,
   webpSrcSet,
 } from "@/data/site-data";
-import { AUTHOR_ROUTE_DETAILS } from "@/data/route-details";
+import { ALL_ROUTE_DETAILS } from "@/data/route-details";
 
 describe("site-data integrity", () => {
   it("ASSETS contains all required image URLs", () => {
@@ -144,11 +144,11 @@ describe("company brief coverage", () => {
     }
   });
 
-  it("author route details cover six routes and never invent prices", () => {
-    expect(AUTHOR_ROUTE_DETAILS).toHaveLength(6);
+  it("author route details cover all twelve routes and never invent prices", () => {
+    expect(ALL_ROUTE_DETAILS).toHaveLength(12);
 
     const routeSlugs = new Set(AUTHOR_ROUTES.map((route) => route.slug));
-    for (const detail of AUTHOR_ROUTE_DETAILS) {
+    for (const detail of ALL_ROUTE_DETAILS) {
       expect(routeSlugs.has(detail.slug)).toBe(true);
       expect(detail.program.length).toBeGreaterThanOrEqual(3);
       expect(detail.faq.length).toBeGreaterThanOrEqual(3);

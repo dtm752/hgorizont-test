@@ -38,7 +38,7 @@ describe("route structure", () => {
     const detailPaths = paths.filter((path) => path.startsWith("/marshruty/"));
     const staticPaths = paths.filter((path) => !path.startsWith("/marshruty/"));
 
-    expect(detailPaths).toHaveLength(6);
+    expect(detailPaths).toHaveLength(12);
     expect(staticPaths.sort()).toEqual([...expectedRoutes].sort());
   });
 });
