@@ -5,43 +5,42 @@ interface BrandLogoProps {
 const base = import.meta.env.BASE_URL;
 
 /**
- * Логотип как типографический лок-ап: знак из favicon.svg плюс название,
- * набранное шрифтами сайта. В отличие от растрового файла 320×143 он
- * остаётся резким на любом экране и в печати.
+ * Логотип: иллюстрация из утверждённого знака (горы, останцы, река) плюс
+ * название и подпись, набранные шрифтами сайта. Текст — настоящий текст,
+ * поэтому остаётся резким на любом экране, в отличие от растрового лок-апа
+ * 320×143, где буквы были запечены в пиксели.
  */
 export function BrandLogo({ variant = "header" }: BrandLogoProps) {
   const isFooter = variant === "footer";
 
   return (
-    <span className="flex items-center gap-2.5 sm:gap-3">
+    <span className="flex flex-col items-start leading-none">
       <img
-        src={`${base}favicon.svg`}
+        src={`${base}assets/logo-art.webp`}
+        srcSet={`${base}assets/logo-art.webp 320w, ${base}assets/logo-art-2x.webp 640w`}
+        sizes={isFooter ? "220px" : "150px"}
         alt=""
         aria-hidden="true"
-        width={64}
-        height={64}
-        className={isFooter ? "h-12 w-12 shrink-0 sm:h-14 sm:w-14" : "h-9 w-9 shrink-0 sm:h-10 sm:w-10"}
+        width={320}
+        height={96}
         decoding="async"
+        className={isFooter ? "h-12 w-auto sm:h-14" : "h-8 w-auto sm:h-10"}
       />
-      <span className="flex min-w-0 flex-col leading-none">
-        <span
-          className={`font-display font-semibold uppercase text-foreground ${
-            isFooter
-              ? "text-xl tracking-[0.14em] sm:text-2xl"
-              : "text-[15px] tracking-[0.12em] sm:text-[17px]"
-          }`}
-        >
-          Хрустальный горизонт
-        </span>
-        <span
-          className={`mt-1.5 font-sans uppercase text-muted-foreground ${
-            isFooter
-              ? "text-[10px] tracking-[0.34em]"
-              : "text-[8px] tracking-[0.26em] sm:text-[9px]"
-          }`}
-        >
-          Горы · Реки · Люди
-        </span>
+      <span
+        className={`mt-2 font-display font-semibold uppercase text-foreground ${
+          isFooter
+            ? "text-xl tracking-[0.16em] sm:text-2xl"
+            : "text-[13px] tracking-[0.14em] sm:text-[15px]"
+        }`}
+      >
+        Хрустальный горизонт
+      </span>
+      <span
+        className={`mt-1 font-sans uppercase text-muted-foreground ${
+          isFooter ? "text-[10px] tracking-[0.32em]" : "text-[7.5px] tracking-[0.26em] sm:text-[8px]"
+        }`}
+      >
+        Горы · Реки · Люди
       </span>
     </span>
   );
