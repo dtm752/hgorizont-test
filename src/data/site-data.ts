@@ -14,7 +14,7 @@ const IMAGE_WIDTHS: Record<string, number> = {
   "yandyk": 1536,
   "yalangas-ridge": 1543,
   "zubchatki": 1000,
-  "aigir-real": 1200,
+  "aigir-real": 1280,
   "rafting": 1200,
   "gallery-1": 1280,
   "gallery-2": 1080,
@@ -22,6 +22,7 @@ const IMAGE_WIDTHS: Record<string, number> = {
   "gallery-4": 1080,
   "gallery-5": 1080,
   "gallery-6": 1080,
+  "quad-passengers": 1280,
 };
 
 /** Набор WebP-кандидатов (400w / 800w / 1200w / оригинал) для `<picture>`. */
@@ -172,7 +173,7 @@ export const DAY_ROUTES: DayRouteInfo[] = [
       "Маршрут к отвесным скалам-зубцам Зубы Шурале на хребте Караташ. Отсюда открывается вид на долину реки Малый Инзер и заповедные хребты Башкирии.",
     image: ASSETS.aigir,
     imageName: "aigir-real",
-    imageAltRu: "Скальный гребень Айгира в Белорецком районе",
+    imageAltRu: "Скалы над долиной реки в Белорецком районе",
     timelineRu: [
       {
         step: "01",
@@ -345,10 +346,10 @@ export const GALLERY_ITEMS = [
   {
     src: ASSETS.aigir,
     imageName: "aigir-real",
-    altRu: "Горный массив Айгир в окружении хвойных лесов",
-    altEn: "Aigir rocky peak surrounded by pine forest",
-    captionRu: "Айгир · хребет Караташ",
-    captionEn: "Aigir · Karatash Ridge",
+    altRu: "Скалы над долиной реки в Белорецком районе",
+    altEn: "Cliffs above the river valley near Beloretsk",
+    captionRu: "Скалы над рекой",
+    captionEn: "Cliffs above the river",
     featured: false,
   },
   {
@@ -372,10 +373,10 @@ export const GALLERY_ITEMS = [
   {
     src: ASSETS.quadPassengers,
     imageName: "quad-passengers",
-    altRu: "Группа на горном маршруте с техникой на Южном Урале",
-    altEn: "Travelers on an off-road ridge transfer in the Southern Urals",
-    captionRu: "Горная заброска к тропе",
-    captionEn: "Off-road transfer to the ridge",
+    altRu: "Панорама холмов Южного Урала",
+    altEn: "Panorama of the Southern Urals hills",
+    captionRu: "Холмы Южного Урала",
+    captionEn: "Southern Urals hills",
     featured: false,
   },
   // Реальные фотографии из архива походов (источник — страница организации).
