@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { LOGO } from "@/data/site-data";
+import { BrandLogo } from "@/components/BrandLogo";
 import { syncLanguage } from "@/i18n";
 
 interface SiteHeaderProps {
@@ -20,21 +20,34 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   }, [lang]);
 
   type NavItem =
-    | { label: string; hash: string; to?: undefined }
-    | { label: string; to: "/napravleniya"; hash?: undefined };
+    | { label: string; hash: string; to?: undefined; accent?: boolean }
+    | { label: string; to: "/napravleniya"; hash?: undefined; accent?: boolean };
 
   const navLinks: NavItem[] = [
     { hash: "routes", label: t("header.nav.routes") },
     { hash: "river", label: t("header.nav.river") },
-    ...(isEn
-      ? []
-      : [{ to: "/napravleniya" as const, label: t("header.nav.directions") }]),
     { hash: "multiday", label: t("header.nav.multiday") },
     { hash: "guide", label: t("header.nav.guide") },
     { hash: "approach", label: t("header.nav.approach") },
     { hash: "faq", label: t("header.nav.faq") },
     { hash: "gallery", label: t("header.nav.gallery") },
+    ...(isEn
+      ? []
+      : [
+          {
+            to: "/napravleniya" as const,
+            label: t("header.nav.directions"),
+            accent: true,
+          },
+        ]),
   ];
+
+  const navItemClass = (accent?: boolean) =>
+    `whitespace-nowrap py-2 text-[13px] font-medium tracking-wide transition-colors ${
+      accent
+        ? "text-destructive hover:text-turquoise"
+        : "text-foreground hover:text-turquoise"
+    }`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
@@ -48,16 +61,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
               : "Хрустальный Горизонт — на главную"
           }
         >
-          <img
-            src={LOGO.full}
-            srcSet={LOGO.fullSrcSet}
-            sizes="(min-width: 640px) 200px, 160px"
-            alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-            className="h-[54px] w-auto max-w-[170px] object-contain object-left sm:h-[66px] sm:max-w-[200px]"
-            width={320}
-            height={143}
-            decoding="async"
-          />
+          <BrandLogo />
         </Link>
 
         <nav
@@ -69,7 +73,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
               <Link
                 key={item.to}
                 to={item.to}
-                className="whitespace-nowrap py-2 text-[13px] font-medium tracking-wide text-foreground transition-colors hover:text-turquoise"
+                className={navItemClass(item.accent)}
               >
                 {item.label}
               </Link>
@@ -78,7 +82,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 key={item.hash}
                 to={homePath}
                 hash={item.hash}
-                className="whitespace-nowrap py-2 text-[13px] font-medium tracking-wide text-foreground transition-colors hover:text-turquoise"
+                className={navItemClass(item.accent)}
               >
                 {item.label}
               </Link>
@@ -145,7 +149,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
 
       <div className="border-t border-graphite/15 bg-graphite-deep px-4 py-1.5 text-graphite-foreground sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <p className="font-display text-[13px] italic leading-snug tracking-wide text-graphite-foreground sm:text-sm">
+          <p className="font-display text-[15px] leading-snug tracking-normal text-graphite-foreground text-balance sm:text-base">
             {t("common.headerQuote")}
           </p>
           <span className="hidden shrink-0 text-[10px] font-medium tracking-[0.2em] text-sand uppercase lg:inline">
@@ -169,7 +173,11 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className="py-3 text-sm font-medium text-foreground transition-colors hover:text-turquoise"
+                  className={`py-3 text-sm font-medium transition-colors ${
+                    item.accent
+                      ? "text-destructive hover:text-turquoise"
+                      : "text-foreground hover:text-turquoise"
+                  }`}
                 >
                   {item.label}
                 </Link>
