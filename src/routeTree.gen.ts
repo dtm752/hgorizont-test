@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as GuideRouteImport } from './routes/guide'
 import { Route as InogorodnimRouteImport } from './routes/inogorodnim'
 import { Route as MarshrutAigirRouteImport } from './routes/marshrut-aigir'
 import { Route as MarshrutYalangasRouteImport } from './routes/marshrut-yalangas'
@@ -19,6 +20,7 @@ import { Route as MarshrutYandykRouteImport } from './routes/marshrut-yandyk'
 import { Route as MarshrutyRouteImport } from './routes/marshruty'
 import { Route as NapravleniyaRouteImport } from './routes/napravleniya'
 import { Route as OfferRouteImport } from './routes/offer'
+import { Route as PodrostkiRouteImport } from './routes/podrostki'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgrammyRouteImport } from './routes/programmy'
 import { Route as MarshrutySlugRouteImport } from './routes/marshruty.$slug'
@@ -36,6 +38,11 @@ const BookingRoute = BookingRouteImport.update({
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InogorodnimRoute = InogorodnimRouteImport.update({
@@ -73,6 +80,11 @@ const OfferRoute = OfferRouteImport.update({
   path: '/offer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PodrostkiRoute = PodrostkiRouteImport.update({
+  id: '/podrostki',
+  path: '/podrostki',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -93,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
@@ -100,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
+  '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
@@ -108,6 +122,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
@@ -115,6 +130,7 @@ export interface FileRoutesByTo {
   '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
+  '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
@@ -124,6 +140,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
@@ -131,6 +148,7 @@ export interface FileRoutesById {
   '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
+  '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
@@ -141,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/guide'
     | '/inogorodnim'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
@@ -148,6 +167,7 @@ export interface FileRouteTypes {
     | '/marshruty'
     | '/napravleniya'
     | '/offer'
+    | '/podrostki'
     | '/privacy'
     | '/programmy'
     | '/marshruty/$slug'
@@ -156,6 +176,7 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/guide'
     | '/inogorodnim'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
@@ -163,6 +184,7 @@ export interface FileRouteTypes {
     | '/marshruty'
     | '/napravleniya'
     | '/offer'
+    | '/podrostki'
     | '/privacy'
     | '/programmy'
     | '/marshruty/$slug'
@@ -171,6 +193,7 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/guide'
     | '/inogorodnim'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
@@ -178,6 +201,7 @@ export interface FileRouteTypes {
     | '/marshruty'
     | '/napravleniya'
     | '/offer'
+    | '/podrostki'
     | '/privacy'
     | '/programmy'
     | '/marshruty/$slug'
@@ -187,6 +211,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingRoute: typeof BookingRoute
   EnRoute: typeof EnRoute
+  GuideRoute: typeof GuideRoute
   InogorodnimRoute: typeof InogorodnimRoute
   MarshrutAigirRoute: typeof MarshrutAigirRoute
   MarshrutYalangasRoute: typeof MarshrutYalangasRoute
@@ -194,6 +219,7 @@ export interface RootRouteChildren {
   MarshrutyRoute: typeof MarshrutyRouteWithChildren
   NapravleniyaRoute: typeof NapravleniyaRoute
   OfferRoute: typeof OfferRoute
+  PodrostkiRoute: typeof PodrostkiRoute
   PrivacyRoute: typeof PrivacyRoute
   ProgrammyRoute: typeof ProgrammyRoute
 }
@@ -219,6 +245,13 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inogorodnim': {
@@ -270,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfferRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/podrostki': {
+      id: '/podrostki'
+      path: '/podrostki'
+      fullPath: '/podrostki'
+      preLoaderRoute: typeof PodrostkiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -310,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookingRoute: BookingRoute,
   EnRoute: EnRoute,
+  GuideRoute: GuideRoute,
   InogorodnimRoute: InogorodnimRoute,
   MarshrutAigirRoute: MarshrutAigirRoute,
   MarshrutYalangasRoute: MarshrutYalangasRoute,
@@ -317,6 +358,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarshrutyRoute: MarshrutyRouteWithChildren,
   NapravleniyaRoute: NapravleniyaRoute,
   OfferRoute: OfferRoute,
+  PodrostkiRoute: PodrostkiRoute,
   PrivacyRoute: PrivacyRoute,
   ProgrammyRoute: ProgrammyRoute,
 }

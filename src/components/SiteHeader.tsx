@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { BrandLogo } from "@/components/BrandLogo";
+import { LOGO } from "@/data/site-data";
 import { syncLanguage } from "@/i18n";
 
 interface SiteHeaderProps {
@@ -61,7 +61,16 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
               : "Хрустальный Горизонт — на главную"
           }
         >
-          <BrandLogo />
+          <img
+            src={LOGO.full}
+            srcSet={LOGO.fullSrcSet}
+            sizes="(min-width: 640px) 240px, 190px"
+            alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
+            className="h-[64px] w-auto max-w-[190px] object-contain object-left sm:h-[80px] sm:max-w-[240px]"
+            width={320}
+            height={143}
+            decoding="async"
+          />
         </Link>
 
         <nav

@@ -48,10 +48,10 @@ export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
  * - `full` — полный утверждённый лок-ап для подвала и микроразметки.
  */
 export const LOGO = {
-  header: `${BASE}assets/logo-header.webp`,
-  headerSrcSet: `${BASE}assets/logo-header.webp 320w, ${BASE}assets/logo-header-640.webp 640w`,
+  header: `${BASE}assets/logo-approved.webp`,
+  headerSrcSet: `${BASE}assets/logo-approved.webp 320w, ${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
   full: `${BASE}assets/logo-approved.webp`,
-  fullSrcSet: `${BASE}assets/logo-approved.webp 320w, ${BASE}assets/logo-approved-640.webp 640w`,
+  fullSrcSet: `${BASE}assets/logo-approved.webp 320w, ${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
 } as const;
 
 export const ASSETS = {

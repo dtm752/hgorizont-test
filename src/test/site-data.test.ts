@@ -97,12 +97,13 @@ describe("brand assets", () => {
   it("logo assets are built from BASE_URL so they survive the GitHub Pages subpath", () => {
     // Hardcoding "/assets/..." breaks on Pages, where the app lives under
     // /khrustalny-gorizont-test/. Both logo URLs must go through BASE_URL.
-    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-header.webp`);
+    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
     expect(LOGO.full).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
   });
 
-  it("logo srcsets offer a 2x candidate", () => {
-    expect(LOGO.headerSrcSet).toContain("logo-header-640.webp 640w");
+  it("logo srcsets offer 2x and 4x candidates", () => {
+    expect(LOGO.headerSrcSet).toContain("logo-approved-640.webp 640w");
+    expect(LOGO.headerSrcSet).toContain("logo-approved-1280.webp 1280w");
     expect(LOGO.fullSrcSet).toContain("logo-approved-640.webp 640w");
   });
 
