@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GALLERY_ITEMS } from "@/data/site-data";
+import { Picture } from "@/components/Picture";
 
 interface PhotoGalleryProps {
   lang?: "ru" | "en";
@@ -47,10 +48,10 @@ export function PhotoGallery({ lang = "ru" }: PhotoGalleryProps) {
               onClick={() => setActiveIndex(idx)}
               className={`group relative overflow-hidden bg-graphite text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${spanClass} ${heightClass}`}
             >
-              <img
-                src={item.src}
+              <Picture
+                name={item.imageName}
                 alt={isEn ? item.altEn : item.altRu}
-                loading="lazy"
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-graphite-deep/85 via-graphite-deep/30 to-transparent px-4 py-3 text-xs font-medium tracking-wide text-graphite-foreground">
@@ -97,9 +98,10 @@ export function PhotoGallery({ lang = "ru" }: PhotoGalleryProps) {
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <img
-                src={activeItem.src}
+              <Picture
+                name={activeItem.imageName}
                 alt={isEn ? activeItem.altEn : activeItem.altRu}
+                sizes="90vw"
                 className="max-h-[78vh] w-auto object-contain"
               />
               <button

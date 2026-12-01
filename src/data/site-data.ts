@@ -1,4 +1,40 @@
 
+const BASE = import.meta.env.BASE_URL;
+
+/**
+ * Реальные ширины исходников в `public/assets/img`. Используются, чтобы не
+ * предлагать браузеру кандидата шире оригинала.
+ */
+const IMAGE_WIDTHS: Record<string, number> = {
+  "hero-ridge-light": 1672,
+  "malinovaya": 1200,
+  "quad-passengers": 1536,
+  "gastro": 1000,
+  "guide-andrey": 960,
+  "yandyk": 1536,
+  "yalangas-ridge": 1543,
+  "zubchatki": 1000,
+  "aigir-real": 1200,
+  "rafting": 1200,
+};
+
+/** Набор WebP-кандидатов (400w / 800w / 1200w / оригинал) для `<picture>`. */
+export function webpSrcSet(name: string): string {
+  const width = IMAGE_WIDTHS[name] ?? 1200;
+  const base = `${BASE}assets/img/webp/${name}`;
+  const candidates: string[] = [];
+  for (const w of [400, 800, 1200]) {
+    if (w < width) candidates.push(`${base}-${w}w.webp ${w}w`);
+  }
+  candidates.push(`${base}.webp ${width}w`);
+  return candidates.join(", ");
+}
+
+/** JPEG-фолбэк для браузеров без поддержки WebP. */
+export function jpgFallback(name: string): string {
+  return `${BASE}assets/img/${name}.jpg`;
+}
+
 export const ASSETS = {
   logo: import.meta.env.BASE_URL + "assets/logo-approved.webp",
   logoOriginal: import.meta.env.BASE_URL + "assets/logo-approved.webp",
@@ -38,6 +74,8 @@ export interface DayRouteInfo {
   summaryRu: string;
   detailLeadRu: string;
   image: string;
+  /** Базовое имя файла для `webpSrcSet` (без расширения). */
+  imageName: string;
   imageAltRu: string;
   timelineRu: Array<{ step: string; title: string; text: string }>;
   bringRu: string[];
@@ -60,6 +98,7 @@ export const DAY_ROUTES: DayRouteInfo[] = [
     detailLeadRu:
       "Подъём на высшую точку хребта Ялангас (1 297 м): лес постепенно расступается, под ногами остаётся камень и горная трава, а вокруг открываются волны хребтов Южного Урала.",
     image: ASSETS.yalangas,
+    imageName: "yalangas-ridge",
     imageAltRu: "Открытый горный гребень хребта Ялангас на Южном Урале",
     timelineRu: [
       {
@@ -108,6 +147,7 @@ export const DAY_ROUTES: DayRouteInfo[] = [
     detailLeadRu:
       "Маршрут к отвесным скалам-зубцам Зубы Шурале на хребте Караташ. Отсюда открывается вид на долину реки Малый Инзер и заповедные хребты Башкирии.",
     image: ASSETS.aigir,
+    imageName: "aigir-real",
     imageAltRu: "Скальный гребень Айгира в Белорецком районе",
     timelineRu: [
       {
@@ -156,6 +196,7 @@ export const DAY_ROUTES: DayRouteInfo[] = [
     detailLeadRu:
       "Яндык (929 м) — высшая точка хребта Маярдак. Мягкий подъём без резких участков, открытые травянистые горбы и белые кварцитовые останцы.",
     image: ASSETS.yandyk,
+    imageName: "yandyk",
     imageAltRu: "Травянистый гребень горы Яндык в вечернем свете",
     timelineRu: [
       {
@@ -252,6 +293,7 @@ export const MULTIDAY_TRIPS_EN = [
 export const GALLERY_ITEMS = [
   {
     src: ASSETS.yalangas,
+    imageName: "yalangas-ridge",
     altRu: "Хребет Ялангас в золотом вечернем свете",
     altEn: "Yalangas Ridge in warm evening light",
     captionRu: "Хребет Ялангас · 1 297 м",
@@ -260,6 +302,7 @@ export const GALLERY_ITEMS = [
   },
   {
     src: ASSETS.zubchatki,
+    imageName: "zubchatki",
     altRu: "Скальный хребет Инзерские Зубчатки в тумане",
     altEn: "Inzer Zubchatki cliffs rising through mist",
     captionRu: "Инзерские Зубчатки",
@@ -268,6 +311,7 @@ export const GALLERY_ITEMS = [
   },
   {
     src: ASSETS.rafting,
+    imageName: "rafting",
     altRu: "Сплав по реке Белой вдоль известняковых скал",
     altEn: "Rafting along limestone cliffs on the Belaya River",
     captionRu: "Сплав по реке Белой",
@@ -276,6 +320,7 @@ export const GALLERY_ITEMS = [
   },
   {
     src: ASSETS.aigir,
+    imageName: "aigir-real",
     altRu: "Горный массив Айгир в окружении хвойных лесов",
     altEn: "Aigir rocky peak surrounded by pine forest",
     captionRu: "Айгир · хребет Караташ",
@@ -284,6 +329,7 @@ export const GALLERY_ITEMS = [
   },
   {
     src: ASSETS.malinovaya,
+    imageName: "malinovaya",
     altRu: "Сосны и скальные выходы на горе Малиновой",
     altEn: "Pine trees and granite outcrops on Mount Malinovaya",
     captionRu: "Гора Малиновая",
@@ -292,6 +338,7 @@ export const GALLERY_ITEMS = [
   },
   {
     src: ASSETS.yandyk,
+    imageName: "yandyk",
     altRu: "Открытый травянистый склон горы Яндык",
     altEn: "Open grassy ridge of Mount Yandyk",
     captionRu: "Яндык · хребет Маярдак",
@@ -300,6 +347,7 @@ export const GALLERY_ITEMS = [
   },
   {
     src: ASSETS.quadPassengers,
+    imageName: "quad-passengers",
     altRu: "Группа на горном маршруте с техникой на Южном Урале",
     altEn: "Travelers on an off-road ridge transfer in the Southern Urals",
     captionRu: "Горная заброска к тропе",

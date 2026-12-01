@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Phone, ShieldCheck, Users } from "lucide-react";
 import {
-  ASSETS,
   CONTACTS,
   DAY_ROUTES,
   FAQ_EN,
@@ -11,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { FaqSection } from "@/components/FaqSection";
+import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/en")({
   head: () => ({
@@ -46,10 +46,12 @@ function EnglishHomePage() {
 
       <main className="flex-1">
         <section className="relative flex min-h-[620px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
-          <img
-            src={ASSETS.heroRidge}
+          <Picture
+            name="hero-ridge-light"
             alt="Hikers walking along an open mountain ridge in the Southern Urals"
             className="absolute inset-0 h-full w-full object-cover"
+            sizes="100vw"
+            loading="eager"
             fetchPriority="high"
           />
           <div className="hero-scrim absolute inset-0" />
@@ -106,10 +108,10 @@ function EnglishHomePage() {
                   className="flex flex-col border border-border bg-card"
                 >
                   <div className="h-60 overflow-hidden bg-graphite">
-                    <img
-                      src={route.image}
+                    <Picture
+                      name={route.imageName}
                       alt={route.titleEn}
-                      loading="lazy"
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -139,10 +141,10 @@ function EnglishHomePage() {
 
         <section id="river" className="grid bg-graphite text-graphite-foreground lg:grid-cols-12">
           <div className="relative min-h-[300px] lg:col-span-6">
-            <img
-              src={ASSETS.rafting}
+            <Picture
+              name="rafting"
               alt="Summer rafting along limestone cliffs on the Belaya River"
-              loading="lazy"
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="h-full w-full object-cover"
             />
           </div>
@@ -196,10 +198,10 @@ function EnglishHomePage() {
         <section id="guide" className="border-b border-border bg-card py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <img
-                src={ASSETS.guideAndrey}
+              <Picture
+                name="guide-andrey"
                 alt="Andrey Ivanyuta in the Southern Urals"
-                loading="lazy"
+                sizes="(min-width: 1024px) 40vw, 100vw"
                 className="aspect-[4/5] w-full border border-border object-cover object-top"
               />
             </div>

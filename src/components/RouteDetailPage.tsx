@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { CONTACTS, DAY_ROUTES, type DayRouteInfo } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Picture } from "@/components/Picture";
 
 interface RouteDetailPageProps {
   route: DayRouteInfo;
@@ -17,10 +18,13 @@ export function RouteDetailPage({ route }: RouteDetailPageProps) {
 
       <main className="flex-1">
         <section className="relative overflow-hidden bg-graphite-deep text-graphite-foreground">
-          <img
-            src={route.image}
+          <Picture
+            name={route.imageName}
             alt={route.imageAltRu}
             className="absolute inset-0 h-full w-full object-cover"
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
           />
           <div className="hero-scrim absolute inset-0" />
           <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
@@ -118,10 +122,10 @@ export function RouteDetailPage({ route }: RouteDetailPageProps) {
                   className="group grid overflow-hidden border border-border bg-card sm:grid-cols-12"
                 >
                   <div className="h-48 overflow-hidden sm:col-span-5 sm:h-auto">
-                    <img
-                      src={item.image}
+                    <Picture
+                      name={item.imageName}
                       alt={item.imageAltRu}
-                      loading="lazy"
+                      sizes="(min-width: 768px) 30vw, 100vw"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

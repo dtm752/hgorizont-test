@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Phone, ShieldCheck, Users } from "lucide-react";
 import {
-  ASSETS,
   CONTACTS,
   DAY_ROUTES,
   FAQ_RU,
@@ -11,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { FaqSection } from "@/components/FaqSection";
+import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,10 +51,12 @@ function HomePage() {
       <main id="main" className="flex-1">
         {/* Hero */}
         <section className="relative flex min-h-[640px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[760px]">
-          <img
-            src={ASSETS.heroRidge}
+          <Picture
+            name="hero-ridge-light"
             alt="Путешественники на открытом горном хребте Южного Урала"
             className="absolute inset-0 h-full w-full object-cover object-center"
+            sizes="100vw"
+            loading="eager"
             fetchPriority="high"
           />
           <div className="hero-scrim absolute inset-0" />
@@ -159,10 +161,10 @@ function HomePage() {
                           : "h-64 lg:col-span-5 lg:h-72"
                     }`}
                   >
-                    <img
-                      src={route.image}
+                    <Picture
+                      name={route.imageName}
                       alt={route.imageAltRu}
-                      loading="lazy"
+                      sizes="(min-width: 1024px) 45vw, 100vw"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute bottom-3 left-4 bg-graphite-deep/80 px-2.5 py-1 text-[10px] font-medium tracking-[0.18em] text-graphite-foreground uppercase">
@@ -215,10 +217,10 @@ function HomePage() {
           className="grid bg-graphite text-graphite-foreground lg:grid-cols-12"
         >
           <div className="relative min-h-[320px] lg:col-span-6 lg:min-h-[540px]">
-            <img
-              src={ASSETS.rafting}
+            <Picture
+              name="rafting"
               alt="Летний сплав по реке Белой вдоль уральских скал"
-              loading="lazy"
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="h-full w-full object-cover"
             />
           </div>
@@ -298,10 +300,10 @@ function HomePage() {
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="overflow-hidden border border-border bg-stone-surface">
-                <img
-                  src={ASSETS.guideAndrey}
+                <Picture
+                  name="guide-andrey"
                   alt="Андрей Иванюта на горном маршруте Южного Урала"
-                  loading="lazy"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
