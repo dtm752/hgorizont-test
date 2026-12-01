@@ -35,3 +35,6 @@ coverage/
 # Temp
 .tmp/
 .cache/
+
+# AgentTeams runtime state
+.agent-teams/
