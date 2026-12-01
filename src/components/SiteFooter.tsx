@@ -120,6 +120,11 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
+                <Link to="/zima" className="hover:text-turquoise-soft">
+                  {isEn ? "Winter hikes" : "Зимние выходы"}
+                </Link>
+              </li>
+              <li>
                 <Link to="/guide" className="hover:text-turquoise-soft">
                   {isEn ? "About the guide" : "О гиде"}
                 </Link>

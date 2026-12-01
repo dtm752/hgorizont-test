@@ -121,6 +121,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://hgorizont.ru/zima</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://hgorizont.ru/booking</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>

@@ -11,6 +11,7 @@ const expectedRoutes = [
   "/inogorodnim",
   "/guide",
   "/podrostki",
+  "/zima",
   "/booking",
   "/privacy",
   "/offer",
@@ -27,7 +28,7 @@ describe("route structure", () => {
   });
 
   it("route count matches expected", () => {
-    expect(expectedRoutes).toHaveLength(14);
+    expect(expectedRoutes).toHaveLength(15);
   });
 
   it("sitemap lists the known routes plus author route pages", () => {
