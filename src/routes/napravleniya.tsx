@@ -34,6 +34,36 @@ export const Route = createFileRoute("/napravleniya")({
   component: DirectionsPage,
 });
 
+function DirectionsStructuredData() {
+  const graph = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Направления «Хрустального горизонта»",
+    numberOfItems: DIRECTIONS.length,
+    itemListElement: DIRECTIONS.map((direction, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        name: direction.title,
+        description: direction.summary,
+        serviceType: direction.eyebrow,
+        provider: { "@id": "https://hgorizont.ru/#organization" },
+        url: `https://hgorizont.ru/napravleniya#${direction.slug}`,
+      },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
 function DirectionsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -150,6 +180,7 @@ function DirectionsPage() {
       </main>
 
       <SiteFooter lang="ru" />
+      <DirectionsStructuredData />
     </div>
   );
 }

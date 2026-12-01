@@ -50,6 +50,30 @@ const ROLES = [
   },
 ];
 
+function GuideStructuredData() {
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Андрей Иванюта",
+    jobTitle: "Гид-проводник, руководитель проекта",
+    description:
+      "Лицензированный гид-проводник, около 30 лет в горах, 2-й разряд по альпинизму, участник походов категории А6.",
+    url: "https://hgorizont.ru/guide",
+    image: "https://hgorizont.ru/assets/img/webp/guide-andrey.webp",
+    worksFor: { "@id": "https://hgorizont.ru/#organization" },
+    knowsAbout: ["Пеший туризм", "Альпинизм", "Сплав по рекам", "Южный Урал"],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(person).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
 function GuidePage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -140,6 +164,7 @@ function GuidePage() {
       </main>
 
       <SiteFooter lang="ru" />
+      <GuideStructuredData />
     </div>
   );
 }

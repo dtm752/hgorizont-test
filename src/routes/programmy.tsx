@@ -125,6 +125,37 @@ export const Route = createFileRoute("/programmy")({
   component: ProgramsPage,
 });
 
+function ProgramsStructuredData() {
+  const graph = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Программы «Хрустального горизонта»",
+    numberOfItems: PROGRAMS.length,
+    itemListElement: PROGRAMS.map((program, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        name: program.title,
+        description: program.lead,
+        serviceType: program.eyebrow,
+        provider: { "@id": "https://hgorizont.ru/#organization" },
+        areaServed: { "@type": "Place", name: "Южный Урал, Республика Башкортостан" },
+        url: `https://hgorizont.ru/programmy#${program.slug}`,
+      },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
 function ProgramsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -238,6 +269,7 @@ function ProgramsPage() {
       </main>
 
       <SiteFooter lang="ru" />
+      <ProgramsStructuredData />
     </div>
   );
 }
