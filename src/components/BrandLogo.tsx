@@ -16,13 +16,11 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
   return (
     <span className="flex flex-col items-start leading-none">
       <img
-        src={`${base}assets/logo-art.webp`}
-        srcSet={`${base}assets/logo-art.webp 320w, ${base}assets/logo-art-2x.webp 640w`}
-        sizes={isFooter ? "220px" : "150px"}
+        src={`${base}assets/logo-mark.svg`}
         alt=""
         aria-hidden="true"
         width={320}
-        height={96}
+        height={112}
         decoding="async"
         className={isFooter ? "h-12 w-auto sm:h-14" : "h-8 w-auto sm:h-10"}
       />

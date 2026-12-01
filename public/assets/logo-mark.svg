@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" role="img" aria-label="Горный хребет с останцами и рекой">
+  <defs>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fe6e1"/>
+      <stop offset="1" stop-color="#0f8f96"/>
+    </linearGradient>
+  </defs>
+
+  <!-- дальний хребет -->
+  <path d="M0 84 L40 52 L70 66 L104 38 L138 66 L172 48 L206 70 L246 58 L284 74 L320 64 L320 112 L0 112 Z" fill="#c9d7d8"/>
+
+  <!-- средний хребет -->
+  <path d="M0 92 L46 66 L88 80 L124 56 L160 78 L198 64 L236 82 L276 70 L320 82 L320 112 L0 112 Z" fill="#93acae"/>
+
+  <!-- главная вершина: гранёные плоскости -->
+  <path d="M150 30 L108 96 L150 88 Z" fill="#f7fbfa"/>
+  <path d="M150 30 L196 96 L150 88 Z" fill="#d3e2e1"/>
+  <path d="M150 30 L136 58 L164 56 Z" fill="#ffffff"/>
+  <path d="M150 30 L150 88 L164 56 Z" fill="#e8f1f0"/>
+
+  <!-- останцы справа -->
+  <path d="M206 56 L198 96 L214 96 L216 60 Z" fill="#1d3d42"/>
+  <path d="M206 56 L216 60 L216 84 L206 82 Z" fill="#315d63"/>
+  <path d="M228 64 L221 96 L238 96 L240 68 Z" fill="#183337"/>
+  <path d="M228 64 L240 68 L240 88 L228 86 Z" fill="#2b545a"/>
+  <path d="M252 74 L246 96 L262 96 L264 78 Z" fill="#143034"/>
+  <path d="M252 74 L264 78 L264 92 L252 90 Z" fill="#255056"/>
+
+  <!-- передний хребет -->
+  <path d="M0 100 L52 80 L104 94 L158 78 L214 96 L272 86 L320 92 L320 112 L0 112 Z" fill="#122c31"/>
+
+  <!-- река -->
+  <path d="M158 90 C150 97 140 102 126 106 C112 110 96 111 82 110 C96 105 110 101 120 96 C130 91 140 86 146 80 Z"
+        fill="url(#river)"/>
+  <path d="M152 90 C144 96 134 100 122 103" stroke="#eafafa" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
+</svg>
