@@ -3,12 +3,14 @@ import {
   ASSETS,
   CONTACTS,
   DAY_ROUTES,
+  DIRECTIONS,
   GALLERY_ITEMS,
   HEADER_QUOTE,
   jpgFallback,
   LOGO,
   OG_IMAGE,
   SITE_URL,
+  TRUST_FACTS,
   webpSrcSet,
 } from "@/data/site-data";
 
@@ -109,5 +111,34 @@ describe("brand assets", () => {
   it("social card and canonical site URL are absolute", () => {
     expect(SITE_URL).toMatch(/^https:\/\//);
     expect(OG_IMAGE).toBe(`${SITE_URL}/assets/og-image.jpg`);
+  });
+});
+
+describe("company brief coverage", () => {
+  it("describes the trust facts from the brief", () => {
+    const text = TRUST_FACTS.map((fact) => `${fact.title} ${fact.detail}`).join(" ");
+    expect(text).toContain("Лицензия");
+    expect(text).toContain("ИП");
+    expect(text).toContain("30 лет");
+    expect(text).toContain("15 человек");
+  });
+
+  it("lists the full product portfolio, not only the three day routes", () => {
+    const titles = DIRECTIONS.map((direction) => direction.title).join(" | ");
+    expect(titles).toContain("Киргизия");
+    expect(titles).toContain("Таганай");
+    expect(titles).toContain("Солнечная Долина");
+    expect(titles).toContain("тимбилдинг");
+    expect(titles).toContain("Походы для детей");
+    expect(DIRECTIONS.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it("every direction states who it is for, format and status", () => {
+    for (const direction of DIRECTIONS) {
+      expect(direction.forWhom.length).toBeGreaterThan(0);
+      expect(direction.format.length).toBeGreaterThan(0);
+      expect(direction.status.length).toBeGreaterThan(0);
+      expect(direction.slug).toMatch(/^[a-z0-9-]+$/);
+    }
   });
 });

@@ -1,17 +1,20 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const expectedRoutes = [
+  "/",
+  "/en",
+  "/napravleniya",
+  "/booking",
+  "/privacy",
+  "/offer",
+  "/marshrut-yalangas",
+  "/marshrut-aigir",
+  "/marshrut-yandyk",
+];
 
 describe("route structure", () => {
-  const expectedRoutes = [
-    "/",
-    "/en",
-    "/booking",
-    "/privacy",
-    "/offer",
-    "/marshrut-yalangas",
-    "/marshrut-aigir",
-    "/marshrut-yandyk",
-  ];
-
   it("expected route slugs are defined", () => {
     for (const route of expectedRoutes) {
       expect(route).toBeTruthy();
@@ -19,6 +22,16 @@ describe("route structure", () => {
   });
 
   it("route count matches expected", () => {
-    expect(expectedRoutes).toHaveLength(8);
+    expect(expectedRoutes).toHaveLength(9);
+  });
+
+  it("sitemap lists exactly the known routes", () => {
+    const xml = readFileSync(join(process.cwd(), "public", "sitemap.xml"), "utf8");
+    const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]!);
+
+    expect(locs).toHaveLength(expectedRoutes.length);
+    for (const loc of locs) {
+      expect(expectedRoutes).toContain(new URL(loc).pathname);
+    }
   });
 });

@@ -12,6 +12,7 @@
   "header": {
     "nav": {
       "routes": "Маршруты",
+      "directions": "Направления",
       "river": "Сплавы",
       "multiday": "Многодневные",
       "guide": "Команда",

@@ -86,6 +86,11 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                   {isEn ? t("footer.riverEn") : t("footer.riverRu")}
                 </Link>
               </li>
+              <li>
+                <Link to="/napravleniya" className="hover:text-turquoise-soft">
+                  {t("header.nav.directions")}
+                </Link>
+              </li>
             </ul>
           </div>
 

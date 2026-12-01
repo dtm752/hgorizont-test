@@ -19,8 +19,15 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     syncLanguage(lang);
   }, [lang]);
 
-  const navLinks = [
+  type NavItem =
+    | { label: string; hash: string; to?: undefined }
+    | { label: string; to: "/napravleniya"; hash?: undefined };
+
+  const navLinks: NavItem[] = [
     { hash: "routes", label: t("header.nav.routes") },
+    ...(isEn
+      ? []
+      : [{ to: "/napravleniya" as const, label: t("header.nav.directions") }]),
     { hash: "river", label: t("header.nav.river") },
     { hash: "multiday", label: t("header.nav.multiday") },
     { hash: "guide", label: t("header.nav.guide") },
@@ -54,19 +61,29 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         </Link>
 
         <nav
-          className="hidden items-center gap-5 lg:flex"
+          className="hidden items-center gap-4 lg:flex"
           aria-label={isEn ? t("header.primaryNavigation") : t("header.mainNavigation")}
         >
-          {navLinks.map((item) => (
-            <Link
-              key={item.hash}
-              to={homePath}
-              hash={item.hash}
-              className="py-2 text-[13px] font-medium tracking-wide text-foreground transition-colors hover:text-turquoise"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navLinks.map((item) =>
+            item.to ? (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="whitespace-nowrap py-2 text-[13px] font-medium tracking-wide text-foreground transition-colors hover:text-turquoise"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <Link
+                key={item.hash}
+                to={homePath}
+                hash={item.hash}
+                className="whitespace-nowrap py-2 text-[13px] font-medium tracking-wide text-foreground transition-colors hover:text-turquoise"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3.5 lg:flex">
@@ -146,17 +163,28 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           className="border-t border-border bg-stone-surface px-4 py-4 lg:hidden"
         >
           <div className="flex flex-col divide-y divide-border">
-            {navLinks.map((item) => (
-              <Link
-                key={item.hash}
-                to={homePath}
-                hash={item.hash}
-                onClick={() => setOpen(false)}
-                className="py-3 text-sm font-medium text-foreground transition-colors hover:text-turquoise"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navLinks.map((item) =>
+              item.to ? (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className="py-3 text-sm font-medium text-foreground transition-colors hover:text-turquoise"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <Link
+                  key={item.hash}
+                  to={homePath}
+                  hash={item.hash}
+                  onClick={() => setOpen(false)}
+                  className="py-3 text-sm font-medium text-foreground transition-colors hover:text-turquoise"
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
             <div className="pt-4">
               <Link
                 to={homePath}

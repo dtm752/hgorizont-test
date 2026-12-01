@@ -1,0 +1,139 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { DIRECTIONS, OG_IMAGE } from "@/data/site-data";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+
+export const Route = createFileRoute("/napravleniya")({
+  head: () => ({
+    meta: [
+      { title: "Направления — Хрустальный горизонт" },
+      {
+        name: "description",
+        content:
+          "Однодневные походы, сплавы по рекам, многодневные программы, Киргизия, школа альпинизма на Таганае, походы с психологом и социальные проекты «Хрустального горизонта».",
+      },
+      { property: "og:title", content: "Направления — Хрустальный горизонт" },
+      {
+        property: "og:description",
+        content:
+          "Полный портфель: от однодневного Ялангаса до Киргизии на 8–9 дней. Кому подходит, формат и статус каждого направления.",
+      },
+      { property: "og:url", content: "https://khrustalny-gorizont.ru/napravleniya" },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
+    ],
+    links: [
+      { rel: "canonical", href: "https://khrustalny-gorizont.ru/napravleniya" },
+    ],
+  }),
+  component: DirectionsPage,
+});
+
+function DirectionsPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <SiteHeader lang="ru" />
+
+      <main className="flex-1">
+        <section className="border-b border-border bg-stone-warm py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <p className="editorial-eyebrow text-turquoise">Направления</p>
+            <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
+              Чем можно заняться{" "}
+              <span className="italic text-turquoise">с нами</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Мы не только водим на Ялангас по выходным. Ниже весь портфель: то,
+              что идёт сейчас, и то, что готовится. У каждого направления честно
+              указано, кому оно подходит и в каком оно состоянии.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="grid gap-6 md:grid-cols-2">
+              {DIRECTIONS.map((direction) => (
+                <article
+                  key={direction.slug}
+                  id={direction.slug}
+                  className="flex scroll-mt-24 flex-col border border-border bg-card p-6 sm:p-8"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="editorial-eyebrow text-turquoise">
+                      {direction.eyebrow}
+                    </p>
+                    <span className="border border-sand bg-sand-soft px-2.5 py-1 text-[11px] font-semibold tracking-wider text-foreground uppercase">
+                      {direction.status}
+                    </span>
+                  </div>
+                  <h2 className="mt-3 text-3xl font-semibold">{direction.title}</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {direction.summary}
+                  </p>
+                  <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-sm sm:grid-cols-2">
+                    <div>
+                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                        Кому подходит
+                      </dt>
+                      <dd className="mt-1 text-foreground/90">{direction.forWhom}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                        Формат
+                      </dt>
+                      <dd className="mt-1 text-foreground/90">{direction.format}</dd>
+                    </div>
+                  </dl>
+                  <Link
+                    to="/booking"
+                    hash="request"
+                    className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                  >
+                    <span>Собрать заявку</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-graphite text-graphite-foreground py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8">
+                <p className="editorial-eyebrow text-sand">Не нашли свой формат?</p>
+                <h2 className="mt-3 text-3xl font-semibold sm:text-5xl">
+                  Соберём программу под вашу группу
+                </h2>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-graphite-foreground/80">
+                  Приезжаете из другого города? Хотите закрытую группу, корпоратив
+                  или поход с психологом? Напишите — обсудим логистику, состав
+                  группы и нагрузку до того, как вы что-то оплатите.
+                </p>
+              </div>
+              <div className="lg:col-span-4 lg:justify-self-end">
+                <Link
+                  to="/booking"
+                  hash="request"
+                  className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
+                >
+                  <span>Собрать заявку</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter lang="ru" />
+    </div>
+  );
+}

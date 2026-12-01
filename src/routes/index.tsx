@@ -13,6 +13,7 @@ import { PhotoGallery } from "@/components/PhotoGallery";
 import { FaqSection } from "@/components/FaqSection";
 import { Picture } from "@/components/Picture";
 import { StructuredData } from "@/components/StructuredData";
+import { TrustSection } from "@/components/TrustSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -129,6 +130,9 @@ function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Trust */}
+        <TrustSection />
 
         {/* Day Routes */}
         <section id="routes" className="bg-stone-surface py-16 sm:py-24">
@@ -299,6 +303,30 @@ function HomePage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* All directions teaser */}
+        <section className="border-b border-border bg-card py-12 sm:py-16">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div>
+              <p className="editorial-eyebrow text-turquoise">Не только маршруты</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
+                Киргизия, Таганай, походы с психологом
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                Восемь направлений — от однодневного выхода на Ялангас до
+                международной программы на 8–9 дней. У каждого честно указано,
+                кому оно подходит и в каком оно состоянии.
+              </p>
+            </div>
+            <Link
+              to="/napravleniya"
+              className="inline-flex shrink-0 items-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
+            >
+              <span>Все направления</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
 

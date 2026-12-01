@@ -12,6 +12,7 @@
   "header": {
     "nav": {
       "routes": "Routes",
+      "directions": "Destinations",
       "river": "Belaya Rafting",
       "multiday": "Multi-day",
       "guide": "Guide",
