@@ -51,6 +51,62 @@ function BookingPage() {
 
         <RequestBuilder />
 
+        <section className="mt-12 border border-border bg-stone-warm p-6 sm:p-8">
+          <p className="editorial-eyebrow text-turquoise">Цены и условия</p>
+          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
+            Из чего складывается стоимость
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Мы не публикуем прайс-лист, потому что цена одного и того же маршрута
+            отличается в зависимости от группы и сезона. Зато порядок всегда
+            одинаковый: сначала согласуем условия, потом называем сумму, и только
+            после этого обсуждаем оплату.
+          </p>
+
+          <div className="mt-6 grid gap-6 sm:grid-cols-3">
+            <div>
+              <h3 className="text-xs font-semibold tracking-wider text-turquoise uppercase">
+                Влияет на цену
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
+                <li>маршрут и число дней;</li>
+                <li>сколько человек в группе (до 15);</li>
+                <li>трансфер и квадро-заброска;</li>
+                <li>проживание и питание;</li>
+                <li>аренда снаряжения.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xs font-semibold tracking-wider text-turquoise uppercase">
+                Всегда входит
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
+                <li>работа гида-проводника;</li>
+                <li>организация маршрута и логистики;</li>
+                <li>групповая безопасность: аптечка и связь;</li>
+                <li>инструктаж перед выходом.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                Не входит
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                <li>дорога до Белорецка;</li>
+                <li>личная экипировка;</li>
+                <li>страховка (для Таганая обязательна);</li>
+                <li>личные покупки и сувениры.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p className="mt-6 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
+            Сайт не принимает онлайн-оплату. Конкретная стоимость, включённые
+            услуги и условия переноса фиксируются до подтверждения участия и
+            действуют для конкретного выезда.
+          </p>
+        </section>
+
         <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-relaxed text-foreground/90">
           <section>
             <h2 className="text-2xl font-semibold">1. Уточните ближайший выезд</h2>
