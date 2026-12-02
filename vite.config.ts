@@ -4,13 +4,36 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
+const BASE = "/hgorisont-test/";
+
+/**
+ * GitHub Pages не умеет SPA-фолбэк: на глубокий URL он отдаёт 404.html.
+ * Раньше этот файл лежал в public/ с вручную вписанным base — при смене
+ * base редирект уводил в никуда. Теперь 404.html генерируется из этого же
+ * base, поэтому разъехаться они не могут.
+ */
+function spaFallback() {
+  return {
+    name: "dsh-spa-fallback",
+    apply: "build" as const,
+    generateBundle() {
+      this.emitFile({
+        type: "asset" as const,
+        fileName: "404.html",
+        source: `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Загрузка…</title><script>const p=location.pathname+location.search+location.hash;location.replace(${JSON.stringify(BASE)}+"?p="+encodeURIComponent(p));</script></head><body>Загрузка…</body></html>`,
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  base: "/hgorisont-test/",
+  base: BASE,
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     react(),
     tailwindcss(),
     tsconfigPaths(),
+    spaFallback(),
   ],
   build: { outDir: "dist" },
 });

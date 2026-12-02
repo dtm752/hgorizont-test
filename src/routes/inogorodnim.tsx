@@ -19,7 +19,7 @@ export const Route = createFileRoute("/inogorodnim")({
         content:
           "Логистика для приезжих групп: дорога до Белорецка, жильё, форматы на 2–7 дней и что учесть перед выездом в горы.",
       },
-      { property: "og:url", content: "https://hgorizont.ru/inogorodnim" },
+      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/inogorodnim" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/inogorodnim")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://hgorizont.ru/inogorodnim" }],
+    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/inogorodnim" }],
   }),
   component: VisitorsPage,
 });

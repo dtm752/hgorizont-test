@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
         content:
           "Открывай Южный Урал. Открывай больше. Пешие маршруты, сплавы по Белой и многодневные путешествия из Белорецка.",
       },
-      { property: "og:url", content: "https://hgorizont.ru/" },
+      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://hgorizont.ru/" }],
+    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/" }],
   }),
   component: HomePage,
 });
@@ -356,7 +356,7 @@ function HomePage() {
                 Киргизия, Таганай, походы с психологом
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Восемь направлений — от однодневного выхода на Ялангас до
+                Девять направлений — от однодневного выхода на Ялангас до
                 международной программы на 8–9 дней. У каждого честно указано,
                 кому оно подходит и в каком оно состоянии.
               </p>

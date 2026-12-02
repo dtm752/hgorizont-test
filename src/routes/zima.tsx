@@ -19,7 +19,7 @@ export const Route = createFileRoute("/zima")({
         content:
           "Тот же хребет зимой выглядит совсем иначе. Зимние выходы из Белорецка с гидом-проводником.",
       },
-      { property: "og:url", content: "https://hgorizont.ru/zima" },
+      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/zima" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/zima")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://hgorizont.ru/zima" }],
+    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/zima" }],
   }),
   component: WinterPage,
 });
@@ -62,9 +62,9 @@ function WinterStructuredData() {
         "@type": "Service",
         name: "Зимние выходы в горы Южного Урала",
         serviceType: "Зимний поход с гидом-проводником",
-        provider: { "@id": "https://hgorizont.ru/#organization" },
+        provider: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
         areaServed: { "@type": "Place", name: "Южный Урал, Республика Башкортостан" },
-        url: "https://hgorizont.ru/zima",
+        url: "https://dtm752.github.io/hgorisont-test/zima",
         description:
           "Зимние походы по Южному Уралу из Белорецка: заснеженные хребты, короткий световой день, группа до 15 человек.",
       },

@@ -50,7 +50,7 @@ export function jpgFallback(name: string): string {
 }
 
 /** Канонический адрес сайта: используется в canonical, og:url, JSON-LD и sitemap. */
-export const SITE_URL = "https://hgorizont.ru";
+export const SITE_URL = "https://dtm752.github.io/hgorisont-test";
 
 /** Обложка для превью в соцсетях и мессенджерах (1200x630). */
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
@@ -195,7 +195,7 @@ export const DAY_ROUTES: DayRouteInfo[] = [
       "Маршрут к отвесным скалам-зубцам Зубы Шурале на хребте Караташ. Отсюда открывается вид на долину реки Малый Инзер и заповедные хребты Башкирии.",
     image: ASSETS.aigir,
     imageName: "aigir-real",
-    imageAltRu: "Скалы у станции Айгир на рассвете: туман в долине и хребет Карагаш",
+    imageAltRu: "Скалы у станции Айгир на рассвете: туман в долине и хребет Караташ",
     timelineRu: [
       {
         step: "01",
@@ -368,7 +368,7 @@ export const GALLERY_ITEMS = [
   {
     src: ASSETS.aigir,
     imageName: "aigir-real",
-    altRu: "Группа с флагом на скалах Зубы Шурале у Айгира, за спиной хребет Карагаш",
+    altRu: "Группа с флагом на скалах Зубы Шурале у Айгира, за спиной хребет Караташ",
     altEn: "The group with a flag on the Zuby Shurale rocks near Aigir, Karatash ridge behind",
     captionRu: "Айгир · скалы Зубы Шурале",
     captionEn: "Aigir · Zuby Shurale rocks",

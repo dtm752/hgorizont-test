@@ -17,7 +17,7 @@ export const Route = createFileRoute("/marshruty/$slug")({
       ? `${detail.heading} — Хрустальный горизонт`
       : "Авторский маршрут — Хрустальный горизонт";
     const description = detail ? detail.subtitle : "Авторские маршруты по Южному Уралу.";
-    const url = `https://hgorizont.ru/marshruty/${params.slug}`;
+    const url = `https://dtm752.github.io/hgorisont-test/marshruty/${params.slug}`;
     return {
       meta: [
         { title },
@@ -47,8 +47,8 @@ function RouteStructuredData({ slug }: { slug: string }) {
     "@type": "TouristTrip",
     name: detail.heading,
     description: detail.lead,
-    url: `https://hgorizont.ru/marshruty/${slug}`,
-    provider: { "@id": "https://hgorizont.ru/#organization" },
+    url: `https://dtm752.github.io/hgorisont-test/marshruty/${slug}`,
+    provider: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
     itinerary: {
       "@type": "ItemList",
       itemListElement: detail.program.map((step, index) => ({

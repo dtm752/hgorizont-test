@@ -20,7 +20,7 @@ export const Route = createFileRoute("/marshruty")({
         content:
           "Не только Ялангас, Айгир и Яндык: медвежий хребет, каменный лабиринт, два лица Урала и подготовка к большим горам.",
       },
-      { property: "og:url", content: "https://hgorizont.ru/marshruty" },
+      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/marshruty" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/marshruty")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://hgorizont.ru/marshruty" }],
+    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/marshruty" }],
   }),
   component: AuthorRoutesPage,
 });
@@ -49,7 +49,7 @@ function AuthorRoutesStructuredData() {
             name: route.title,
             description: route.pitch,
             touristType: route.forWhom,
-            provider: { "@id": "https://hgorizont.ru/#organization" },
+            provider: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
             itinerary: {
               "@type": "ItemList",
               itemListElement: [

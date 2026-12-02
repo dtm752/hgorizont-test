@@ -22,7 +22,7 @@ export const Route = createFileRoute("/podrostki")({
         content:
           "Поход, в котором можно поговорить: гид ведёт тропу, психолог помогает разговору. Не тренинг и не терапия.",
       },
-      { property: "og:url", content: "https://hgorizont.ru/podrostki" },
+      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/podrostki" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/podrostki")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://hgorizont.ru/podrostki" }],
+    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/podrostki" }],
   }),
   component: TeensPage,
 });
