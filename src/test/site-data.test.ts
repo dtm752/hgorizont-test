@@ -11,6 +11,7 @@ import {
   LOGO,
   OG_IMAGE,
   SITE_URL,
+  TRAVEL_FORMATS,
   TRUST_FACTS,
   webpSrcSet,
 } from "@/data/site-data";
@@ -155,6 +156,47 @@ describe("company brief coverage", () => {
       expect(detail.faq.length).toBeGreaterThanOrEqual(3);
       const text = JSON.stringify(detail);
       expect(text).not.toMatch(/\d+\s?₽|руб\.|скидк/i);
+    }
+  });
+});
+
+describe("travel formats", () => {
+  it("lists exactly the four formats that are actually sold", () => {
+    expect(TRAVEL_FORMATS.map((format) => format.id)).toEqual([
+      "day",
+      "rafting",
+      "multiday",
+      "winter",
+    ]);
+  });
+
+  it("every format is complete and points at a real page", () => {
+    const routes = new Set(["/marshruty", "/programmy", "/zima"]);
+
+    for (const format of TRAVEL_FORMATS) {
+      expect(format.number).toMatch(/^\d{2}$/);
+      expect(format.title.length).toBeGreaterThan(0);
+      expect(format.duration.length).toBeGreaterThan(0);
+      expect(format.season.length).toBeGreaterThan(0);
+      expect(format.summary.length).toBeGreaterThan(40);
+      expect(format.fits.length).toBeGreaterThanOrEqual(3);
+      expect(format.linkLabel.length).toBeGreaterThan(0);
+      expect(routes.has(format.to)).toBe(true);
+    }
+  });
+
+  it("keeps the winter format honest about equipment", () => {
+    const winter = TRAVEL_FORMATS.find((format) => format.id === "winter");
+    const text = JSON.stringify(winter);
+    // Снегоступы мы не обещаем «выдаём»: только обсуждаем заранее,
+    // наличие аренды уточняется (см. /zima).
+    expect(text).toContain("обсуждаем до выезда");
+    expect(text).not.toMatch(/выдаём|выдаем|бесплатн/i);
+  });
+
+  it("never promises prices or dates in the format cards", () => {
+    for (const format of TRAVEL_FORMATS) {
+      expect(JSON.stringify(format)).not.toMatch(/\d+\s?₽|руб\.|скидк|\d{1,2}\.\d{2}\.\d{4}/i);
     }
   });
 });

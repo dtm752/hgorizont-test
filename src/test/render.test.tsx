@@ -71,4 +71,24 @@ describe("rendered navigation", () => {
       expect(href.startsWith(`${base}/`)).toBe(true);
     }
   });
+
+  it("shows the four travel formats with working links", async () => {
+    const links = await renderAt("/");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /Четыре способа пойти в горы/,
+      }),
+    ).toBeTruthy();
+
+    for (const label of [
+      "Маршруты одного дня",
+      "Водные маршруты",
+      "Программы и Киргизия",
+      "Зимние выходы",
+    ]) {
+      expect(links).toContain(label);
+    }
+  });
 });

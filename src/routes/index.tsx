@@ -11,6 +11,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { FaqSection } from "@/components/FaqSection";
+import { FormatComparison } from "@/components/FormatComparison";
 import { Picture } from "@/components/Picture";
 import { StructuredData } from "@/components/StructuredData";
 import { TrustSection } from "@/components/TrustSection";
@@ -342,6 +343,9 @@ function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Travel formats */}
+        <FormatComparison />
 
         {/* All directions teaser */}
         <section className="border-b border-border bg-card py-12 sm:py-16">
