@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { AUTHOR_ROUTE_CATEGORIES, AUTHOR_ROUTES, OG_IMAGE } from "@/data/site-data";
+import { AUTHOR_ROUTE_CATEGORIES, AUTHOR_ROUTES, OG_IMAGE, TRAVEL_FORMATS } from "@/data/site-data";
 import { ALL_ROUTE_DETAILS } from "@/data/route-details";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -159,6 +159,48 @@ function AuthorRoutesPage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-stone-surface py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="editorial-eyebrow text-turquoise">Другие форматы</p>
+                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
+                  Если одного дня мало
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                Маршруты на этой странице — выходы на день. Дальше можно уйти в
+                сплав, многодневную программу или дождаться зимнего сезона.
+              </p>
+            </div>
+
+            <ul className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-3">
+              {TRAVEL_FORMATS.filter((format) => format.id !== "day").map((format) => (
+                <li key={format.id} className="flex flex-col justify-between bg-card p-6">
+                  <div>
+                    <p className="text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                      {format.duration} · {format.season}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold text-foreground">
+                      {format.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {format.fits[0]}
+                    </p>
+                  </div>
+                  <Link
+                    to={format.to}
+                    className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                  >
+                    <span>{format.linkLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
