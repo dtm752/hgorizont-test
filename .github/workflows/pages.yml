@@ -34,6 +34,17 @@ jobs:
           # а саму тестовую копию закрываем от индексации.
           SITE_TARGET: test
         run: npm run build
+      - name: Verify prerender
+        # Глубокие URL должны отдаваться готовым HTML: без этого шага регресс
+        # пререндера всплывёт только после деплоя, когда GitHub Pages снова
+        # начнёт отвечать 404 с пустым #root.
+        run: |
+          test -f dist/marshrut-aigir/index.html
+          grep -q 'Айгир' dist/marshrut-aigir/index.html
+          grep -q '<link rel="canonical" href="https://hgorizont.ru/marshrut-aigir" />' dist/marshrut-aigir/index.html
+          test -f dist/marshruty/index.html
+          test -f dist/index.html
+          echo "prerender ok: $(find dist -name index.html | wc -l) pages"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

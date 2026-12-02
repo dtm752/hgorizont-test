@@ -24,6 +24,7 @@ import { Route as PodrostkiRouteImport } from './routes/podrostki'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgrammyRouteImport } from './routes/programmy'
 import { Route as ZimaRouteImport } from './routes/zima'
+import { Route as MarshrutyIndexRouteImport } from './routes/marshruty.index'
 import { Route as MarshrutySlugRouteImport } from './routes/marshruty.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -101,6 +102,11 @@ const ZimaRoute = ZimaRouteImport.update({
   path: '/zima',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarshrutyIndexRoute = MarshrutyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MarshrutyRoute,
+} as any)
 const MarshrutySlugRoute = MarshrutySlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/programmy': typeof ProgrammyRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
+  '/marshruty/': typeof MarshrutyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,7 +141,6 @@ export interface FileRoutesByTo {
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
-  '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
   '/offer': typeof OfferRoute
   '/podrostki': typeof PodrostkiRoute
@@ -142,6 +148,7 @@ export interface FileRoutesByTo {
   '/programmy': typeof ProgrammyRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
+  '/marshruty': typeof MarshrutyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,6 +168,7 @@ export interface FileRoutesById {
   '/programmy': typeof ProgrammyRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
+  '/marshruty/': typeof MarshrutyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,6 +189,7 @@ export interface FileRouteTypes {
     | '/programmy'
     | '/zima'
     | '/marshruty/$slug'
+    | '/marshruty/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -191,7 +200,6 @@ export interface FileRouteTypes {
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
-    | '/marshruty'
     | '/napravleniya'
     | '/offer'
     | '/podrostki'
@@ -199,6 +207,7 @@ export interface FileRouteTypes {
     | '/programmy'
     | '/zima'
     | '/marshruty/$slug'
+    | '/marshruty'
   id:
     | '__root__'
     | '/'
@@ -217,6 +226,7 @@ export interface FileRouteTypes {
     | '/programmy'
     | '/zima'
     | '/marshruty/$slug'
+    | '/marshruty/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -344,6 +354,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZimaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marshruty/': {
+      id: '/marshruty/'
+      path: '/'
+      fullPath: '/marshruty/'
+      preLoaderRoute: typeof MarshrutyIndexRouteImport
+      parentRoute: typeof MarshrutyRoute
+    }
     '/marshruty/$slug': {
       id: '/marshruty/$slug'
       path: '/$slug'
@@ -356,10 +373,12 @@ declare module '@tanstack/react-router' {
 
 interface MarshrutyRouteChildren {
   MarshrutySlugRoute: typeof MarshrutySlugRoute
+  MarshrutyIndexRoute: typeof MarshrutyIndexRoute
 }
 
 const MarshrutyRouteChildren: MarshrutyRouteChildren = {
   MarshrutySlugRoute: MarshrutySlugRoute,
+  MarshrutyIndexRoute: MarshrutyIndexRoute,
 }
 
 const MarshrutyRouteWithChildren = MarshrutyRoute._addFileChildren(

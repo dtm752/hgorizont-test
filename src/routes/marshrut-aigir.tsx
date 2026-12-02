@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DAY_ROUTES, SITE_URL } from "@/data/site-data";
+import { SITE_URL } from "@/data/site-data";
+import { findDayRouteBySlug } from "@/data/day-routes";
 import { RouteDetailPage } from "@/components/RouteDetailPage";
+import { TouristTripStructuredData } from "@/components/TouristTripStructuredData";
 
-const aigirRoute = DAY_ROUTES[1]!;
+const aigirRoute = findDayRouteBySlug("/marshrut-aigir");
 
 export const Route = createFileRoute("/marshrut-aigir")({
   head: () => ({
@@ -29,5 +31,10 @@ export const Route = createFileRoute("/marshrut-aigir")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/marshrut-aigir` }],
   }),
-  component: () => <RouteDetailPage route={aigirRoute} />,
+  component: () => (
+    <>
+      <RouteDetailPage route={aigirRoute} />
+      <TouristTripStructuredData route={aigirRoute} />
+    </>
+  ),
 });

@@ -1,3 +1,6 @@
+# Правила обхода для поисковых систем.
+# Карта сайта: все индексируемые страницы, включая 12 авторских маршрутов.
+
 User-agent: Googlebot
 Allow: /
 
@@ -10,5 +13,14 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: Yandex
+Allow: /
+# 404-фолбэк GitHub Pages уводил глубокие адреса на /?p=<path>, а src/main.tsx
+# восстанавливал путь уже в браузере. Для поисковика это дубль главной, поэтому
+# параметр p надо игнорировать при склейке адресов (директива Яндекса).
+Clean-param: p /
+
 User-agent: *
 Allow: /
+
+Sitemap: https://hgorizont.ru/sitemap.xml

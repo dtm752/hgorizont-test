@@ -48,16 +48,19 @@ export function FaqSection({ eyebrow, heading, note, items }: FaqSectionProps) {
                     />
                   </button>
                 </h3>
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={triggerId}
-                    className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground"
-                  >
-                    {item.a}
-                  </div>
-                )}
+                {/* Ответ остаётся в DOM и у закрытых пунктов: иначе HTML
+                    расходится с разметкой FAQPage, которая обещает поисковику
+                    все вопросы и ответы одновременно. Скрываем атрибутом
+                    hidden, а не размонтированием. */}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  hidden={!isOpen}
+                  className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground"
+                >
+                  {item.a}
+                </div>
               </div>
             );
           })}

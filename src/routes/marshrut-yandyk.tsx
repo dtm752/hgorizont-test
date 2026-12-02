@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DAY_ROUTES, SITE_URL } from "@/data/site-data";
+import { SITE_URL } from "@/data/site-data";
+import { findDayRouteBySlug } from "@/data/day-routes";
 import { RouteDetailPage } from "@/components/RouteDetailPage";
+import { TouristTripStructuredData } from "@/components/TouristTripStructuredData";
 
-const yandykRoute = DAY_ROUTES[2]!;
+const yandykRoute = findDayRouteBySlug("/marshrut-yandyk");
 
 export const Route = createFileRoute("/marshrut-yandyk")({
   head: () => ({
@@ -29,5 +31,10 @@ export const Route = createFileRoute("/marshrut-yandyk")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/marshrut-yandyk` }],
   }),
-  component: () => <RouteDetailPage route={yandykRoute} />,
+  component: () => (
+    <>
+      <RouteDetailPage route={yandykRoute} />
+      <TouristTripStructuredData route={yandykRoute} />
+    </>
+  ),
 });
