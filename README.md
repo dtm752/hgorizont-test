@@ -43,7 +43,17 @@ SITE_TARGET=test npm run build
 **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**.
 
 Vite использует base path `/hgorizont-test/`. Fallback для прямого открытия внутренних
-страниц (`dist/404.html`) генерируется сборкой из того же base — вручную править не нужно.
+страниц генерируется сборкой (`dist/404.html`) из того же base — вручную править не нужно.
+
+Сборка теперь включает пререндер: `npm run build` создаёт HTML для каждого маршрута
+(`dist/<route>/index.html`), поэтому глубокие URL отдаются со статусом 200, а не 404.
+Число страниц проверяет шаг «Verify prerender» в workflow.
+
+Если пуш не запустил деплой (бывает при сбое триггеров GitHub), запустите вручную:
+
+```bash
+gh workflow run pages.yml -R dtm752/hgorizont-test --ref main
+```
 
 ## Медиа и бренд
 
