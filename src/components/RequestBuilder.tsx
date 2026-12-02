@@ -12,7 +12,7 @@ const ROUTE_OPTIONS = [
   { value: "Индивидуальная программа", label: "Индивидуальная программа" },
 ];
 
-const PEOPLE_OPTIONS = ["1", "2", "3–5", "6–10", "11–15", "Больше 15"];
+const PEOPLE_OPTIONS = ["1", "2", "3–5", "6–10", "11–15"];
 
 function formatDate(iso: string): string {
   if (!iso) return "";
@@ -126,6 +126,11 @@ export function RequestBuilder() {
               </select>
             </div>
           </div>
+
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Группа — до 15 человек: это ограничение по безопасности, а не
+            маркетинг. Если вас больше, напишите — обсудим, как разделить выезд.
+          </p>
 
           <div>
             <label

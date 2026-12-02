@@ -206,15 +206,15 @@ function EnglishHomePage() {
               />
             </div>
             <div className="lg:col-span-7 lg:pl-6">
-              <p className="editorial-eyebrow text-turquoise">Guide & Team</p>
+              <p className="editorial-eyebrow text-turquoise">Your guide</p>
               <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">
-                Andrey Ivanyuta & local instructors
+                Andrey Ivanyuta — guide and organizer
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Every route is accompanied by experienced local instructors based in
-                Beloretsk. We coordinate transfers, accommodation options, and daily
-                schedules in advance — with optional campfire evenings, local cuisine, or
-                traditional Bashkir herbal banya.
+                Andrey leads every route personally. Transfers, accommodation options,
+                and daily schedules are arranged in advance — with optional campfire
+                evenings, local cuisine, or a traditional Bashkir herbal banya. You
+                speak with him directly: no call centre and no subcontractors.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Andrey holds one of the first mountain-guide licences issued in

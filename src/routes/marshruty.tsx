@@ -86,7 +86,7 @@ function AuthorRoutesPage() {
             <p className="editorial-eyebrow text-turquoise">Авторские маршруты</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
               Двенадцать маршрутов,{" "}
-              <span className="italic text-turquoise">которых нет у других</span>
+              <span className="italic text-turquoise">которые мы собрали сами</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Мы не только повторяем известные тропы. Ниже — собственные программы

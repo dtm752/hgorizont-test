@@ -79,7 +79,7 @@ function TeensPage() {
                 hash="request"
                 className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
               >
-                <span>Записаться на поход</span>
+                <span>Записаться на разговор с психологом</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <a
@@ -93,7 +93,8 @@ function TeensPage() {
               </a>
             </div>
             <p className="mt-4 text-xs text-graphite-foreground/70">
-              Группа до 15 человек · один день · выезд из Белорецка · даты по запросу
+              Сначала — разговор с родителем, потом тропа. Один день, группа до 15
+              человек · выезд из Белорецка · даты по запросу
             </p>
           </div>
         </section>
