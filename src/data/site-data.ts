@@ -28,7 +28,6 @@ const IMAGE_WIDTHS: Record<string, number> = {
   "gallery-10": 1280,
   "gallery-11": 1280,
   "gallery-12": 1280,
-  "quad-passengers": 1280,
 };
 
 /** Набор WebP-кандидатов (400w / 800w / 1200w / оригинал) для `<picture>`. */
@@ -179,7 +178,7 @@ export const DAY_ROUTES: DayRouteInfo[] = [
       "Маршрут к отвесным скалам-зубцам Зубы Шурале на хребте Караташ. Отсюда открывается вид на долину реки Малый Инзер и заповедные хребты Башкирии.",
     image: ASSETS.aigir,
     imageName: "aigir-real",
-    imageAltRu: "Скалы над долиной реки в Белорецком районе",
+    imageAltRu: "Скалы у станции Айгир на рассвете: туман в долине и хребет Карагаш",
     timelineRu: [
       {
         step: "01",
@@ -352,10 +351,10 @@ export const GALLERY_ITEMS = [
   {
     src: ASSETS.aigir,
     imageName: "aigir-real",
-    altRu: "Скалы над долиной реки в Белорецком районе",
-    altEn: "Cliffs above the river valley near Beloretsk",
-    captionRu: "Скалы над рекой",
-    captionEn: "Cliffs above the river",
+    altRu: "Скалы у станции Айгир на рассвете: туман в долине и хребет Карагаш",
+    altEn: "Aigir cliffs at sunrise with fog filling the valley below",
+    captionRu: "Айгир · скалы на рассвете",
+    captionEn: "Aigir · cliffs at sunrise",
     featured: false,
   },
   {
@@ -379,10 +378,11 @@ export const GALLERY_ITEMS = [
   {
     src: ASSETS.quadPassengers,
     imageName: "quad-passengers",
-    altRu: "Панорама холмов Южного Урала",
-    altEn: "Panorama of the Southern Urals hills",
-    captionRu: "Холмы Южного Урала",
-    captionEn: "Southern Urals hills",
+    // Фото из архива прежнего сайта: авторская марка фотографа остаётся в кадре.
+    altRu: "Квадроцикл с участниками на горной дороге во время квадро-заброски",
+    altEn: "A side-by-side UTV with passengers on a mountain road",
+    captionRu: "Квадро-заброска к началу тропы",
+    captionEn: "UTV transfer to the trailhead",
     featured: false,
   },
   // Реальные фотографии из архива походов (источник — страница организации).

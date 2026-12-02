@@ -92,6 +92,20 @@ describe("responsive images", () => {
   it("jpgFallback points at the JPEG original", () => {
     expect(jpgFallback("rafting")).toContain("assets/img/rafting.jpg");
   });
+
+  it("keeps the real Aigir and quad-transfer photos, not a placeholder panorama", () => {
+    // Фото Айгира и квадро-заброски взяты из архива прежнего сайта.
+    const aigir = GALLERY_ITEMS.find((item) => item.imageName === "aigir-real");
+    const quad = GALLERY_ITEMS.find((item) => item.imageName === "quad-passengers");
+
+    expect(aigir?.altRu).toContain("Айгир");
+    expect(quad?.altRu).toContain("Квадроцикл");
+
+    // Ширина srcset должна совпадать с реальным кадром 1536×1024,
+    // иначе браузер получит кандидата шире оригинала.
+    expect(webpSrcSet("quad-passengers")).toContain("quad-passengers.webp 1536w");
+    expect(webpSrcSet("aigir-real")).toContain("aigir-real.webp 1280w");
+  });
 });
 
 describe("brand assets", () => {
