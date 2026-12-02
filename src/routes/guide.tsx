@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, HeartHandshake, ShieldCheck } from "lucide-react";
-import { ASSETS, CONTACTS, OG_IMAGE, TRUST_FACTS } from "@/data/site-data";
+import { ASSETS, CONTACTS, OG_IMAGE, TRUST_FACTS, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/guide")({
         content:
           "Гид-проводник и руководитель проекта: придумывает маршруты, отвечает за безопасность и за то, чтобы после похода хотелось вернуться.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/guide" },
+      { property: "og:url", content: `${SITE_URL}/guide` },
       { property: "og:type", content: "profile" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/guide")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/guide" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/guide` }],
   }),
   component: GuidePage,
 });
@@ -58,9 +58,9 @@ function GuideStructuredData() {
     jobTitle: "Гид-проводник, руководитель проекта",
     description:
       "Лицензированный гид-проводник, около 30 лет в горах, 2-й разряд по альпинизму, участник походов категории А6, восхождение на пик Ленина (7 134 м).",
-    url: "https://dtm752.github.io/hgorisont-test/guide",
-    image: "https://dtm752.github.io/hgorisont-test/assets/img/webp/guide-andrey.webp",
-    worksFor: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
+    url: `${SITE_URL}/guide`,
+    image: `${SITE_URL}/assets/img/webp/guide-andrey.webp`,
+    worksFor: { "@id": `${SITE_URL}/#organization` },
     knowsAbout: ["Пеший туризм", "Альпинизм", "Высотный альпинизм", "Сплав по рекам", "Южный Урал"],
   };
 

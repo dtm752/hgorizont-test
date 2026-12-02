@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_URL } from "@/data/site-data";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -19,14 +20,14 @@ export const Route = createFileRoute("/privacy")({
         property: "og:description",
         content: "Порядок обработки технических сведений и переходов на внешние ресурсы.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/privacy" },
+      { property: "og:url", content: `${SITE_URL}/privacy` },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://dtm752.github.io/hgorisont-test/assets/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/assets/og-image.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/privacy" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/privacy` }],
   }),
   component: PrivacyPage,
 });
@@ -54,7 +55,7 @@ function PrivacyPage() {
         <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-relaxed text-foreground/90">
           <p className="text-muted-foreground">
             Настоящая страница описывает работу информационного сайта «Хрустальный
-            горизонт» (тестовая публикация на GitHub Pages: dtm752.github.io/hgorisont-test/).
+            горизонт» (тестовая публикация на GitHub Pages: тестовый домен GitHub Pages).
           </p>
           <section>
             <h2 className="text-2xl font-semibold">1. Формы и заявки</h2>

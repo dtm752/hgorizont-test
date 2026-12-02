@@ -1,6 +1,6 @@
-import { DAY_ROUTES, FAQ_RU } from "@/data/site-data";
+import { DAY_ROUTES, FAQ_RU, SITE_URL } from "@/data/site-data";
 
-const SITE = "https://dtm752.github.io/hgorisont-test";
+const SITE = `${SITE_URL}`;
 
 /**
  * Микроразметка Schema.org для главной страницы: карточки маршрутов как

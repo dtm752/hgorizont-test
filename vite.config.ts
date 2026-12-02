@@ -26,6 +26,26 @@ function spaFallback() {
   };
 }
 
+/**
+ * Тестовая площадка (GitHub Pages) не должна конкурировать с боевым доменом:
+ * canonical у страниц всегда указывает на https://hgorisont.ru, а сама
+ * тестовая копия получает noindex. Включается переменной SITE_TARGET=test
+ * (задана в workflow деплоя), поэтому боевая сборка остаётся индексируемой.
+ */
+function testNoindex() {
+  return {
+    name: "dsh-test-noindex",
+    apply: "build" as const,
+    transformIndexHtml(html: string) {
+      if (process.env.SITE_TARGET !== "test") return html;
+      return html.replace(
+        "</head>",
+        '    <meta name="robots" content="noindex,nofollow" />\n  </head>',
+      );
+    },
+  };
+}
+
 export default defineConfig({
   base: BASE,
   plugins: [
@@ -34,6 +54,7 @@ export default defineConfig({
     tailwindcss(),
     tsconfigPaths(),
     spaFallback(),
+    testNoindex(),
   ],
   build: { outDir: "dist" },
 });

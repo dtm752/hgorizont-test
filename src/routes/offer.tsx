@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_URL } from "@/data/site-data";
 
 export const Route = createFileRoute("/offer")({
   head: () => ({
@@ -16,14 +17,14 @@ export const Route = createFileRoute("/offer")({
         property: "og:description",
         content: "Правовая информация для участников путешествий «Хрустальный горизонт».",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/offer" },
+      { property: "og:url", content: `${SITE_URL}/offer` },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://dtm752.github.io/hgorisont-test/assets/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/assets/og-image.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/offer" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/offer` }],
   }),
   component: OfferPage,
 });

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { CONTACTS } from "@/data/site-data";
+import { CONTACTS, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RequestBuilder } from "@/components/RequestBuilder";
@@ -19,14 +19,14 @@ export const Route = createFileRoute("/booking")({
         property: "og:description",
         content: "Информация для участников путешествий «Хрустальный горизонт».",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/booking" },
+      { property: "og:url", content: `${SITE_URL}/booking` },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://dtm752.github.io/hgorisont-test/assets/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/assets/og-image.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/booking" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/booking` }],
   }),
   component: BookingPage,
 });

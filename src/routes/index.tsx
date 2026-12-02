@@ -1,12 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Phone, ShieldCheck, Users } from "lucide-react";
-import {
-  CONTACTS,
-  DAY_ROUTES,
-  FAQ_RU,
-  MULTIDAY_TRIPS_RU,
-  OG_IMAGE,
-} from "@/data/site-data";
+import { CONTACTS, DAY_ROUTES, FAQ_RU, MULTIDAY_TRIPS_RU, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
@@ -31,7 +25,7 @@ export const Route = createFileRoute("/")({
         content:
           "Открывай Южный Урал. Открывай больше. Пешие маршруты, сплавы по Белой и многодневные путешествия из Белорецка.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/" },
+      { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -40,7 +34,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   component: HomePage,
 });

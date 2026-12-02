@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DAY_ROUTES } from "@/data/site-data";
+import { DAY_ROUTES, SITE_URL } from "@/data/site-data";
 import { RouteDetailPage } from "@/components/RouteDetailPage";
 
 const aigirRoute = DAY_ROUTES[1]!;
@@ -19,15 +19,15 @@ export const Route = createFileRoute("/marshrut-aigir")({
         content:
           "Зубчатые скалы, лесные тропы и долина Малого Инзера. Ближайшие даты уточняются у организатора.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/marshrut-aigir" },
+      { property: "og:url", content: `${SITE_URL}/marshrut-aigir` },
       { property: "og:type", content: "article" },
       {
         property: "og:image",
-        content: "https://dtm752.github.io/hgorisont-test/assets/img/webp/aigir-real.webp",
+        content: `${SITE_URL}/assets/img/webp/aigir-real.webp`,
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/marshrut-aigir" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/marshrut-aigir` }],
   }),
   component: () => <RouteDetailPage route={aigirRoute} />,
 });

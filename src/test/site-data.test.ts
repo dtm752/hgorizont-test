@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import {
   ASSETS,
   AUTHOR_ROUTES,
@@ -142,6 +144,34 @@ describe("brand assets", () => {
   it("social card and canonical site URL are absolute", () => {
     expect(SITE_URL).toMatch(/^https:\/\//);
     expect(OG_IMAGE).toBe(`${SITE_URL}/assets/og-image.jpg`);
+  });
+
+  it("canonical URLs are built from SITE_URL, not hardcoded", () => {
+    // Домен задаётся одной константой: при переезде на боевой хост
+    // не должно остаться страниц с зашитым адресом.
+    const routesDir = join(process.cwd(), "src");
+    const host = new URL(SITE_URL).origin;
+    const offenders: string[] = [];
+
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) {
+          // сами тесты содержат домен как строку-иглу — их не проверяем
+          if (path.endsWith(join("src", "test"))) continue;
+          walk(path);
+          continue;
+        }
+        if (!/\.tsx?$/.test(name)) continue;
+        if (path.endsWith(join("data", "site-data.ts"))) continue;
+
+        const text = readFileSync(path, "utf8");
+        if (text.includes(host)) offenders.push(path.replace(process.cwd(), ""));
+      }
+    };
+
+    walk(routesDir);
+    expect(offenders).toEqual([]);
   });
 });
 

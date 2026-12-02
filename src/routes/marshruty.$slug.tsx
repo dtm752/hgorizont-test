@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
-import { OG_IMAGE } from "@/data/site-data";
+import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { AUTHOR_ROUTE_DETAILS, findRouteDetail } from "@/data/route-details";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/marshruty/$slug")({
       ? `${detail.heading} — Хрустальный горизонт`
       : "Авторский маршрут — Хрустальный горизонт";
     const description = detail ? detail.subtitle : "Авторские маршруты по Южному Уралу.";
-    const url = `https://dtm752.github.io/hgorisont-test/marshruty/${params.slug}`;
+    const url = `${SITE_URL}/marshruty/${params.slug}`;
     return {
       meta: [
         { title },
@@ -47,8 +47,8 @@ function RouteStructuredData({ slug }: { slug: string }) {
     "@type": "TouristTrip",
     name: detail.heading,
     description: detail.lead,
-    url: `https://dtm752.github.io/hgorisont-test/marshruty/${slug}`,
-    provider: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
+    url: `${SITE_URL}/marshruty/${slug}`,
+    provider: { "@id": `${SITE_URL}/#organization` },
     itinerary: {
       "@type": "ItemList",
       itemListElement: detail.program.map((step, index) => ({

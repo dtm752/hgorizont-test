@@ -1,11 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Phone, ShieldCheck, Users } from "lucide-react";
-import {
-  CONTACTS,
-  DAY_ROUTES,
-  FAQ_EN,
-  MULTIDAY_TRIPS_EN,
-} from "@/data/site-data";
+import { CONTACTS, DAY_ROUTES, FAQ_EN, MULTIDAY_TRIPS_EN, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
@@ -30,16 +25,16 @@ export const Route = createFileRoute("/en")({
         content:
           "Guided mountain trails, summer Belaya River rafting, and tailored multi-day trips from Beloretsk.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/en" },
+      { property: "og:url", content: `${SITE_URL}/en` },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://dtm752.github.io/hgorisont-test/assets/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/assets/og-image.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:site_name", content: "Crystal Horizon" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://dtm752.github.io/hgorisont-test/assets/og-image.jpg" },
+      { name: "twitter:image", content: `${SITE_URL}/assets/og-image.jpg` },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/en" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/en` }],
   }),
   component: EnglishHomePage,
 });

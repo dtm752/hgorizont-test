@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { DIRECTIONS, OG_IMAGE } from "@/data/site-data";
+import { DIRECTIONS, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/napravleniya")({
         content:
           "Полный портфель: от однодневного Ялангаса до Киргизии на 8–9 дней. Кому подходит, формат и статус каждого направления.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/napravleniya" },
+      { property: "og:url", content: `${SITE_URL}/napravleniya` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/napravleniya")({
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
-      { rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/napravleniya" },
+      { rel: "canonical", href: `${SITE_URL}/napravleniya` },
     ],
   }),
   component: DirectionsPage,
@@ -48,8 +48,8 @@ function DirectionsStructuredData() {
         name: direction.title,
         description: direction.summary,
         serviceType: direction.eyebrow,
-        provider: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
-        url: `https://dtm752.github.io/hgorisont-test/napravleniya#${direction.slug}`,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        url: `${SITE_URL}/napravleniya#${direction.slug}`,
       },
     })),
   };

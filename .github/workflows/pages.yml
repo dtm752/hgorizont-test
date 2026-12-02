@@ -29,6 +29,10 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build
+        env:
+          # Тестовая площадка: canonical смотрит на боевой hgorisont.ru,
+          # а саму тестовую копию закрываем от индексации.
+          SITE_TARGET: test
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5

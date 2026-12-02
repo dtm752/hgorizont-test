@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
-import { OG_IMAGE } from "@/data/site-data";
+import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -112,7 +112,7 @@ export const Route = createFileRoute("/programmy")({
         content:
           "Пять программ: как устроены, кому подходят, что входит и что уточняется. Без выдуманных цен и дат.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/programmy" },
+      { property: "og:url", content: `${SITE_URL}/programmy` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -120,7 +120,7 @@ export const Route = createFileRoute("/programmy")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/programmy" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/programmy` }],
   }),
   component: ProgramsPage,
 });
@@ -139,9 +139,9 @@ function ProgramsStructuredData() {
         name: program.title,
         description: program.lead,
         serviceType: program.eyebrow,
-        provider: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
+        provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: { "@type": "Place", name: "Южный Урал, Республика Башкортостан" },
-        url: `https://dtm752.github.io/hgorisont-test/programmy#${program.slug}`,
+        url: `${SITE_URL}/programmy#${program.slug}`,
       },
     })),
   };

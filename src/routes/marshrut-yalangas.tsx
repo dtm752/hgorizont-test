@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DAY_ROUTES } from "@/data/site-data";
+import { DAY_ROUTES, SITE_URL } from "@/data/site-data";
 import { RouteDetailPage } from "@/components/RouteDetailPage";
 
 const yalangasRoute = DAY_ROUTES[0]!;
@@ -19,15 +19,15 @@ export const Route = createFileRoute("/marshrut-yalangas")({
         content:
           "Открытый гребень Ялангаса и панорамы Южного Урала. Условия и ближайшие даты уточняются у организатора.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/marshrut-yalangas" },
+      { property: "og:url", content: `${SITE_URL}/marshrut-yalangas` },
       { property: "og:type", content: "article" },
       {
         property: "og:image",
-        content: "https://dtm752.github.io/hgorisont-test/assets/img/webp/yalangas-ridge.webp",
+        content: `${SITE_URL}/assets/img/webp/yalangas-ridge.webp`,
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/marshrut-yalangas" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/marshrut-yalangas` }],
   }),
   component: () => <RouteDetailPage route={yalangasRoute} />,
 });

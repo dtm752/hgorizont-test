@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { AUTHOR_ROUTE_CATEGORIES, AUTHOR_ROUTES, OG_IMAGE, TRAVEL_FORMATS } from "@/data/site-data";
+import { AUTHOR_ROUTE_CATEGORIES, AUTHOR_ROUTES, OG_IMAGE, TRAVEL_FORMATS, SITE_URL } from "@/data/site-data";
 import { ALL_ROUTE_DETAILS } from "@/data/route-details";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/marshruty")({
         content:
           "Не только Ялангас, Айгир и Яндык: медвежий хребет, каменный лабиринт, два лица Урала и подготовка к большим горам.",
       },
-      { property: "og:url", content: "https://dtm752.github.io/hgorisont-test/marshruty" },
+      { property: "og:url", content: `${SITE_URL}/marshruty` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/marshruty")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://dtm752.github.io/hgorisont-test/marshruty" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/marshruty` }],
   }),
   component: AuthorRoutesPage,
 });
@@ -49,7 +49,7 @@ function AuthorRoutesStructuredData() {
             name: route.title,
             description: route.pitch,
             touristType: route.forWhom,
-            provider: { "@id": "https://dtm752.github.io/hgorisont-test/#organization" },
+            provider: { "@id": `${SITE_URL}/#organization` },
             itinerary: {
               "@type": "ItemList",
               itemListElement: [
