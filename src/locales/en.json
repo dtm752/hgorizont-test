@@ -166,14 +166,14 @@
     ]
   },
   "guide": {
-    "eyebrow": "Команда",
-    "title": "Организатор",
-    "name": "Андрей Иванюта",
-    "credentials": "Лицензия гида-проводника (одной из первых в Башкирии), ИП, 2-й разряд по альпинизму, стаж ~30 лет, участие в походах категории А6",
-    "description": "Андрей — организатор и гид. Знает Уральские горы по личному опыту, отвечает за безопасность и логистику каждого выезда. Не колл-центр — личное сопровождение от первого сообщения до возвращения.",
+    "eyebrow": "Guide & Team",
+    "title": "Organiser",
+    "name": "Andrey Ivanyuta",
+    "credentials": "Mountain-guide licence (one of the first issued in Bashkortostan), registered sole trader, 2nd category in mountaineering, about 30 years in the mountains, category A6 routes, ascent of Lenin Peak (7,134 m)",
+    "description": "Andrey organises and guides every trip himself. He knows the Ural mountains first-hand and is responsible for safety and logistics on each departure. No call centre — personal support from the first message to the trip home.",
     "psychologist": {
-      "name": "Психолог-помощник",
-      "description": "В команде — психолог. Совместно проводим тимбилдинги для корпоративов и программу «Поход как тимбилдинг для родителей с трудными подростками»."
+      "name": "Assisting psychologist",
+      "description": "A psychologist works with the team: together we run corporate team-building trips and the programme “A hike as team-building for parents of difficult teenagers”."
     }
   },
   "approach": {

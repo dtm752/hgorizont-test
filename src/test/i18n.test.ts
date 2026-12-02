@@ -37,4 +37,18 @@ describe("i18n resources", () => {
     await i18n.changeLanguage("ru");
     expect(i18n.t("header.nav.routes")).toBe("Маршруты");
   });
+
+  it("tells the guide's high-altitude experience in both languages", () => {
+    const ru = i18n.t("guide.credentials", { lng: "ru" });
+    const en = i18n.t("guide.credentials", { lng: "en" });
+
+    // Восхождение на пик Ленина (7 134 м) — ключевой опыт, его нельзя терять.
+    expect(ru).toContain("пик Ленина");
+    expect(en).toContain("Lenin Peak");
+
+    // Английская карточка гида не должна оставаться русской.
+    expect(en).not.toMatch(/[А-Яа-яЁё]/);
+    expect(i18n.t("guide.description", { lng: "en" })).not.toMatch(/[А-Яа-яЁё]/);
+    expect(i18n.t("guide.eyebrow", { lng: "en" })).toBe("Guide & Team");
+  });
 });

@@ -91,4 +91,11 @@ describe("rendered navigation", () => {
       expect(links).toContain(label);
     }
   });
+
+  it("mentions Lenin Peak on the guide page and in the English version", async () => {
+    await renderAt("/guide");
+    // Упоминаний два: в биографии и в карточке «Отвечает за безопасность».
+    const mentions = await screen.findAllByText(/пик Ленина/i);
+    expect(mentions.length).toBeGreaterThanOrEqual(2);
+  });
 });

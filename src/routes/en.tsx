@@ -221,6 +221,13 @@ function EnglishHomePage() {
                 schedules in advance — with optional campfire evenings, local cuisine, or
                 traditional Bashkir herbal banya.
               </p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Andrey holds one of the first mountain-guide licences issued in
+                Bashkortostan and has spent about 30 years in the mountains. His
+                credentials: 2nd category in mountaineering, participation in
+                category A6 routes, and an ascent of <strong>Lenin Peak (7,134 m)</strong>{" "}
+                in the Pamirs — the same rope work, done in half the air.
+              </p>
               <div id="approach" className="mt-8 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
                 <div>
                   <Compass className="h-4 w-4 text-turquoise" />
