@@ -114,7 +114,7 @@ describe("responsive images", () => {
 describe("brand assets", () => {
   it("logo assets are built from BASE_URL so they survive the GitHub Pages subpath", () => {
     // Hardcoding "/assets/..." breaks on Pages, where the app lives under
-    // /hgorisont-test/. Both logo URLs must go through BASE_URL.
+    // /hgorizont-test/. Both logo URLs must go through BASE_URL.
     expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-header.webp`);
     expect(LOGO.full).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
   });

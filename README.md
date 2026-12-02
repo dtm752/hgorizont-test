@@ -22,8 +22,8 @@ npm run preview
 
 | | Адрес | Индексация |
 |---|---|---|
-| Тестовая площадка | https://dtm752.github.io/hgorisont-test/ | закрыта (`noindex`, переменная `SITE_TARGET=test` в workflow) |
-| Боевой сайт | https://hgorisont.ru | открыта |
+| Тестовая площадка | https://dtm752.github.io/hgorizont-test/ | закрыта (`noindex`, переменная `SITE_TARGET=test` в workflow) |
+| Боевой сайт | https://hgorizont.ru | открыта |
 
 Боевой домен задан **в одном месте** — `SITE_URL` в `src/data/site-data.ts`. От него
 считаются canonical, `og:url`, JSON-LD и адреса на карте записей. Хост нигде больше
@@ -42,7 +42,7 @@ SITE_TARGET=test npm run build
 Сайт собирается GitHub Actions из ветки `main`. В репозитории откройте
 **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**.
 
-Vite использует base path `/hgorisont-test/`. Fallback для прямого открытия внутренних
+Vite использует base path `/hgorizont-test/`. Fallback для прямого открытия внутренних
 страниц (`dist/404.html`) генерируется сборкой из того же base — вручную править не нужно.
 
 ## Медиа и бренд

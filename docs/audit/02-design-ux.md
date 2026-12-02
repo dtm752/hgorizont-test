@@ -5,7 +5,7 @@
 ## Блокеры (severity: blocker)
 
 **B1. 14 из 14 @font-face отдают 404 — фирменная типографика не работает.**
-`src/styles.css:259-350` — абсолютные пути `/khrustalny-gorizont-test/assets/fonts/…`, а `vite.config.ts:9` base `/hgorisont-test/` (репозиторий `dtm752/hgorisont-test`); в собранном `dist/assets/index-Dre6JEkW.css` те же старые пути. Favicon — `index.html:12`, SPA-фолбэк — `404.html:1` (редирект на старый base).
+`src/styles.css:259-350` — абсолютные пути `/khrustalny-gorizont-test/assets/fonts/…`, а `vite.config.ts:9` base `/hgorizont-test/` (репозиторий `dtm752/hgorizont-test`); в собранном `dist/assets/index-Dre6JEkW.css` те же старые пути. Favicon — `index.html:12`, SPA-фолбэк — `404.html:1` (редирект на старый base).
 Fix: перенести woff2 в `src/assets/fonts/` и ссылаться относительным `url("./assets/fonts/…")` — Vite сам подставит base и хеш; favicon через `import.meta.env.BASE_URL`. Никогда не хардкодить base в CSS.
 
 **B2. Заявка не оставляет контакта — главный конверсионный экран теряет лида.**

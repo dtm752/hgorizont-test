@@ -4,7 +4,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-const BASE = "/hgorisont-test/";
+const BASE = "/hgorizont-test/";
 
 /**
  * GitHub Pages не умеет SPA-фолбэк: на глубокий URL он отдаёт 404.html.
@@ -28,7 +28,7 @@ function spaFallback() {
 
 /**
  * Тестовая площадка (GitHub Pages) не должна конкурировать с боевым доменом:
- * canonical у страниц всегда указывает на https://hgorisont.ru, а сама
+ * canonical у страниц всегда указывает на https://hgorizont.ru, а сама
  * тестовая копия получает noindex. Включается переменной SITE_TARGET=test
  * (задана в workflow деплоя), поэтому боевая сборка остаётся индексируемой.
  */

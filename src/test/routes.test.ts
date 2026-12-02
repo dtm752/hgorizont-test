@@ -34,7 +34,7 @@ describe("route structure", () => {
 
   it("sitemap lists the known routes plus author route pages", () => {
     const xml = readFileSync(join(process.cwd(), "public", "sitemap.xml"), "utf8");
-    // Сайт живёт под подпутём (/hgorisont-test/), поэтому pathname в sitemap
+    // Сайт живёт под подпутём (/hgorizont-test/), поэтому pathname в sitemap
     // содержит префикс — берём его из SITE_URL, а не из import.meta (в тестах base пустой).
     const base = new URL(SITE_URL).pathname.replace(/\/$/, "");
     const paths = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => {

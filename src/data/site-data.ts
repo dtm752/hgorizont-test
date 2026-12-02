@@ -50,7 +50,7 @@ export function jpgFallback(name: string): string {
 }
 
 /** Канонический адрес сайта: используется в canonical, og:url, JSON-LD и sitemap. */
-export const SITE_URL = "https://hgorisont.ru";
+export const SITE_URL = "https://hgorizont.ru";
 
 /** Обложка для превью в соцсетях и мессенджерах (1200x630). */
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
