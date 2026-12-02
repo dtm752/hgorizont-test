@@ -8,7 +8,9 @@ const BASE = import.meta.env.BASE_URL;
 const IMAGE_WIDTHS: Record<string, number> = {
   "hero-ridge-light": 1672,
   "malinovaya": 1200,
-  "quad-passengers": 1536,
+  "quad-passengers": 1280,
+  "zuby-shurale": 1280,
+  "zuby-shurale-valley": 1280,
   "gastro": 1000,
   "guide-andrey": 960,
   "yandyk": 1536,
@@ -91,6 +93,8 @@ export const ASSETS = {
   zubchatki: import.meta.env.BASE_URL + "assets/img/zubchatki.jpg",
   malinovaya: import.meta.env.BASE_URL + "assets/img/malinovaya.jpg",
   quadPassengers: import.meta.env.BASE_URL + "assets/img/quad-passengers.jpg",
+  zubyShurale: import.meta.env.BASE_URL + "assets/img/zuby-shurale.jpg",
+  zubyShuraleValley: import.meta.env.BASE_URL + "assets/img/zuby-shurale-valley.jpg",
   gastro: import.meta.env.BASE_URL + "assets/img/gastro.jpg",
 } as const;
 
@@ -364,10 +368,28 @@ export const GALLERY_ITEMS = [
   {
     src: ASSETS.aigir,
     imageName: "aigir-real",
-    altRu: "Скалы у станции Айгир на рассвете: туман в долине и хребет Карагаш",
-    altEn: "Aigir cliffs at sunrise with fog filling the valley below",
-    captionRu: "Айгир · скалы на рассвете",
-    captionEn: "Aigir · cliffs at sunrise",
+    altRu: "Группа с флагом на скалах Зубы Шурале у Айгира, за спиной хребет Карагаш",
+    altEn: "The group with a flag on the Zuby Shurale rocks near Aigir, Karatash ridge behind",
+    captionRu: "Айгир · скалы Зубы Шурале",
+    captionEn: "Aigir · Zuby Shurale rocks",
+    featured: false,
+  },
+  {
+    src: ASSETS.zubyShurale,
+    imageName: "zuby-shurale",
+    altRu: "Каменные зубья скал Зубы Шурале на фоне перистых облаков",
+    altEn: "Stone teeth of the Zuby Shurale rocks against a mackerel sky",
+    captionRu: "Зубы Шурале · каменные зубья",
+    captionEn: "Zuby Shurale · stone teeth",
+    featured: false,
+  },
+  {
+    src: ASSETS.zubyShuraleValley,
+    imageName: "zuby-shurale-valley",
+    altRu: "Скальная стена над долиной Малого Инзера, ель на краю обрыва",
+    altEn: "Cliff wall above the Maly Inzer valley with a spruce at the edge",
+    captionRu: "Скалы над долиной Малого Инзера",
+    captionEn: "Cliffs above the Maly Inzer valley",
     featured: false,
   },
   {
@@ -391,11 +413,11 @@ export const GALLERY_ITEMS = [
   {
     src: ASSETS.quadPassengers,
     imageName: "quad-passengers",
-    // Фото из архива прежнего сайта: авторская марка фотографа остаётся в кадре.
-    altRu: "Квадроцикл с участниками на горной дороге во время квадро-заброски",
-    altEn: "A side-by-side UTV with passengers on a mountain road",
+    // Собственное фото из VK: группа у квадроцикла перед выходом на Ялангас.
+    altRu: "Группа с флагом Башкортостана у квадроцикла перед выходом на Ялангас",
+    altEn: "The group with a Bashkortostan flag by the quad bike before the Yalangas hike",
     captionRu: "Квадро-заброска к началу тропы",
-    captionEn: "UTV transfer to the trailhead",
+    captionEn: "Quad transfer to the trailhead",
     featured: false,
   },
   // Реальные фотографии из архива походов (источник — страница организации).

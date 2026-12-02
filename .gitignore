@@ -42,3 +42,4 @@ coverage/
 # Временные файлы
 .tmp_*
 .tmp-photos/
+.tmp-vk/
