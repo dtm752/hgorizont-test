@@ -66,7 +66,7 @@ describe("rendered navigation", () => {
 
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) {
-      // На GitHub Pages base = "/khrustalny-gorizont-test", локально — "".
+      // На GitHub Pages base = "/hgorisont-test", локально — "".
       // Жёстко прописанный "/#routes" в обход base ломал навигацию.
       expect(href.startsWith(`${base}/`)).toBe(true);
     }

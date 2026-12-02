@@ -54,7 +54,7 @@ function PrivacyPage() {
         <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-relaxed text-foreground/90">
           <p className="text-muted-foreground">
             Настоящая страница описывает работу информационного сайта «Хрустальный
-            горизонт» (тестовая публикация на GitHub Pages: dtm752.github.io/khrustalny-gorizont-test/).
+            горизонт» (тестовая публикация на GitHub Pages: dtm752.github.io/hgorisont-test/).
           </p>
           <section>
             <h2 className="text-2xl font-semibold">1. Формы и заявки</h2>
