@@ -62,13 +62,13 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           }
         >
           <img
-            src={LOGO.full}
-            srcSet={LOGO.fullSrcSet}
-            sizes="(min-width: 640px) 240px, 190px"
+            src={LOGO.header}
+            srcSet={LOGO.headerSrcSet}
+            sizes="(min-width: 640px) 260px, 200px"
             alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-            className="h-[64px] w-auto max-w-[190px] object-contain object-left sm:h-[80px] sm:max-w-[240px]"
-            width={320}
-            height={143}
+            className="h-[64px] w-auto max-w-[200px] object-contain object-left sm:h-[80px] sm:max-w-[260px]"
+            width={LOGO.headerWidth}
+            height={LOGO.headerHeight}
             decoding="async"
           />
         </Link>

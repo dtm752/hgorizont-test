@@ -112,14 +112,26 @@ describe("brand assets", () => {
   it("logo assets are built from BASE_URL so they survive the GitHub Pages subpath", () => {
     // Hardcoding "/assets/..." breaks on Pages, where the app lives under
     // /khrustalny-gorizont-test/. Both logo URLs must go through BASE_URL.
-    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
+    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-header.webp`);
     expect(LOGO.full).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
   });
 
-  it("logo srcsets offer 2x and 4x candidates", () => {
-    expect(LOGO.headerSrcSet).toContain("logo-approved-640.webp 640w");
-    expect(LOGO.headerSrcSet).toContain("logo-approved-1280.webp 1280w");
+  it("logo srcsets offer 640 and 1280 candidates", () => {
+    expect(LOGO.headerSrcSet).toContain("logo-header-640.webp 640w");
+    expect(LOGO.headerSrcSet).toContain("logo-header-1280.webp 1280w");
     expect(LOGO.fullSrcSet).toContain("logo-approved-640.webp 640w");
+    expect(LOGO.fullSrcSet).toContain("logo-approved-1280.webp 1280w");
+  });
+
+  it("declares the real intrinsic logo sizes instead of a 320px thumbnail", () => {
+    // Раньше в разметке стояли width=320 height=143 при файле 1280 px —
+    // браузер резервировал место не по фактическим пропорциям логотипа.
+    expect(LOGO.fullWidth).toBe(1280);
+    expect(LOGO.fullHeight).toBe(460);
+    expect(LOGO.headerWidth).toBe(1280);
+    expect(LOGO.headerHeight).toBe(403);
+    // Лок-ап без подписи ниже полного: в шапке название крупнее.
+    expect(LOGO.headerHeight).toBeLessThan(LOGO.fullHeight);
   });
 
   it("ASSETS.logo points at the full lockup", () => {
