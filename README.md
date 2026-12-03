@@ -49,7 +49,9 @@ Vite использует base path `/hgorizont-test/`. Fallback для прям
 (`dist/<route>/index.html`), поэтому глубокие URL отдаются со статусом 200, а не 404.
 Число страниц проверяет шаг «Verify prerender» в workflow.
 
-Если пуш не запустил деплой (бывает при сбое триггеров GitHub), запустите вручную:
+Если пуш не запустил деплой — запустите вручную (03.12.2026 GitHub терял часть
+push-событий: два пуша из пяти не создали запуск, при этом `workflow_dispatch`
+работает всегда):
 
 ```bash
 gh workflow run pages.yml -R dtm752/hgorizont-test --ref main
