@@ -111,7 +111,7 @@ function TravelCatalogPage() {
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{route.summaryRu}</p>
                     <div className="mt-6 flex items-end justify-between gap-3 border-t border-border pt-4">
                       <div>
-                        <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Ориентир за участника</p>
+                        <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Демо-ориентир за участника</p>
                         <p className="mt-1 text-xl font-semibold text-foreground">
                           {route.titleRu === "Ялангас" ? "от 4 500 ₽" : route.titleRu === "Айгир" ? "от 3 900 ₽" : "от 3 500 ₽"}
                         </p>
