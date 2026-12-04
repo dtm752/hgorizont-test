@@ -135,7 +135,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={isEn ? t("header.toggleMenu") : t("header.openMenu")}
+            aria-label={isEn ? t("header.toggleMenu") : open ? "Закрыть меню" : "Открыть меню"}
             className="inline-flex min-h-11 items-center gap-2 border border-border bg-card/60 px-3 text-xs font-medium text-foreground"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
