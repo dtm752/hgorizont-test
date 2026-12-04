@@ -113,7 +113,7 @@ describe("rendered navigation", () => {
       }),
     ).toBeTruthy();
     expect(screen.getByText("от 94 900 ₽ / участник")).toBeTruthy();
-    expect(screen.getAllByText("Демонстрационная программа").length).toBeGreaterThan(0);
+    expect(screen.getByText("Круглогодично")).toBeTruthy();
   });
 
   it("shows indicative prices and complete program cards", async () => {
