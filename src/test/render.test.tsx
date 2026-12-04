@@ -124,6 +124,14 @@ describe("rendered navigation", () => {
     expect(screen.getAllByText("Обсудить программу").length).toBeGreaterThan(0);
   });
 
+  it("keeps the mobile action bar aligned with direct contact, not a missing request form", async () => {
+    await renderAt("/programmy");
+
+    const contactLink = screen.getByRole("link", { name: "Обсудить выезд" });
+    expect(contactLink.getAttribute("href")).toContain("/booking");
+    expect(contactLink.getAttribute("href")).not.toContain("request");
+  });
+
   it("mentions Lenin Peak on the guide page and in the English version", async () => {
     await renderAt("/guide");
     // Упоминаний два: в биографии и в карточке «Отвечает за безопасность».
