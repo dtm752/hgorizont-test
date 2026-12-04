@@ -135,7 +135,7 @@ function DirectionsPage() {
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {direction.summary}
                   </p>
-                  <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-sm sm:grid-cols-2">
+                  <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-sm sm:grid-cols-3">
                     <div>
                       <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Кому подходит
@@ -147,6 +147,14 @@ function DirectionsPage() {
                         Формат
                       </dt>
                       <dd className="mt-1 text-foreground/90">{direction.format}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                        Ориентировочная стоимость
+                      </dt>
+                      <dd className="mt-1 font-semibold text-foreground/90">
+                        {DEMO_DIRECTION_PRICES[direction.slug] ?? "по запросу"}
+                      </dd>
                     </div>
                   </dl>
                   <Link
