@@ -27,7 +27,6 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     { hash: "routes", label: t("header.nav.routes") },
     { hash: "formats", label: isEn ? "Formats" : "Форматы" },
     { hash: "guide", label: t("header.nav.guide") },
-    { hash: "contacts", label: isEn ? "Contact" : "Контакты" },
   ];
 
   const navItemClass = (accent?: boolean) =>
