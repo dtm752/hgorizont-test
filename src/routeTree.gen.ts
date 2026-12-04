@@ -11,19 +11,25 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingRouteImport } from './routes/booking'
+import { Route as CatalogRouteImport } from './routes/catalog'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as InogorodnimRouteImport } from './routes/inogorodnim'
+import { Route as JurnalRouteImport } from './routes/jurnal'
+import { Route as KontaktyRouteImport } from './routes/kontakty'
 import { Route as MarshrutAigirRouteImport } from './routes/marshrut-aigir'
 import { Route as MarshrutYalangasRouteImport } from './routes/marshrut-yalangas'
 import { Route as MarshrutYandykRouteImport } from './routes/marshrut-yandyk'
 import { Route as MarshrutyRouteImport } from './routes/marshruty'
 import { Route as NapravleniyaRouteImport } from './routes/napravleniya'
+import { Route as OKompaniiRouteImport } from './routes/o-kompanii'
 import { Route as OfferRouteImport } from './routes/offer'
+import { Route as OtzyvyRouteImport } from './routes/otzyvy'
 import { Route as PodrostkiRouteImport } from './routes/podrostki'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgrammyRouteImport } from './routes/programmy'
 import { Route as ZimaRouteImport } from './routes/zima'
+import { Route as JurnalSlugRouteImport } from './routes/jurnal.$slug'
 import { Route as MarshrutyIndexRouteImport } from './routes/marshruty.index'
 import { Route as MarshrutySlugRouteImport } from './routes/marshruty.$slug'
 
@@ -35,6 +41,11 @@ const IndexRoute = IndexRouteImport.update({
 const BookingRoute = BookingRouteImport.update({
   id: '/booking',
   path: '/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogRoute = CatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnRoute = EnRouteImport.update({
@@ -50,6 +61,16 @@ const GuideRoute = GuideRouteImport.update({
 const InogorodnimRoute = InogorodnimRouteImport.update({
   id: '/inogorodnim',
   path: '/inogorodnim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JurnalRoute = JurnalRouteImport.update({
+  id: '/jurnal',
+  path: '/jurnal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktyRoute = KontaktyRouteImport.update({
+  id: '/kontakty',
+  path: '/kontakty',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarshrutAigirRoute = MarshrutAigirRouteImport.update({
@@ -77,9 +98,19 @@ const NapravleniyaRoute = NapravleniyaRouteImport.update({
   path: '/napravleniya',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OKompaniiRoute = OKompaniiRouteImport.update({
+  id: '/o-kompanii',
+  path: '/o-kompanii',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OfferRoute = OfferRouteImport.update({
   id: '/offer',
   path: '/offer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OtzyvyRoute = OtzyvyRouteImport.update({
+  id: '/otzyvy',
+  path: '/otzyvy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PodrostkiRoute = PodrostkiRouteImport.update({
@@ -102,6 +133,11 @@ const ZimaRoute = ZimaRouteImport.update({
   path: '/zima',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JurnalSlugRoute = JurnalSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => JurnalRoute,
+} as any)
 const MarshrutyIndexRoute = MarshrutyIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -116,37 +152,49 @@ const MarshrutySlugRoute = MarshrutySlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
+  '/catalog': typeof CatalogRoute
   '/en': typeof EnRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/jurnal': typeof JurnalRouteWithChildren
+  '/kontakty': typeof KontaktyRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
   '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
+  '/o-kompanii': typeof OKompaniiRoute
   '/offer': typeof OfferRoute
+  '/otzyvy': typeof OtzyvyRoute
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
   '/zima': typeof ZimaRoute
+  '/jurnal/$slug': typeof JurnalSlugRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty/': typeof MarshrutyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
+  '/catalog': typeof CatalogRoute
   '/en': typeof EnRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/jurnal': typeof JurnalRouteWithChildren
+  '/kontakty': typeof KontaktyRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
   '/napravleniya': typeof NapravleniyaRoute
+  '/o-kompanii': typeof OKompaniiRoute
   '/offer': typeof OfferRoute
+  '/otzyvy': typeof OtzyvyRoute
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
   '/zima': typeof ZimaRoute
+  '/jurnal/$slug': typeof JurnalSlugRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty': typeof MarshrutyIndexRoute
 }
@@ -154,19 +202,25 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
+  '/catalog': typeof CatalogRoute
   '/en': typeof EnRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/jurnal': typeof JurnalRouteWithChildren
+  '/kontakty': typeof KontaktyRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
   '/marshruty': typeof MarshrutyRouteWithChildren
   '/napravleniya': typeof NapravleniyaRoute
+  '/o-kompanii': typeof OKompaniiRoute
   '/offer': typeof OfferRoute
+  '/otzyvy': typeof OtzyvyRoute
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
   '/zima': typeof ZimaRoute
+  '/jurnal/$slug': typeof JurnalSlugRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty/': typeof MarshrutyIndexRoute
 }
@@ -175,56 +229,74 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/booking'
+    | '/catalog'
     | '/en'
     | '/guide'
     | '/inogorodnim'
+    | '/jurnal'
+    | '/kontakty'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
     | '/marshruty'
     | '/napravleniya'
+    | '/o-kompanii'
     | '/offer'
+    | '/otzyvy'
     | '/podrostki'
     | '/privacy'
     | '/programmy'
     | '/zima'
+    | '/jurnal/$slug'
     | '/marshruty/$slug'
     | '/marshruty/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/booking'
+    | '/catalog'
     | '/en'
     | '/guide'
     | '/inogorodnim'
+    | '/jurnal'
+    | '/kontakty'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
     | '/napravleniya'
+    | '/o-kompanii'
     | '/offer'
+    | '/otzyvy'
     | '/podrostki'
     | '/privacy'
     | '/programmy'
     | '/zima'
+    | '/jurnal/$slug'
     | '/marshruty/$slug'
     | '/marshruty'
   id:
     | '__root__'
     | '/'
     | '/booking'
+    | '/catalog'
     | '/en'
     | '/guide'
     | '/inogorodnim'
+    | '/jurnal'
+    | '/kontakty'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
     | '/marshruty'
     | '/napravleniya'
+    | '/o-kompanii'
     | '/offer'
+    | '/otzyvy'
     | '/podrostki'
     | '/privacy'
     | '/programmy'
     | '/zima'
+    | '/jurnal/$slug'
     | '/marshruty/$slug'
     | '/marshruty/'
   fileRoutesById: FileRoutesById
@@ -232,15 +304,20 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingRoute: typeof BookingRoute
+  CatalogRoute: typeof CatalogRoute
   EnRoute: typeof EnRoute
   GuideRoute: typeof GuideRoute
   InogorodnimRoute: typeof InogorodnimRoute
+  JurnalRoute: typeof JurnalRouteWithChildren
+  KontaktyRoute: typeof KontaktyRoute
   MarshrutAigirRoute: typeof MarshrutAigirRoute
   MarshrutYalangasRoute: typeof MarshrutYalangasRoute
   MarshrutYandykRoute: typeof MarshrutYandykRoute
   MarshrutyRoute: typeof MarshrutyRouteWithChildren
   NapravleniyaRoute: typeof NapravleniyaRoute
+  OKompaniiRoute: typeof OKompaniiRoute
   OfferRoute: typeof OfferRoute
+  OtzyvyRoute: typeof OtzyvyRoute
   PodrostkiRoute: typeof PodrostkiRoute
   PrivacyRoute: typeof PrivacyRoute
   ProgrammyRoute: typeof ProgrammyRoute
@@ -263,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalog': {
+      id: '/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof CatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en': {
       id: '/en'
       path: '/en'
@@ -282,6 +366,20 @@ declare module '@tanstack/react-router' {
       path: '/inogorodnim'
       fullPath: '/inogorodnim'
       preLoaderRoute: typeof InogorodnimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jurnal': {
+      id: '/jurnal'
+      path: '/jurnal'
+      fullPath: '/jurnal'
+      preLoaderRoute: typeof JurnalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakty': {
+      id: '/kontakty'
+      path: '/kontakty'
+      fullPath: '/kontakty'
+      preLoaderRoute: typeof KontaktyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marshrut-aigir': {
@@ -319,11 +417,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NapravleniyaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/o-kompanii': {
+      id: '/o-kompanii'
+      path: '/o-kompanii'
+      fullPath: '/o-kompanii'
+      preLoaderRoute: typeof OKompaniiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/offer': {
       id: '/offer'
       path: '/offer'
       fullPath: '/offer'
       preLoaderRoute: typeof OfferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/otzyvy': {
+      id: '/otzyvy'
+      path: '/otzyvy'
+      fullPath: '/otzyvy'
+      preLoaderRoute: typeof OtzyvyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/podrostki': {
@@ -354,6 +466,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZimaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jurnal/$slug': {
+      id: '/jurnal/$slug'
+      path: '/$slug'
+      fullPath: '/jurnal/$slug'
+      preLoaderRoute: typeof JurnalSlugRouteImport
+      parentRoute: typeof JurnalRoute
+    }
     '/marshruty/': {
       id: '/marshruty/'
       path: '/'
@@ -370,6 +489,17 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface JurnalRouteChildren {
+  JurnalSlugRoute: typeof JurnalSlugRoute
+}
+
+const JurnalRouteChildren: JurnalRouteChildren = {
+  JurnalSlugRoute: JurnalSlugRoute,
+}
+
+const JurnalRouteWithChildren =
+  JurnalRoute._addFileChildren(JurnalRouteChildren)
 
 interface MarshrutyRouteChildren {
   MarshrutySlugRoute: typeof MarshrutySlugRoute
@@ -388,15 +518,20 @@ const MarshrutyRouteWithChildren = MarshrutyRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookingRoute: BookingRoute,
+  CatalogRoute: CatalogRoute,
   EnRoute: EnRoute,
   GuideRoute: GuideRoute,
   InogorodnimRoute: InogorodnimRoute,
+  JurnalRoute: JurnalRouteWithChildren,
+  KontaktyRoute: KontaktyRoute,
   MarshrutAigirRoute: MarshrutAigirRoute,
   MarshrutYalangasRoute: MarshrutYalangasRoute,
   MarshrutYandykRoute: MarshrutYandykRoute,
   MarshrutyRoute: MarshrutyRouteWithChildren,
   NapravleniyaRoute: NapravleniyaRoute,
+  OKompaniiRoute: OKompaniiRoute,
   OfferRoute: OfferRoute,
+  OtzyvyRoute: OtzyvyRoute,
   PodrostkiRoute: PodrostkiRoute,
   PrivacyRoute: PrivacyRoute,
   ProgrammyRoute: ProgrammyRoute,

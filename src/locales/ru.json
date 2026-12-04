@@ -18,7 +18,11 @@
       "guide": "Команда",
       "approach": "Наш подход",
       "faq": "Вопросы",
-      "gallery": "Галерея"
+      "gallery": "Галерея",
+      "catalog": "Каталог",
+      "company": "О компании",
+      "reviews": "Отзывы",
+      "contacts": "Контакты"
     },
     "primaryNavigation": "Основная навигация",
     "mainNavigation": "Primary navigation",
@@ -79,7 +83,8 @@
     "phonePrimary": "+7 (917) 793-61-80",
     "phoneSecondary": "+7 (918) 893-61-80",
     "vk": "VK · Андрей Иванюта",
-    "orgs": "cryst-horizon.orgs.biz"
+    "orgs": "cryst-horizon.orgs.biz",
+    "journal": "Журнал"
   },
   "home": {
     "eyebrow": "Горы. Реки. Люди.",

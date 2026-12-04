@@ -1,0 +1,7 @@
+B9: "='1. Параметры'!$B$14" -> '1. Параметры'!$B$12 (price per client = 3000 (params B12))
+B12: "='1. Параметры'!$B$15" -> '1. Параметры'!$B$13 (minibus = 5000 (params B13))
+B13: "='1. Параметры'!$B$17" -> '1. Параметры'!$B$15 (dinner per person = 500 (params B15))
+B22: "='1. Параметры'!$B$9" -> '1. Параметры'!$B$8 (guide hours per trip (params B8))
+B23: "='1. Параметры'!$B$11" -> '1. Параметры'!$B$9 (target hourly rate (params B9))
+B32: "=B29*'1. Параметры'!$B$13" -> B29*'1. Параметры'!$B$11 (annual revenue = month * 12 (params B11))
+B33: "=B31*'1. Параметры'!$B$13" -> B31*'1. Параметры'!$B$11 (annual remainder = month * 12 (params B11))

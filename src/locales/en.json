@@ -18,7 +18,11 @@
       "guide": "Guide",
       "approach": "Our approach",
       "faq": "FAQ",
-      "gallery": "Gallery"
+      "gallery": "Gallery",
+      "catalog": "Catalog",
+      "company": "About",
+      "reviews": "Reviews",
+      "contacts": "Contacts"
     },
     "primaryNavigation": "Primary navigation",
     "mainNavigation": "Primary navigation",
@@ -74,7 +78,8 @@
     "privacyRu": "Политика конфиденциальности",
     "privacyEn": "Privacy policy (RU)",
     "offerRu": "Публичная оферта",
-    "offerEn": "Public offer (RU)"
+    "offerEn": "Public offer (RU)",
+    "journal": "Journal"
   },
   "home": {
     "eyebrow": "Горы. Реки. Люди.",
