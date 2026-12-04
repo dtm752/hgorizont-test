@@ -61,7 +61,7 @@ const PROGRAMS: Program[] = [
     format: "1–2 дня · группа до 15 человек",
     price: "от 9 900 ₽ / участник",
     points: [
-      "Подготовка до выхода: разговор или анкета о роли в команде",
+      "Подготовка до выхода: разговор с организатором о целях, составе и ожиданиях команды",
       "На маршруте: упражнения на договорённость, а не на скорость",
       "Завершение: круг, где каждый говорит, что забирает домой",
       "Ведущий маршрута помогает команде пройти задания и обсудить общий результат",
@@ -248,7 +248,6 @@ function ProgramsPage() {
 
                 <Link
                   to="/booking"
-                  hash="request"
                   className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                 >
                   <span>Обсудить программу</span>
@@ -261,7 +260,7 @@ function ProgramsPage() {
 
         <section className="border-t border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-5xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Лист ожидания</p>
+            <p className="editorial-eyebrow text-turquoise">Международные путешествия</p>
             <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
               Соберём путешествие в Кыргызстан
             </h2>
@@ -271,15 +270,14 @@ function ProgramsPage() {
             </p>
             <Link
               to="/booking"
-              hash="request"
               className="mt-6 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
             >
               <span>Обсудить экспедицию</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <p className="mt-3 text-xs text-muted-foreground">
-              В комментарии к заявке укажите «Киргизия» — так мы сразу поймём,
-              что вас интересует именно эта поездка.
+              При звонке или сообщении укажите «Киргизия» — так мы сразу поймём,
+              что вас интересует именно эта экспедиция.
             </p>
           </div>
         </section>
