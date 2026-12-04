@@ -159,10 +159,9 @@ function DirectionsPage() {
                   </dl>
                   <Link
                     to="/booking"
-                    hash="request"
                     className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                   >
-                    <span>Собрать заявку</span>
+                    <span>Обсудить направление</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </article>
@@ -188,10 +187,9 @@ function DirectionsPage() {
               <div className="lg:col-span-4 lg:justify-self-end">
                 <Link
                   to="/booking"
-                  hash="request"
                   className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
                 >
-                  <span>Собрать заявку</span>
+                  <span>Обсудить направление</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
