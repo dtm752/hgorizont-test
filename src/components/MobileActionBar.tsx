@@ -28,10 +28,9 @@ export function MobileActionBar() {
         </a>
         <Link
           to="/booking"
-          hash="request"
           className="flex flex-[1.4] items-center justify-center gap-2 bg-primary px-3 py-2 text-[12px] font-semibold text-primary-foreground"
         >
-          <span>Собрать заявку</span>
+          <span>Обсудить выезд</span>
         </Link>
       </div>
     </div>
