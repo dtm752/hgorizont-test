@@ -21,11 +21,12 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
 
   type NavItem =
     | { label: string; hash: string; to?: undefined; accent?: boolean }
-    | { label: string; to: "/napravleniya"; hash?: undefined; accent?: boolean };
+    | { label: string; to: "/napravleniya" | "/programmy"; hash?: undefined; accent?: boolean };
 
   const navLinks: NavItem[] = [
     { hash: "routes", label: t("header.nav.routes") },
     { hash: "formats", label: isEn ? "Formats" : "Форматы" },
+    { to: "/programmy", label: isEn ? "Programs" : "Программы" },
     { hash: "guide", label: t("header.nav.guide") },
   ];
 
