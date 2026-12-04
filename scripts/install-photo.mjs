@@ -40,11 +40,11 @@ if (!/^[a-z0-9-]+$/.test(name)) {
 }
 
 /** Для ссылок VK просит кадр шириной 1280: параметр `cs` управляет отдачей. */
-function normalizeVkUrl(raw) {
+function normalizeVkUrl(raw, width) {
   const parsed = new URL(raw);
   if (!/userapi\.com$/.test(parsed.hostname)) return raw;
   parsed.searchParams.set("from", "bu");
-  parsed.searchParams.set("cs", "1280x0");
+  parsed.searchParams.set("cs", `${width}x0`);
   // Без `quality` CDN отвечает 404 — проверено на живых ссылках.
   if (!parsed.searchParams.has("quality")) parsed.searchParams.set("quality", "95");
   if (!parsed.searchParams.has("as")) {
@@ -58,7 +58,7 @@ function normalizeVkUrl(raw) {
 }
 
 async function main() {
-  const target = normalizeVkUrl(url);
+  const target = normalizeVkUrl(url, requestedWidth);
   console.log(`качаю: ${target.slice(0, 120)}…`);
 
   const res = await fetch(target, {
