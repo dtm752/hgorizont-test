@@ -127,14 +127,14 @@ function RouteDetail() {
                 hash="request"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
               >
-                <span>Спросить про выезд</span>
+                <span>Обсудить маршрут</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <span className="text-xs text-muted-foreground">
                 Группа до 15 человек · выезд из Белорецка ·{" "}
                 {detail.priceFrom
                   ? `стоимость ${detail.priceFrom}`
-                  : "цена и даты по запросу"}
+                  : `демо-ориентир: ${DEMO_ROUTE_PRICES[detail.slug] ?? "по запросу"}`}
               </span>
             </div>
           </div>
