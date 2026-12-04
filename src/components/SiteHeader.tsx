@@ -25,21 +25,9 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
 
   const navLinks: NavItem[] = [
     { hash: "routes", label: t("header.nav.routes") },
-    { hash: "river", label: t("header.nav.river") },
-    { hash: "multiday", label: t("header.nav.multiday") },
+    { hash: "formats", label: isEn ? "Formats" : "Форматы" },
     { hash: "guide", label: t("header.nav.guide") },
-    { hash: "approach", label: t("header.nav.approach") },
-    { hash: "faq", label: t("header.nav.faq") },
-    { hash: "gallery", label: t("header.nav.gallery") },
-    ...(isEn
-      ? []
-      : [
-          {
-            to: "/napravleniya" as const,
-            label: t("header.nav.directions"),
-            accent: true,
-          },
-        ]),
+    { hash: "contacts", label: isEn ? "Contact" : "Контакты" },
   ];
 
   const navItemClass = (accent?: boolean) =>
