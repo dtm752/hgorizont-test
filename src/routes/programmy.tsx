@@ -199,7 +199,7 @@ function ProgramsPage() {
                   {program.lead}
                 </p>
 
-                <dl className="mt-6 grid gap-4 border-y border-border py-5 sm:grid-cols-2">
+                <dl className="mt-6 grid gap-4 border-y border-border py-5 sm:grid-cols-3">
                   <div>
                     <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Кому подходит
@@ -245,7 +245,7 @@ function ProgramsPage() {
                   hash="request"
                   className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                 >
-                  <span>Собрать заявку</span>
+                  <span>Обсудить программу</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </article>
