@@ -139,7 +139,6 @@ function RouteDetail() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/booking"
-                hash="request"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
               >
                 <span>Обсудить маршрут</span>
@@ -268,10 +267,9 @@ function RouteDetail() {
             <div className="lg:col-span-4 lg:justify-self-end">
               <Link
                 to="/booking"
-                hash="request"
                 className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
               >
-                <span>Собрать заявку</span>
+                <span>Обсудить маршрут</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
