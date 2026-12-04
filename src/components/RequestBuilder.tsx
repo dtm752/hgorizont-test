@@ -22,7 +22,7 @@ function formatDate(iso: string): string {
 }
 
 export function RequestBuilder() {
-  const [route, setRoute] = useState(ROUTE_OPTIONS[0].value);
+  const [route, setRoute] = useState(ROUTE_OPTIONS[0]!.value);
   const [date, setDate] = useState("");
   const [people, setPeople] = useState("2");
   const [name, setName] = useState("");
