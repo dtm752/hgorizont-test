@@ -171,10 +171,9 @@ function TeensPage() {
                 </p>
                 <Link
                   to="/booking"
-                  hash="request"
                   className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                 >
-                  <span>Собрать заявку</span>
+                  <span>Обсудить детский маршрут</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
