@@ -92,6 +92,21 @@ function RouteNotFound() {
   );
 }
 
+const DEMO_ROUTE_PRICES: Record<string, string> = {
+  "medvezhiy-hrebet": "от 17 900 ₽ / участник",
+  "kamennyy-labirint": "от 4 200 ₽ / участник",
+  "siniye-skaly": "от 4 500 ₽ / участник",
+  "dva-lica-urala": "от 18 900 ₽ / участник",
+  "gory-i-reka": "от 26 900 ₽ / участник",
+  "vkus-urala": "от 4 900 ₽ / участник",
+  "sportivnyy-ural": "от 3 900 ₽ / участник",
+  "gorizont-komandy": "от 9 900 ₽ / участник",
+  "pervye-gory": "от 2 900 ₽ / участник",
+  "shkola-sledopyta": "от 2 500 ₽ / участник",
+  "taganay-podgotovka": "от 19 900 ₽ / участник",
+  "kirgiziya-podgotovka": "от 29 900 ₽ / участник",
+};
+
 function RouteDetail() {
   const { slug } = Route.useParams();
   const detail = findRouteDetail(slug);
