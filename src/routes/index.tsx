@@ -105,36 +105,6 @@ function HomePage() {
           />
         </section>
 
-        {/* Featured program: parents & teens */}
-        <section className="border-b border-border bg-graphite text-graphite-foreground">
-          <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-8 sm:py-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <p className="editorial-eyebrow text-sand">
-                Программа сезона · совместно с психологом
-              </p>
-              <h2 className="mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
-                Родители и подростки:{" "}
-                <span className="italic text-turquoise-soft">поход, в котором можно поговорить</span>
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-graphite-foreground/85 sm:text-base">
-                Дома разговор заканчивается дверью в комнату. В горах дверь
-                закрыть некуда: вы идёте рядом несколько часов. Гид ведёт тропу,
-                психолог помогает разговору — так, чтобы он не стал очередной
-                ссорой.
-              </p>
-            </div>
-            <div className="lg:col-span-4 lg:justify-self-end">
-              <Link
-                to="/podrostki"
-                className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
-              >
-                <span>Узнать про программу</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
         {/* Editorial Intro */}
         <section className="border-b border-border bg-card">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-12">
