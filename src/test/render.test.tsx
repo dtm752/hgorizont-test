@@ -39,7 +39,7 @@ describe("rendered navigation", () => {
   it("shows Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    for (const label of ["Маршруты", "Форматы", "Команда"]) {
+    for (const label of ["Маршруты", "Форматы", "Программы", "Команда"]) {
       expect(links).toContain(label);
     }
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
