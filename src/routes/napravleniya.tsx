@@ -64,6 +64,18 @@ function DirectionsStructuredData() {
   );
 }
 
+const DEMO_DIRECTION_PRICES: Record<string, string> = {
+  day: "от 3 500 ₽ / участник",
+  rafting: "от 8 900 ₽ / участник",
+  multiday: "от 12 900 ₽ / участник",
+  kyrgyzstan: "от 94 900 ₽ / участник",
+  taganay: "от 18 900 ₽ / участник",
+  "solnechnaya-dolina": "от 7 900 ₽ / участник",
+  teambuilding: "от 9 900 ₽ / участник",
+  social: "по партнёрской модели",
+  winter: "от 3 900 ₽ / участник",
+};
+
 function DirectionsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -72,29 +84,30 @@ function DirectionsPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-warm py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Проекты</p>
+            <p className="editorial-eyebrow text-turquoise">Все форматы путешествий</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Чем можно заняться{" "}
-              <span className="italic text-turquoise">с нами</span>
+              Выбирайте путешествие{" "}
+              <span className="italic text-turquoise">по душе</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Мы не только водим на Ялангас по выходным. Ниже весь портфель: то,
-              что идёт сейчас, и то, что готовится. У каждого направления честно
-              указано, кому оно подходит и в каком оно состоянии.
+              От однодневного похода до недельной экспедиции: горы, реки,
+              семейные и командные маршруты, сезонные программы и поездки за пределы
+              Южного Урала. Здесь собраны основные форматы компании и ориентиры
+              стоимости демонстрационной версии.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/programmy"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
               >
-                <span>Смотреть программы</span>
+                <span>Подробные программы</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/marshruty"
                 className="inline-flex items-center gap-2 border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
               >
-                <span>Авторские маршруты</span>
+                <span>Каталог маршрутов</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -160,9 +173,8 @@ function DirectionsPage() {
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-graphite-foreground/80">
                   Приезжаете из другого города или хотите пройти маршрут своей
-                  компанией? Напишите — обсудим однодневный выход, логистику,
-                  состав группы и нагрузку. Другие форматы подтвердим отдельно,
-                  если программа и партнёры готовы к проведению.
+                  компанией? Подберём формат, рассчитаем логистику и предложим
+                  программу под состав группы, сезон и желаемую нагрузку.
                 </p>
               </div>
               <div className="lg:col-span-4 lg:justify-self-end">
