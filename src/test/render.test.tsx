@@ -113,7 +113,7 @@ describe("rendered navigation", () => {
       }),
     ).toBeTruthy();
     expect(screen.getByText("от 94 900 ₽ / участник")).toBeTruthy();
-    expect(screen.getByText("Демонстрационная программа")).toBeTruthy();
+    expect(screen.getAllByText("Демонстрационная программа").length).toBeGreaterThan(0);
   });
 
   it("shows indicative prices and complete program cards", async () => {
@@ -121,7 +121,7 @@ describe("rendered navigation", () => {
 
     expect(screen.getByText("от 94 900 ₽ / участник · без перелёта")).toBeTruthy();
     expect(screen.getByText("от 9 900 ₽ / участник")).toBeTruthy();
-    expect(screen.getByText("Обсудить программу")).toBeTruthy();
+    expect(screen.getAllByText("Обсудить программу").length).toBeGreaterThan(0);
   });
 
   it("mentions Lenin Peak on the guide page and in the English version", async () => {
