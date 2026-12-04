@@ -318,12 +318,13 @@ function HomePage() {
             <div>
               <p className="editorial-eyebrow text-turquoise">Не только маршруты</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-                Другие направления — в подготовке
+                Путешествия не заканчиваются одним днём
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Помимо основных однодневных маршрутов, есть идеи многодневных,
-                зимних и специальных программ. Часть из них ещё готовится и не
-                предлагается как готовый продукт.
+                Однодневные походы — только начало. В линейке есть многодневные программы,
+                сплавы, зимние выходы, семейные и командные путешествия, поездки на
+                Таганай и в Кыргызстан. На сайте представлены демонстрационные сценарии
+                и ориентировочная стоимость — их можно адаптировать под вашу группу.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3">
@@ -331,7 +332,7 @@ function HomePage() {
                 to="/napravleniya"
                 className="inline-flex items-center justify-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
               >
-                <span>Все проекты</span>
+                <span>Все программы</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
@@ -529,7 +530,7 @@ function HomePage() {
                 to="/booking"
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-sand/70 bg-sand px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-sand/85"
               >
-                <span>Собрать заявку за минуту</span>
+                <span>Обсудить путешествие</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
