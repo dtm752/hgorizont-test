@@ -189,7 +189,7 @@ describe("company brief coverage", () => {
     expect(titles).toContain("Киргизия");
     expect(titles).toContain("Таганай");
     expect(titles).toContain("Солнечная Долина");
-    expect(titles).toContain("тимбилдинг");
+    expect(titles).toContain("Командные и семейные программы");
     expect(titles).toContain("Походы для детей");
     expect(DIRECTIONS.length).toBeGreaterThanOrEqual(8);
   });
