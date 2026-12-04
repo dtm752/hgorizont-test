@@ -11,7 +11,7 @@ export const Route = createFileRoute("/podrostki")({
       {
         name: "description",
         content:
-          "Поход для родителей с трудными подростками: несколько часов рядом без экранов, разговор с психологом и горы, которые не дают отмахнуться. Гид-проводник и психолог, группа до 15 человек.",
+          "Концепция похода для родителей и подростков находится в подготовке. Имя, образование и опыт психолога-партнёра, условия участия и правила конфиденциальности ещё не подтверждены; набор не открыт.",
       },
       {
         property: "og:title",
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/podrostki")({
       {
         property: "og:description",
         content:
-          "Поход, в котором можно поговорить: гид ведёт тропу, психолог помогает разговору. Не тренинг и не терапия.",
+          "Проект совместного маршрута для родителей и подростков. Программа не предлагается к бронированию до подтверждения специалиста и условий проведения.",
       },
       { property: "og:url", content: `${SITE_URL}/podrostki` },
       { property: "og:type", content: "website" },
@@ -38,11 +38,11 @@ export const Route = createFileRoute("/podrostki")({
 const STEPS = [
   {
     label: "До выхода",
-    text: "Психолог разговаривает с родителем: что происходит дома, что хотелось бы изменить и о чём говорить не стоит. Без этого разговора формат не начинается.",
+    text: "Предполагаемый этап после запуска: разговор специалиста с родителем о запросе, границах и темах, которые не следует затрагивать. Сейчас специалист не подтверждён.",
   },
   {
     label: "На тропе",
-    text: "Час-два хода — и разговор становится другим: рядом нет экранов, двери и привычных ролей. Гид следит за маршрутом и темпом, психолог мягко предлагает темы и упражнения.",
+    text: "Предполагаемый этап: пешая часть с остановками и упражнениями, которые должен подготовить и вести подтверждённый специалист.",
   },
   {
     label: "Привал",
@@ -62,26 +62,27 @@ function TeensPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-graphite py-16 text-graphite-foreground sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-sand">Совместно с психологом</p>
+            <p className="editorial-eyebrow text-sand">Концепция программы · в подготовке</p>
             <h1 className="mt-3 max-w-4xl text-4xl leading-[1.03] font-semibold sm:text-6xl">
               Родители и подростки:{" "}
-              <span className="italic text-turquoise-soft">поход, в котором можно поговорить</span>
+              <span className="italic text-turquoise-soft">маршрут для разговора</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Дома разговор часто заканчивается дверью в комнату. В горах дверь
-              закрыть некуда: вы идёте рядом несколько часов, и молчать всё это
-              время становится бессмысленно. Гид ведёт тропу, психолог помогает
-              разговору — так, чтобы он не превратился в очередную ссору.
+              Это проект формата, в котором пешая часть должна помогать разговору, а не
+              заменять работу специалиста. Имя, образование и опыт психолога-партнёра,
+              модель его участия и правила конфиденциальности будут согласованы
+              и опубликованы до открытия набора. Сейчас запись на программу не ведётся.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/booking"
-                hash="request"
+              <a
+                href={CONTACTS.vkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
               >
-                <span>Записаться на разговор с психологом</span>
+                <span>Уточнить статус программы</span>
                 <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              </a>
               <a
                 href={CONTACTS.vkUrl}
                 target="_blank"
@@ -93,8 +94,8 @@ function TeensPage() {
               </a>
             </div>
             <p className="mt-4 text-xs text-graphite-foreground/70">
-              Сначала — разговор с родителем, потом тропа. Один день, группа до 15
-              человек · выезд из Белорецка · даты по запросу
+              Сначала — подтверждение специалиста и условий. Только после этого можно будет
+              объявить формат, даты и порядок участия.
             </p>
           </div>
         </section>
@@ -158,9 +159,7 @@ function TeensPage() {
                   маршрут, безопасность, темп и границы группы.
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-foreground/90">
-                  <span className="font-semibold">Психолог</span> — помощник, с
-                  которым этот формат проводится не первый раз. Отвечает за
-                  разговор, упражнения и правила конфиденциальности.
+                  <span className="font-semibold">Психолог-партнёр</span> — конкретный специалист пока не подтверждён. До открытия набора необходимо проверить и согласовать его имя, образование, опыт, модель участия и правила конфиденциальности.
                 </p>
                 <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
                   Роли не смешиваются: гид не занимается терапией, психолог не
@@ -171,9 +170,7 @@ function TeensPage() {
               <div className="mt-6 border border-border bg-stone-warm p-6 sm:p-8">
                 <p className="editorial-eyebrow text-turquoise">Что входит</p>
                 <p className="mt-3 text-sm leading-relaxed text-foreground/90">
-                  Работа гида и психолога, организация маршрута, чай и перекус,
-                  групповая безопасность. Трансфер, питание и полная программа
-                  согласуются под группу. Цена — по запросу.
+                  Предполагаемый состав: организация маршрута, работа гида и специалиста, чай и перекус. Фактический состав, трансфер, питание и условия участия будут определены после подтверждения специалиста. Цена и даты пока не объявляются.
                 </p>
                 <Link
                   to="/booking"
