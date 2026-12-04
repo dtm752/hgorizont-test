@@ -17,9 +17,8 @@ if (!i18n.isInitialized) {
     lng: "ru",
     fallbackLng: "ru",
     supportedLngs: [...SUPPORTED_LANGUAGES],
-    // Resources are bundled, so there is nothing to fetch: synchronously, before
-    // the first React render, so the UI never flashes raw keys like "header.nav.routes".
-    initImmediate: false,
+    // Bundled resources need no network request; initialize synchronously.
+    initAsync: false,
     interpolation: {
       escapeValue: false,
     },
