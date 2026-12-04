@@ -84,12 +84,10 @@ function TeensPage() {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href={CONTACTS.vkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={CONTACTS.phonePrimaryHref}
                 className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground transition-colors hover:bg-graphite-foreground/10"
               >
-                <span>Спросить в VK</span>
+                <span>Позвонить организатору</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
