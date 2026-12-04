@@ -62,27 +62,23 @@ export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
  * - `full` — полный утверждённый лок-ап для подвала и микроразметки.
  */
 /**
- * Логотип. Основной вариант — SVG (`logo-main.svg`): вектор, прозрачный фон,
- * чистые края, масштабируется без потери качества.
- * WebP-версии оставлены как фолбэк для старых браузеров.
+ * Логотип. Выбран вариант `design/logo-candidate-a.svg`: прозрачный фон,
+ * чистые края и палитра в тон токенам сайта (--turquoise 198°, --sand 86°).
+ * Второй вариант (`logo-candidate-b`) — тот же рисунок, но с оливковым
+ * оттенком холмов, белым (непрозрачным) фоном и JPEG-артефактами.
  *
- * `header` — лок-ап для шапки (без подписи «Горы. Реки. Люди.»).
- * `full` — полный лок-ап для подвала и обложек.
- * Оригинальный SVG viewBox: 0 0 760 500 (соотношение 1.52:1).
+ * `header` — лок-ап без подписи «Горы. Реки. Люди.»: в шапке название
+ * должно читаться крупнее. `full` — полный лок-ап для подвала и обложек.
  */
 export const LOGO = {
-  // SVG версия — основная
-  header: `${BASE}assets/logo-main.svg`,
-  headerWidth: 760,
-  headerHeight: 500,
-  full: `${BASE}assets/logo-main.svg`,
-  fullWidth: 760,
-  fullHeight: 500,
-  // WebP фолбэки для совместимости
-  headerWebP: `${BASE}assets/logo-header.webp`,
-  headerSrcSetWebP: `${BASE}assets/logo-header-640.webp 640w, ${BASE}assets/logo-header-1280.webp 1280w`,
-  fullWebP: `${BASE}assets/logo-approved.webp`,
-  fullSrcSetWebP: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
+  header: `${BASE}assets/logo-header.webp`,
+  headerSrcSet: `${BASE}assets/logo-header-640.webp 640w, ${BASE}assets/logo-header-1280.webp 1280w`,
+  headerWidth: 1280,
+  headerHeight: 403,
+  full: `${BASE}assets/logo-approved.webp`,
+  fullSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
+  fullWidth: 1280,
+  fullHeight: 460,
 } as const;
 
 export const ASSETS = {
@@ -613,9 +609,9 @@ export const TRUST_FACTS: TrustFact[] = [
       "Альпинизм с юности: 2-й разряд, участие в походах категории А6, восхождение на пик Ленина (7 134 м, Памир).",
   },
   {
-    title: "Вместимость группы — индивидуально",
+    title: "Группы до 15 человек",
     detail:
-      "Небольшая группа — честный темп и внимание к каждому. Для Ялангаса стандарт до 11, расширенная до 17. Остальные маршруты — индивидуально.",
+      "Небольшая группа — это честный темп по силам участников и внимание к каждому на тропе.",
   },
 ];
 
@@ -638,7 +634,7 @@ export const DIRECTIONS: DirectionInfo[] = [
     summary:
       "Ялангас, Айгир, Яндык: выезд из Белорецка утром, возвращение вечером. Подъём по силам группы, без гонки.",
     forWhom: "Семьи, новички, гости города",
-    format: "1 день · вместимость индивидуально",
+    format: "1 день · до 15 человек",
     status: "Идёт набор",
   },
   {
@@ -658,7 +654,7 @@ export const DIRECTIONS: DirectionInfo[] = [
     summary:
       "База в Белорецке и радиальные выходы или недельный водный маршрут по следам Всесоюзного маршрута № 59.",
     forWhom: "Те, кому мало одного дня; приезжие группы",
-    format: "2, 3 или 7 дней · вместимость индивидуально",
+    format: "2, 3 или 7 дней",
     status: "По запросу",
   },
   {
@@ -718,7 +714,7 @@ export const DIRECTIONS: DirectionInfo[] = [
     summary:
       "Зимой идём тот же хребет: снег на камнях, короткий день, снегоступы. Даты ставим по погоде, снаряжение и аренду обсуждаем до выезда.",
     forWhom: "Тем, кто не хочет ждать мая",
-    format: "1 день · вместимость индивидуально",
+    format: "1 день · группа до 15 человек",
     status: "Идёт набор по погоде",
   },
 ];

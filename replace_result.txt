@@ -1,1 +1,0 @@
-cannot remove: PermissionError(13, 'Отказано в доступе')

@@ -18,15 +18,6 @@ import { getRouter } from "../src/router";
 import { routeTree } from "../src/routeTree.gen";
 import { AUTHOR_ROUTES } from "../src/data/site-data";
 
-const JOURNAL_SLUGS = [
-  "podgotovka-k-pervomu-vyezdu",
-  "pogoda-i-trupa-kak-my-prinyimaem-reshenie",
-  "yazovaya-tekhnika-zachem",
-  "deti-v-gorah-pervye-gory",
-  "splav-po-beley-chto-nuzhno-znat",
-  "zima-na-ural-ne-bojtes",
-];
-
 /** Маршрут, для которого удалось отрендерить HTML. */
 export interface PrerenderedPage {
   /** Путь без basepath: "/" или "/marshrut-aigir". */
@@ -73,25 +64,19 @@ function collectRoutePaths(route: RouteLike, parentFullPath = ""): string[] {
   return paths;
 }
 
-/** Значения динамических сегментов по конкретным маршрутам. */
-const ROUTE_PARAMS: Record<string, { token: string; values: string[] }> = {
-  "/marshruty/$slug": { token: "slug", values: AUTHOR_ROUTES.map((r) => r.slug) },
-  "/jurnal/$slug": { token: "slug", values: JOURNAL_SLUGS },
+/** Значения динамических сегментов: сейчас в проекте единственный параметр — `$slug`. */
+const ROUTE_PARAMS: Record<string, string[]> = {
+  slug: AUTHOR_ROUTES.map((route) => route.slug),
 };
 
-/** Разворачивает маршрут с $param в конкретные страницы, используя параметры ТОЛЬКО для своего маршрута. */
+/** Разворачивает `/marshruty/$slug` в конкретные страницы. */
 function expandRoutePath(routePath: string): string[] {
   let expanded = [routePath];
-  for (const [routePattern, param] of Object.entries(ROUTE_PARAMS)) {
-    // Проверяем, что routePath начинается с routePattern (до $)
-    const patternPrefix = routePattern.split("$")[0];
-    if (!routePath.startsWith(patternPrefix)) continue;
-
-    const token = `$${param.token}`;
+  for (const [name, values] of Object.entries(ROUTE_PARAMS)) {
+    const token = `$${name}`;
     if (!routePath.includes(token)) continue;
-
     expanded = expanded.flatMap((path) =>
-      path.includes(token) ? param.values.map((value) => path.replace(token, value)) : [path],
+      path.includes(token) ? values.map((value) => path.replace(token, value)) : [path],
     );
   }
   return expanded;

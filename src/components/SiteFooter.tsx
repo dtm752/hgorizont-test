@@ -17,12 +17,6 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
     syncLanguage(lang);
   }, [lang]);
 
-  // SVG logo doesn't need srcSet/sizes, use WebP as fallback
-  const logoSrc = LOGO.full.endsWith('.svg') ? LOGO.full : LOGO.fullWebP;
-  const logoSrcSet = LOGO.full.endsWith('.svg') ? undefined : LOGO.fullSrcSetWebP;
-  const logoWidth = LOGO.fullWidth;
-  const logoHeight = LOGO.fullHeight;
-
   return (
     <footer className="border-t border-border pb-16 lg:pb-0">
       <div className="bg-stone-surface text-foreground">
@@ -37,13 +31,13 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
             }
           >
             <img
-              src={logoSrc}
-              srcSet={logoSrcSet}
+              src={LOGO.full}
+              srcSet={LOGO.fullSrcSet}
               sizes="(min-width: 640px) 300px, 220px"
               alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
               className="h-[88px] w-auto object-contain sm:h-[104px]"
-              width={logoWidth}
-              height={logoHeight}
+              width={LOGO.fullWidth}
+              height={LOGO.fullHeight}
               decoding="async"
             />
           </Link>
@@ -103,33 +97,8 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
-                <Link to="/o-kompanii" className="hover:text-turquoise-soft">
-                  {isEn ? "About the company" : "О компании"}
-                </Link>
-              </li>
-              <li>
-                <Link to="/otzyvy" className="hover:text-turquoise-soft">
-                  {isEn ? "Reviews" : "Отзывы"}
-                </Link>
-              </li>
-              <li>
-                <Link to="/kontakty" className="hover:text-turquoise-soft">
-                  {isEn ? "Contacts" : "Контакты"}
-                </Link>
-              </li>
-              <li>
                 <Link to="/programmy" className="hover:text-turquoise-soft">
                   {isEn ? "Programs" : "Программы"}
-                </Link>
-              </li>
-              <li>
-                <Link to="/catalog" className="hover:text-turquoise-soft">
-                  {isEn ? "Catalog" : "Каталог продуктов"}
-                </Link>
-              </li>
-              <li>
-                <Link to="/jurnal" className="hover:text-turquoise-soft">
-                  {t("footer.journal")}
                 </Link>
               </li>
             </ul>

@@ -1,13 +1,18 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, CalendarDays, Check, Copy, Users, ExternalLink } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, Copy, Users } from "lucide-react";
 import { CONTACTS } from "@/data/site-data";
-import { PRODUCT_CATALOG } from "@/data/product-catalog";
 
-const ROUTE_OPTIONS = PRODUCT_CATALOG
-  .filter((p: { status: string }) => p.status !== "в разработке" && p.status !== "анонс / лист ожидания")
-  .map((p: { category: string; title: string }) => ({ value: p.title, label: `${p.category} · ${p.title}` }));
+const ROUTE_OPTIONS = [
+  { value: "Ялангас — хребет, 1 297 м", label: "Ялангас · хребет, 1 297 м" },
+  { value: "Айгир — Зубы Шурале", label: "Айгир · Зубы Шурале" },
+  { value: "Яндык — мягкий маршрут", label: "Яндык · мягкий маршрут" },
+  { value: "Сплав по реке Белой", label: "Сплав по реке Белой" },
+  { value: "Многодневная программа 2–3 дня", label: "Многодневная программа · 2–3 дня" },
+  { value: "Неделя на Урале — 7 дней", label: "Неделя на Урале · 7 дней" },
+  { value: "Индивидуальная программа", label: "Индивидуальная программа" },
+];
 
-const PEOPLE_OPTIONS = ["1", "2", "3–5", "6–10", "11–17", "18+ (обсудим индивидуально)"];
+const PEOPLE_OPTIONS = ["1", "2", "3–5", "6–10", "11–15"];
 
 function formatDate(iso: string): string {
   if (!iso) return "";
@@ -17,8 +22,7 @@ function formatDate(iso: string): string {
 }
 
 export function RequestBuilder() {
-  const defaultRoute = ROUTE_OPTIONS[0]?.value ?? "Ялангас · хребет, 1 297 м";
-  const [route, setRoute] = useState(defaultRoute);
+  const [route, setRoute] = useState(ROUTE_OPTIONS[0].value);
   const [date, setDate] = useState("");
   const [people, setPeople] = useState("2");
   const [name, setName] = useState("");
@@ -124,9 +128,8 @@ export function RequestBuilder() {
           </div>
 
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Вместимость группы индивидуальна для каждого маршрута. Для Ялангаса —
-            стандарт до 11, расширенная до 17. Для остальных — индивидуально.
-            Если не знаете, выберите «18+» — обсудим при заявке.
+            Группа — до 15 человек: это ограничение по безопасности, а не
+            маркетинг. Если вас больше, напишите — обсудим, как разделить выезд.
           </p>
 
           <div>

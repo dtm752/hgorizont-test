@@ -70,7 +70,7 @@ function BookingPage() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
                 <li>маршрут и число дней;</li>
-                <li>сколько человек в группе (вместимость индивидуально);</li>
+                <li>сколько человек в группе (до 15);</li>
                 <li>трансфер и квадро-заброска;</li>
                 <li>проживание и питание;</li>
                 <li>аренда снаряжения.</li>

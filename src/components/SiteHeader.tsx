@@ -21,12 +21,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
 
   type NavItem =
     | { label: string; hash: string; to?: undefined; accent?: boolean }
-    | {
-        label: string;
-        to: "/napravleniya" | "/o-kompanii" | "/otzyvy" | "/kontakty" | "/catalog";
-        hash?: undefined;
-        accent?: boolean;
-      };
+    | { label: string; to: "/napravleniya"; hash?: undefined; accent?: boolean };
 
   const navLinks: NavItem[] = [
     { hash: "routes", label: t("header.nav.routes") },
@@ -44,22 +39,6 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             label: t("header.nav.directions"),
             accent: true,
           },
-          {
-            to: "/catalog" as const,
-            label: t("header.nav.catalog"),
-          },
-          {
-            to: "/o-kompanii" as const,
-            label: t("header.nav.company"),
-          },
-          {
-            to: "/otzyvy" as const,
-            label: t("header.nav.reviews"),
-          },
-          {
-            to: "/kontakty" as const,
-            label: t("header.nav.contacts"),
-          },
         ]),
   ];
 
@@ -69,12 +48,6 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         ? "text-destructive hover:text-turquoise"
         : "text-foreground hover:text-turquoise"
     }`;
-
-  // SVG logo doesn't need srcSet/sizes, use WebP as fallback
-  const logoSrc = LOGO.header.endsWith('.svg') ? LOGO.header : LOGO.headerWebP;
-  const logoSrcSet = LOGO.header.endsWith('.svg') ? undefined : LOGO.headerSrcSetWebP;
-  const logoWidth = LOGO.headerWidth;
-  const logoHeight = LOGO.headerHeight;
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
@@ -89,13 +62,13 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           }
         >
           <img
-            src={logoSrc}
-            srcSet={logoSrcSet}
+            src={LOGO.header}
+            srcSet={LOGO.headerSrcSet}
             sizes="(min-width: 640px) 260px, 200px"
             alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
             className="h-[64px] w-auto max-w-[200px] object-contain object-left sm:h-[80px] sm:max-w-[260px]"
-            width={logoWidth}
-            height={logoHeight}
+            width={LOGO.headerWidth}
+            height={LOGO.headerHeight}
             decoding="async"
           />
         </Link>
