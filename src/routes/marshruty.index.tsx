@@ -1,24 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { AUTHOR_ROUTE_CATEGORIES, AUTHOR_ROUTES, OG_IMAGE, TRAVEL_FORMATS, SITE_URL } from "@/data/site-data";
-import { ALL_ROUTE_DETAILS } from "@/data/route-details";
+import { DAY_ROUTES, OG_IMAGE, TRAVEL_FORMATS, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/marshruty/")({
   head: () => ({
     meta: [
-      { title: "Авторские маршруты — Хрустальный горизонт" },
+      { title: "Однодневные маршруты — Хрустальный горизонт" },
       {
         name: "description",
         content:
-          "Двенадцать авторских маршрутов по Южному Уралу: сложные тропы, пеший маршрут с рекой, гастрономические и спортивные выходы, детские программы и подготовка к Киргизии.",
+          "Три основных маршрута из Белорецка: Ялангас, Айгир и Яндык. Описание, нагрузка и подготовка к походу по Южному Уралу.",
       },
-      { property: "og:title", content: "Авторские маршруты — Хрустальный горизонт" },
+      { property: "og:title", content: "Однодневные маршруты — Хрустальный горизонт" },
       {
         property: "og:description",
-        content:
-          "Не только Ялангас, Айгир и Яндык: медвежий хребет, каменный лабиринт, два лица Урала и подготовка к большим горам.",
+        content: "Ялангас, Айгир и Яндык — три маршрута одного дня из Белорецка.",
       },
       { property: "og:url", content: `${SITE_URL}/marshruty` },
       { property: "og:type", content: "website" },
@@ -33,41 +32,23 @@ export const Route = createFileRoute("/marshruty/")({
   component: AuthorRoutesPage,
 });
 
-function AuthorRoutesStructuredData() {
+function RoutesStructuredData() {
   const graph = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ItemList",
-        name: "Авторские маршруты «Хрустального горизонта»",
-        numberOfItems: AUTHOR_ROUTES.length,
-        itemListElement: AUTHOR_ROUTES.map((route, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          item: {
-            "@type": "TouristTrip",
-            name: route.title,
-            description: route.pitch,
-            touristType: route.forWhom,
-            provider: { "@id": `${SITE_URL}/#organization` },
-            itinerary: {
-              "@type": "ItemList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  item: {
-                    "@type": "TouristAttraction",
-                    name: route.title,
-                    description: `${route.duration}. ${route.forWhom}`,
-                  },
-                },
-              ],
-            },
-          },
-        })),
+    "@type": "ItemList",
+    name: "Однодневные маршруты «Хрустального горизонта»",
+    numberOfItems: DAY_ROUTES.length,
+    itemListElement: DAY_ROUTES.map((route, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "TouristTrip",
+        name: route.titleRu,
+        description: route.summaryRu,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        url: `${SITE_URL}${route.slug}`,
       },
-    ],
+    })),
   };
 
   const json = JSON.stringify(graph).replace(/</g, "\\u003c");
@@ -83,76 +64,65 @@ function AuthorRoutesPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Авторские маршруты</p>
+            <p className="editorial-eyebrow text-turquoise">Основной формат</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Маршруты{" "}
-              <span className="italic text-turquoise">Южного Урала</span>
+              Три маршрута{" "}
+              <span className="italic text-turquoise">одного дня</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Основной формат «Хрустального горизонта» — однодневные походы из
-              Белорецка: Ялангас, Айгир и Яндык. В каталоге также собраны идеи
-              многодневных и специальных программ. Возможность проведения,
-              состав, даты и стоимость каждого выезда подтверждаем отдельно.
+              Ялангас, Айгир и Яндык — основные однодневные походы «Хрустального
+              горизонта» из Белорецка. Выберите маршрут, оцените нагрузку и
+              обсудите с организатором ближайший выезд, стоимость и условия.
             </p>
           </div>
         </section>
 
         <section className="py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-8">
-            {AUTHOR_ROUTE_CATEGORIES.map((category) => {
-              const routes = AUTHOR_ROUTES.filter((route) => route.category === category);
-              if (routes.length === 0) return null;
-              return (
-                <div key={category}>
-                  <div className="flex items-end justify-between gap-4 border-b border-border pb-3">
-                    <h2 className="text-2xl font-semibold sm:text-3xl">{category}</h2>
-                    <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                      {routes.length} {routes.length === 1 ? "маршрут" : "маршрута"}
-                    </span>
-                  </div>
-                  <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {routes.map((route) => (
-                      <article
-                        key={route.slug}
-                        id={route.slug}
-                        className="flex scroll-mt-24 flex-col border border-border bg-card p-6"
-                      >
-                        <div className="flex items-center justify-between gap-3 text-[11px] font-semibold tracking-wider uppercase">
-                          <span className="text-turquoise">{route.duration}</span>
-                          <span className="text-muted-foreground">{route.level}</span>
-                        </div>
-                        <h3 className="mt-3 text-2xl font-semibold">{route.title}</h3>
-                        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                          {route.pitch}
-                        </p>
-                        <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-foreground/80">
-                          {route.forWhom}
-                        </p>
-                        {ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug) ? (
-                          <Link
-                            to="/marshruty/$slug"
-                            params={{ slug: route.slug }}
-                            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
-                          >
-                            <span>Описание маршрута</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </Link>
-                        ) : (
-                          <Link
-                            to="/booking"
-                            hash="request"
-                            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
-                          >
-                            <span>Уточнить возможность выезда</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </Link>
-                        )}
-                      </article>
-                    ))}
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-2 lg:grid-cols-3">
+            {DAY_ROUTES.map((route) => (
+              <article
+                key={route.slug}
+                className="flex flex-col border border-border bg-card"
+              >
+                <Link to={route.slug} className="block overflow-hidden">
+                  <Picture
+                    name={route.imageName}
+                    alt={route.imageAltRu}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </Link>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="editorial-eyebrow text-turquoise">
+                    {route.tagRu} · {route.elevationRu}
+                  </p>
+                  <h2 className="mt-3 text-2xl font-semibold">
+                    <Link to={route.slug} className="hover:text-turquoise">
+                      {route.titleRu}
+                    </Link>
+                  </h2>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {route.summaryRu}
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                    <Link
+                      to={route.slug}
+                      className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                    >
+                      <span>О маршруте</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to="/booking"
+                      hash="request"
+                      className="text-xs font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                    >
+                      Уточнить выезд
+                    </Link>
                   </div>
                 </div>
-              );
-            })}
+              </article>
+            ))}
           </div>
         </section>
 
@@ -160,15 +130,23 @@ function AuthorRoutesPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="editorial-eyebrow text-turquoise">Другие форматы</p>
+                <p className="editorial-eyebrow text-turquoise">Дополнительные форматы</p>
                 <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
                   Если одного дня мало
                 </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  Сплавы проводятся с партнёром. Многодневные и зимние выезды
+                  согласуются отдельно — возможность, программа и условия
+                  подтверждаются до договорённости.
+                </p>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                Маршруты на этой странице — выходы на день. Дальше можно уйти в
-                сплав, многодневную программу или дождаться зимнего сезона.
-              </p>
+              <Link
+                to="/napravleniya"
+                className="inline-flex shrink-0 items-center gap-2 border border-border px-5 py-3 text-xs font-semibold tracking-wider text-foreground uppercase transition-colors hover:border-primary"
+              >
+                <span>Все направления и их статус</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
 
             <ul className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-3">
@@ -182,7 +160,7 @@ function AuthorRoutesPage() {
                       {format.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {format.fits[0]}
+                      {format.summary}
                     </p>
                   </div>
                   <Link
@@ -201,14 +179,13 @@ function AuthorRoutesPage() {
         <section className="border-t border-border bg-card py-12 sm:py-16">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
-              <p className="editorial-eyebrow text-turquoise">Нужен другой формат?</p>
+              <p className="editorial-eyebrow text-turquoise">Следующий шаг</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-                Соберём маршрут под вашу группу
+                Выберем маршрут вместе
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Если ничего не подошло — напишите. Соберём программу под состав,
-                уровень и даты: от прогулки с детьми до нескольких дней с
-                рюкзаком.
+                Напишите организатору — уточним ближайшие даты, стоимость,
+                подготовку и условия участия.
               </p>
             </div>
             <Link
@@ -216,7 +193,7 @@ function AuthorRoutesPage() {
               hash="request"
               className="inline-flex shrink-0 items-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
             >
-              <span>Собрать заявку</span>
+              <span>Связаться по маршруту</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
@@ -224,7 +201,7 @@ function AuthorRoutesPage() {
       </main>
 
       <SiteFooter lang="ru" />
-      <AuthorRoutesStructuredData />
+      <RoutesStructuredData />
     </div>
   );
 }
