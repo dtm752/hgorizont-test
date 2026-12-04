@@ -134,16 +134,9 @@ function AuthorRoutesPage() {
                               ? "/marshruty/$slug"
                               : "/booking"
                           }
-                          params={
-                            ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
-                              ? { slug: route.slug }
-                              : undefined
-                          }
-                          hash={
-                            ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
-                              ? undefined
-                              : "request"
-                          }
+                          {...(ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
+                            ? { params: { slug: route.slug } }
+                            : { hash: "request" })}
                           className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                         >
                           <span>
