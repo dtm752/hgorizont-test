@@ -83,6 +83,26 @@ describe("rendered navigation", () => {
     }
   });
 
+  it("shows the expanded demonstration travel catalog and sample prices", async () => {
+    await renderAt("/marshruty");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /большой экспедиции/i,
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /Маршруты с характером/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText("Медвежий хребет")).toBeTruthy();
+    expect(screen.getByText("от 17 900 ₽")).toBeTruthy();
+    expect(screen.getByText("Демонстрационная версия")).toBeTruthy();
+  });
+
   it("mentions Lenin Peak on the guide page and in the English version", async () => {
     await renderAt("/guide");
     // Упоминаний два: в биографии и в карточке «Отвечает за безопасность».
