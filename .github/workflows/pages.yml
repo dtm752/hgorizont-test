@@ -3,6 +3,8 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -27,10 +29,16 @@ jobs:
       - name: Update npm
         run: npm install --global npm@11.21.2
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Unit and component tests
+        run: npm run test
       - name: Build
         env:
-          # Тестовая площадка: canonical смотрит на боевой hgorisont.ru,
+          # Тестовая площадка: canonical смотрит на боевой hgorizont.ru,
           # а саму тестовую копию закрываем от индексации.
           SITE_TARGET: test
         run: npm run build
@@ -46,12 +54,15 @@ jobs:
           test -f dist/index.html
           echo "prerender ok: $(find dist -name index.html | wc -l) pages"
       - name: Configure Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

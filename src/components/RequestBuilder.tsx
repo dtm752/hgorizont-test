@@ -3,13 +3,18 @@ import { ArrowUpRight, CalendarDays, Check, Copy, Users } from "lucide-react";
 import { CONTACTS } from "@/data/site-data";
 
 const ROUTE_OPTIONS = [
-  { value: "Ялангас — хребет, 1 297 м", label: "Ялангас · хребет, 1 297 м" },
+  { value: "Ялангас — хребет, 1 297 м", label: "Ялангас · 1 297 м" },
   { value: "Айгир — Зубы Шурале", label: "Айгир · Зубы Шурале" },
-  { value: "Яндык — мягкий маршрут", label: "Яндык · мягкий маршрут" },
-  { value: "Сплав по реке Белой", label: "Сплав по реке Белой" },
-  { value: "Многодневная программа 2–3 дня", label: "Многодневная программа · 2–3 дня" },
-  { value: "Неделя на Урале — 7 дней", label: "Неделя на Урале · 7 дней" },
-  { value: "Индивидуальная программа", label: "Индивидуальная программа" },
+  { value: "Яндык — мягкий маршрут", label: "Яндык · Яндык" },
+  {
+    value: "Сплав по реке Белой — по согласованию с партнёром",
+    label: "Сплав по Белой · по согласованию с партнёром",
+  },
+  {
+    value: "Многодневная программа — по запросу",
+    label: "Многодневная программа · по запросу",
+  },
+  { value: "Индивидуальный запрос", label: "Другой формат · уточнить возможность" },
 ];
 
 const PEOPLE_OPTIONS = ["1", "2", "3–5", "6–10", "11–15"];
@@ -22,7 +27,7 @@ function formatDate(iso: string): string {
 }
 
 export function RequestBuilder() {
-  const [route, setRoute] = useState(ROUTE_OPTIONS[0].value);
+  const [route, setRoute] = useState(ROUTE_OPTIONS[0]!.value);
   const [date, setDate] = useState("");
   const [people, setPeople] = useState("2");
   const [name, setName] = useState("");

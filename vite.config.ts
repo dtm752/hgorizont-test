@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
@@ -12,13 +12,13 @@ const BASE = "/hgorizont-test/";
  * base редирект уводил в никуда. Теперь 404.html генерируется из этого же
  * base, поэтому разъехаться они не могут.
  */
-function spaFallback() {
+function spaFallback(): Plugin {
   return {
     name: "dsh-spa-fallback",
-    apply: "build" as const,
+    apply: "build",
     generateBundle() {
       this.emitFile({
-        type: "asset" as const,
+        type: "asset",
         fileName: "404.html",
         source: `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Загрузка…</title><script>const p=location.pathname+location.search+location.hash;location.replace(${JSON.stringify(BASE)}+"?p="+encodeURIComponent(p));</script></head><body>Загрузка…</body></html>`,
       });
@@ -32,12 +32,12 @@ function spaFallback() {
  * тестовая копия получает noindex. Включается переменной SITE_TARGET=test
  * (задана в workflow деплоя), поэтому боевая сборка остаётся индексируемой.
  */
-function testNoindex() {
+function testNoindex(): Plugin {
   return {
     name: "dsh-test-noindex",
-    apply: "build" as const,
+    apply: "build",
     transformIndexHtml(html: string) {
-      if (process.env.SITE_TARGET !== "test") return html;
+      if (process.env["SITE_TARGET"] !== "test") return html;
       return html.replace(
         "</head>",
         '    <meta name="robots" content="noindex,nofollow" />\n  </head>',

@@ -35,7 +35,7 @@ describe("site-data integrity", () => {
   });
 
   it("ASSETS URLs are non-empty strings", () => {
-    for (const [key, value] of Object.entries(ASSETS)) {
+    for (const value of Object.values(ASSETS)) {
       expect(typeof value).toBe("string");
       expect(value.length).toBeGreaterThan(0);
     }
@@ -189,7 +189,7 @@ describe("company brief coverage", () => {
     expect(titles).toContain("Киргизия");
     expect(titles).toContain("Таганай");
     expect(titles).toContain("Солнечная Долина");
-    expect(titles).toContain("тимбилдинг");
+    expect(titles).toContain("Командные и семейные программы");
     expect(titles).toContain("Походы для детей");
     expect(DIRECTIONS.length).toBeGreaterThanOrEqual(8);
   });

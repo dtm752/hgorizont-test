@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
-import { AUTHOR_ROUTE_DETAILS, findRouteDetail } from "@/data/route-details";
+import { findRouteDetail } from "@/data/route-details";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -92,6 +92,21 @@ function RouteNotFound() {
   );
 }
 
+const DEMO_ROUTE_PRICES: Record<string, string> = {
+  "medvezhiy-hrebet": "от 17 900 ₽ / участник",
+  "kamennyy-labirint": "от 4 200 ₽ / участник",
+  "siniye-skaly": "от 4 500 ₽ / участник",
+  "dva-lica-urala": "от 18 900 ₽ / участник",
+  "gory-i-reka": "от 26 900 ₽ / участник",
+  "vkus-urala": "от 4 900 ₽ / участник",
+  "sportivnyy-ural": "от 3 900 ₽ / участник",
+  "gorizont-komandy": "от 9 900 ₽ / участник",
+  "pervye-gory": "от 2 900 ₽ / участник",
+  "shkola-sledopyta": "от 2 500 ₽ / участник",
+  "taganay-podgotovka": "от 19 900 ₽ / участник",
+  "kirgiziya-podgotovka": "от 29 900 ₽ / участник",
+};
+
 function RouteDetail() {
   const { slug } = Route.useParams();
   const detail = findRouteDetail(slug);
@@ -124,17 +139,16 @@ function RouteDetail() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/booking"
-                hash="request"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
               >
-                <span>Спросить про выезд</span>
+                <span>Обсудить маршрут</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <span className="text-xs text-muted-foreground">
                 Группа до 15 человек · выезд из Белорецка ·{" "}
                 {detail.priceFrom
                   ? `стоимость ${detail.priceFrom}`
-                  : "цена и даты по запросу"}
+                  : `демо-ориентир: ${DEMO_ROUTE_PRICES[detail.slug] ?? "по запросу"}`}
               </span>
             </div>
           </div>
@@ -253,10 +267,9 @@ function RouteDetail() {
             <div className="lg:col-span-4 lg:justify-self-end">
               <Link
                 to="/booking"
-                hash="request"
                 className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
               >
-                <span>Собрать заявку</span>
+                <span>Обсудить маршрут</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

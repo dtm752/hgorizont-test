@@ -3,7 +3,6 @@ import { ArrowLeft } from "lucide-react";
 import { CONTACTS, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { RequestBuilder } from "@/components/RequestBuilder";
 
 export const Route = createFileRoute("/booking")({
   head: () => ({
@@ -49,7 +48,38 @@ function BookingPage() {
           Информация для участников путешествий «Хрустальный горизонт»
         </p>
 
-        <RequestBuilder />
+        <section className="mt-12 border border-border bg-card p-6 sm:p-8">
+          <p className="editorial-eyebrow text-turquoise">Связаться с организатором</p>
+          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
+            Уточнить ближайший выезд
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Позвоните или напишите напрямую. Андрей уточнит возможность участия,
+            дату, стоимость, подготовку и условия конкретного маршрута.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={CONTACTS.phonePrimaryHref}
+              className="inline-flex items-center justify-center border border-primary bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
+            >
+              {CONTACTS.phonePrimary}
+            </a>
+            <a
+              href={CONTACTS.phoneSecondaryHref}
+              className="inline-flex items-center justify-center border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary"
+            >
+              {CONTACTS.phoneSecondary}
+            </a>
+            <a
+              href={CONTACTS.vkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary"
+            >
+              Написать в VK
+            </a>
+          </div>
+        </section>
 
         <section className="mt-12 border border-border bg-stone-warm p-6 sm:p-8">
           <p className="editorial-eyebrow text-turquoise">Цены и условия</p>
@@ -57,10 +87,11 @@ function BookingPage() {
             Из чего складывается стоимость
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Мы не публикуем прайс-лист, потому что цена одного и того же маршрута
-            отличается в зависимости от группы и сезона. Зато порядок всегда
-            одинаковый: сначала согласуем условия, потом называем сумму, и только
-            после этого обсуждаем оплату.
+            Цены, показанные в каталоге и программах, — демонстрационные ориентиры,
+            а не утверждённый прайс. Фактическая стоимость конкретного выезда зависит
+            от сезона, состава группы, трансфера, размещения и набора услуг. Перед
+            подтверждением участия организатор согласует итоговую сумму и условия
+            оплаты.
           </p>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -160,9 +191,9 @@ function BookingPage() {
               >
                 ВКонтакте
               </a>
-              . Сайт не принимает онлайн-оплату и не собирает персональные данные через
-              веб-формы: конструктор заявки выше работает прямо в браузере и передаёт текст
-              только в тот мессенджер, который вы откроете сами.
+              . На сайте нет веб-форм для отправки заявок и онлайн-оплаты. Чтобы
+              согласовать выезд, посетитель самостоятельно звонит или переходит на
+              внешнюю страницу ВКонтакте.
             </p>
           </section>
           <p className="border-l-2 border-sand bg-sand-soft p-4 text-xs text-foreground/85">

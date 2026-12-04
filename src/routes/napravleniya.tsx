@@ -11,7 +11,7 @@ export const Route = createFileRoute("/napravleniya")({
       {
         name: "description",
         content:
-          "Однодневные походы, сплавы по рекам, многодневные программы, Киргизия, школа альпинизма на Таганае, походы с психологом и социальные проекты «Хрустального горизонта».",
+          "Однодневные походы из Белорецка, сплавы с партнёром, многодневные программы и специальные направления «Хрустального горизонта».",
       },
       { property: "og:title", content: "Проекты — Хрустальный горизонт" },
       {
@@ -64,6 +64,18 @@ function DirectionsStructuredData() {
   );
 }
 
+const DEMO_DIRECTION_PRICES: Record<string, string> = {
+  day: "от 3 500 ₽ / участник",
+  rafting: "от 8 900 ₽ / участник",
+  multiday: "от 12 900 ₽ / участник",
+  kyrgyzstan: "от 94 900 ₽ / участник",
+  taganay: "от 18 900 ₽ / участник",
+  "solnechnaya-dolina": "от 7 900 ₽ / участник",
+  teambuilding: "от 9 900 ₽ / участник",
+  social: "по партнёрской модели",
+  winter: "от 3 900 ₽ / участник",
+};
+
 function DirectionsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -72,29 +84,30 @@ function DirectionsPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-warm py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Проекты</p>
+            <p className="editorial-eyebrow text-turquoise">Все форматы путешествий</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Чем можно заняться{" "}
-              <span className="italic text-turquoise">с нами</span>
+              Выбирайте путешествие{" "}
+              <span className="italic text-turquoise">по душе</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Мы не только водим на Ялангас по выходным. Ниже весь портфель: то,
-              что идёт сейчас, и то, что готовится. У каждого направления честно
-              указано, кому оно подходит и в каком оно состоянии.
+              От однодневного похода до недельной экспедиции: горы, реки,
+              семейные и командные маршруты, сезонные программы и поездки за пределы
+              Южного Урала. Здесь собраны основные форматы компании и ориентиры
+              стоимости демонстрационной версии.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/programmy"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
               >
-                <span>Смотреть программы</span>
+                <span>Подробные программы</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/marshruty"
                 className="inline-flex items-center gap-2 border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
               >
-                <span>Авторские маршруты</span>
+                <span>Каталог маршрутов</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -122,7 +135,7 @@ function DirectionsPage() {
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {direction.summary}
                   </p>
-                  <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-sm sm:grid-cols-2">
+                  <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-sm sm:grid-cols-3">
                     <div>
                       <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Кому подходит
@@ -135,13 +148,20 @@ function DirectionsPage() {
                       </dt>
                       <dd className="mt-1 text-foreground/90">{direction.format}</dd>
                     </div>
+                    <div>
+                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                        Ориентировочная стоимость
+                      </dt>
+                      <dd className="mt-1 font-semibold text-foreground/90">
+                        {DEMO_DIRECTION_PRICES[direction.slug] ?? "по запросу"}
+                      </dd>
+                    </div>
                   </dl>
                   <Link
                     to="/booking"
-                    hash="request"
                     className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                   >
-                    <span>Собрать заявку</span>
+                    <span>Обсудить направление</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </article>
@@ -159,18 +179,17 @@ function DirectionsPage() {
                   Соберём программу под вашу группу
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-graphite-foreground/80">
-                  Приезжаете из другого города? Хотите закрытую группу, корпоратив
-                  или поход с психологом? Напишите — обсудим логистику, состав
-                  группы и нагрузку до того, как вы что-то оплатите.
+                  Приезжаете из другого города или хотите пройти маршрут своей
+                  компанией? Подберём формат, рассчитаем логистику и предложим
+                  программу под состав группы, сезон и желаемую нагрузку.
                 </p>
               </div>
               <div className="lg:col-span-4 lg:justify-self-end">
                 <Link
                   to="/booking"
-                  hash="request"
                   className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
                 >
-                  <span>Собрать заявку</span>
+                  <span>Обсудить направление</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>

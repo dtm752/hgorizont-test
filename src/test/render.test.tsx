@@ -39,16 +39,7 @@ describe("rendered navigation", () => {
   it("shows Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    for (const label of [
-      "Маршруты",
-      "Сплавы",
-      "Многодневные",
-      "Команда",
-      "Наш подход",
-      "Вопросы",
-      "Галерея",
-      "Проекты",
-    ]) {
+    for (const label of ["Маршруты", "Форматы", "Программы", "Команда"]) {
       expect(links).toContain(label);
     }
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
@@ -90,6 +81,55 @@ describe("rendered navigation", () => {
     ]) {
       expect(links).toContain(label);
     }
+  });
+
+  it("shows the expanded demonstration travel catalog and sample prices", async () => {
+    await renderAt("/marshruty");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /большой экспедиции/i,
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /Маршруты с характером/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText("Медвежий хребет")).toBeTruthy();
+    expect(screen.getByText("от 17 900 ₽")).toBeTruthy();
+    expect(screen.getByText("Демонстрационная версия")).toBeTruthy();
+  });
+
+  it("shows demo prices and the full portfolio on the directions page", async () => {
+    await renderAt("/napravleniya");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Выбирайте путешествие/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText("от 94 900 ₽ / участник")).toBeTruthy();
+    expect(screen.getByText("Круглогодично")).toBeTruthy();
+  });
+
+  it("shows indicative prices and complete program cards", async () => {
+    await renderAt("/programmy");
+
+    expect(screen.getByText("от 94 900 ₽ / участник · без перелёта")).toBeTruthy();
+    expect(screen.getByText("от 9 900 ₽ / участник")).toBeTruthy();
+    expect(screen.getAllByText("Обсудить программу").length).toBeGreaterThan(0);
+  });
+
+  it("keeps the mobile action bar aligned with direct contact, not a missing request form", async () => {
+    await renderAt("/programmy");
+
+    const contactLink = screen.getByRole("link", { name: "Обсудить выезд" });
+    expect(contactLink.getAttribute("href")).toContain("/booking");
+    expect(contactLink.getAttribute("href")).not.toContain("request");
   });
 
   it("mentions Lenin Peak on the guide page and in the English version", async () => {

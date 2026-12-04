@@ -109,7 +109,6 @@ function WinterPage() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/booking"
-                hash="request"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
               >
                 <span>Спросить про зимний выход</span>
@@ -160,7 +159,7 @@ function WinterPage() {
                 </p>
                 <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
                   Список зимней экипировки и возможность аренды снегоступов
-                  уточняются при заявке.
+                  уточняются при обращении к организатору.
                 </p>
               </div>
 

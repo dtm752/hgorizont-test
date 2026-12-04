@@ -105,36 +105,6 @@ function HomePage() {
           />
         </section>
 
-        {/* Featured program: parents & teens */}
-        <section className="border-b border-border bg-graphite text-graphite-foreground">
-          <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-8 sm:py-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <p className="editorial-eyebrow text-sand">
-                Программа сезона · совместно с психологом
-              </p>
-              <h2 className="mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
-                Родители и подростки:{" "}
-                <span className="italic text-turquoise-soft">поход, в котором можно поговорить</span>
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-graphite-foreground/85 sm:text-base">
-                Дома разговор заканчивается дверью в комнату. В горах дверь
-                закрыть некуда: вы идёте рядом несколько часов. Гид ведёт тропу,
-                психолог помогает разговору — так, чтобы он не стал очередной
-                ссорой.
-              </p>
-            </div>
-            <div className="lg:col-span-4 lg:justify-self-end">
-              <Link
-                to="/podrostki"
-                className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
-              >
-                <span>Узнать про программу</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
         {/* Editorial Intro */}
         <section className="border-b border-border bg-card">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-12">
@@ -275,10 +245,10 @@ function HomePage() {
               Увидеть Урал <span className="italic text-turquoise-soft">с воды.</span>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-graphite-foreground/85">
-              Летом отправляемся на сплавы по Белой — от знакомого однодневного участка от
-              Арского камня до Азапкиной поляны до многодневных переходов по следам
-              легендарного Всесоюзного маршрута № 59. Также проводим водные маршруты по
-              рекам Инзер, Зилим, Ай и Агидель от 1 до 4 дней.
+              Водную часть проводит партнёр-организатор. Можно обсудить сплав по Белой
+              — например, участок от Арского камня до Азапкиной поляны — или другой
+              маршрут по рекам региона. Возможность выезда, программу, условия и
+              стоимость согласуем с партнёром до подтверждения участия.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a
@@ -303,8 +273,9 @@ function HomePage() {
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                Собираем программу под ваш состав и темп: база в Белорецке, трансфер,
-                сопровождение инструктора и продуманный ритм каждого дня.
+                Многодневные маршруты доступны по предварительному согласованию.
+                Состав программы, логистику, размещение, сопровождение и стоимость
+                подтверждаем отдельно для каждой группы.
               </p>
             </div>
 
@@ -347,12 +318,13 @@ function HomePage() {
             <div>
               <p className="editorial-eyebrow text-turquoise">Не только маршруты</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-                Киргизия, Таганай, походы с психологом
+                Путешествия не заканчиваются одним днём
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Девять направлений — от однодневного выхода на Ялангас до
-                международной программы на 8–9 дней. У каждого честно указано,
-                кому оно подходит и в каком оно состоянии.
+                Однодневные походы — только начало. В линейке есть многодневные программы,
+                сплавы, зимние выходы, семейные и командные путешествия, поездки на
+                Таганай и в Кыргызстан. На сайте представлены демонстрационные сценарии
+                и ориентировочная стоимость — их можно адаптировать под вашу группу.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3">
@@ -360,7 +332,7 @@ function HomePage() {
                 to="/napravleniya"
                 className="inline-flex items-center justify-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
               >
-                <span>Все проекты</span>
+                <span>Все программы</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
@@ -558,7 +530,7 @@ function HomePage() {
                 to="/booking"
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-sand/70 bg-sand px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-sand/85"
               >
-                <span>Собрать заявку за минуту</span>
+                <span>Обсудить путешествие</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
