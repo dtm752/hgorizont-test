@@ -85,14 +85,14 @@ function AuthorRoutesPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Авторские маршруты</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Двенадцать маршрутов,{" "}
-              <span className="italic text-turquoise">которые мы собрали сами</span>
+              Маршруты{" "}
+              <span className="italic text-turquoise">Южного Урала</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Мы не только повторяем известные тропы. Ниже — собственные программы
-              «Хрустального горизонта»: от каменного лабиринта на день до
-              подготовки к Киргизии. Каждый маршрут ведёт гид, который знает эту
-              тропу.
+              Основной формат «Хрустального горизонта» — однодневные походы из
+              Белорецка: Ялангас, Айгир и Яндык. В каталоге также собраны идеи
+              многодневных и специальных программ. Возможность проведения,
+              состав, даты и стоимость каждого выезда подтверждаем отдельно.
             </p>
           </div>
         </section>
@@ -134,7 +134,7 @@ function AuthorRoutesPage() {
                             params={{ slug: route.slug }}
                             className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                           >
-                            <span>Подробнее о маршруте</span>
+                            <span>Описание маршрута</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </Link>
                         ) : (
@@ -143,7 +143,7 @@ function AuthorRoutesPage() {
                             hash="request"
                             className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                           >
-                            <span>Спросить про выезд</span>
+                            <span>Уточнить возможность выезда</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </Link>
                         )}
