@@ -128,24 +128,25 @@ function AuthorRoutesPage() {
                         <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-foreground/80">
                           {route.forWhom}
                         </p>
-                        <Link
-                          to={
-                            ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
-                              ? "/marshruty/$slug"
-                              : "/booking"
-                          }
-                          {...(ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
-                            ? { params: { slug: route.slug } }
-                            : { hash: "request" })}
-                          className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
-                        >
-                          <span>
-                            {ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug)
-                              ? "Подробнее о маршруте"
-                              : "Спросить про выезд"}
-                          </span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
+                        {ALL_ROUTE_DETAILS.some((detail) => detail.slug === route.slug) ? (
+                          <Link
+                            to="/marshruty/$slug"
+                            params={{ slug: route.slug }}
+                            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                          >
+                            <span>Подробнее о маршруте</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        ) : (
+                          <Link
+                            to="/booking"
+                            hash="request"
+                            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                          >
+                            <span>Спросить про выезд</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        )}
                       </article>
                     ))}
                   </div>
