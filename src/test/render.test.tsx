@@ -103,6 +103,27 @@ describe("rendered navigation", () => {
     expect(screen.getByText("Демонстрационная версия")).toBeTruthy();
   });
 
+  it("shows demo prices and the full portfolio on the directions page", async () => {
+    await renderAt("/napravleniya");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Выбирайте путешествие/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText("от 94 900 ₽ / участник")).toBeTruthy();
+    expect(screen.getByText("Демонстрационная программа")).toBeTruthy();
+  });
+
+  it("shows indicative prices and complete program cards", async () => {
+    await renderAt("/programmy");
+
+    expect(screen.getByText("от 94 900 ₽ / участник · без перелёта")).toBeTruthy();
+    expect(screen.getByText("от 9 900 ₽ / участник")).toBeTruthy();
+    expect(screen.getByText("Обсудить программу")).toBeTruthy();
+  });
+
   it("mentions Lenin Peak on the guide page and in the English version", async () => {
     await renderAt("/guide");
     // Упоминаний два: в биографии и в карточке «Отвечает за безопасность».
